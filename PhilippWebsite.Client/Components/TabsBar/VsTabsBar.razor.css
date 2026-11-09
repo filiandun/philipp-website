@@ -1,7 +1,7 @@
 /* CSS for VsTabsBar component */
 
 
-.vs-tabsbar-root {
+.vs-tabs-bar-root {
     position: relative;
     display: flex;
     flex-wrap: wrap;
@@ -16,7 +16,7 @@
     z-index: 2;
 }
 
-    .vs-tabsbar-tab {
+    .vs-tabs-bar-tab {
         display: flex;
         align-items: center;
 
@@ -28,13 +28,13 @@
         text-decoration: none;
     }
 
-        .vs-tabsbar-tab:hover {
+        .vs-tabs-bar-tab:hover {
             background-color: var(--vs-palette-gray-light);
             border-radius: var(--vs-default-borderradius);
         }
 
 
-        .vs-tabsbar-tab.active {
+        .vs-tabs-bar-tab.active {
             margin-bottom: -1px;
 
             color: var(--vs-palette-text-active);
@@ -50,7 +50,7 @@
             z-index: 3;
         }
 
-            .vs-tabsbar-tab.active:hover {
+            .vs-tabs-bar-tab.active:hover {
                 background-color: var(--vs-palette-surface);
 
                 border-radius: 0;
@@ -58,13 +58,13 @@
                 border-top-right-radius: var(--vs-default-borderradius);
             }
 
-            .vs-tabsbar-tab.active * {
+            .vs-tabs-bar-tab.active * {
                 visibility: visible;
             }
 
 
 
-        .vs-tabsbar-tab-content {
+        .vs-tabs-bar-tab-content {
             padding: 5px 10px; 
 
             white-space: nowrap; 
@@ -72,7 +72,7 @@
             text-overflow: ellipsis;
         }
 
-        .vs-tabsbar-tab-pin {
+        .vs-tabs-bar-tab-pin {
             display: flex;
             align-items: center;
             justify-content: center;
@@ -85,16 +85,16 @@
             padding: 5px 10px;   
         }
 
-            .vs-tabsbar-tab-pin:hover {
+            .vs-tabs-bar-tab-pin:hover {
                 background-color: var(--vs-palette-action-disabled);
                 border-radius: var(--vs-default-borderradius);
             }
 
-            .vs-tabsbar-tab:hover .vs-tabsbar-tab-pin {
+            .vs-tabs-bar-tab:hover .vs-tabs-bar-tab-pin {
                 visibility: visible;
             }
 
-        .vs-tabsbar-tab-close {
+        .vs-tabs-bar-tab-close {
             display: flex;
             align-items: center;
             justify-content: center;
@@ -107,11 +107,11 @@
             padding: 5px 10px;   
         }
 
-            .vs-tabsbar-tab-close:hover {
+            .vs-tabs-bar-tab-close:hover {
                 background-color: var(--vs-palette-action-disabled);
                 border-radius: var(--vs-default-borderradius);
             }
 
-            .vs-tabsbar-tab:hover .vs-tabsbar-tab-close {
+            .vs-tabs-bar-tab:hover .vs-tabs-bar-tab-close {
                 visibility: visible;
             }

@@ -3,7 +3,7 @@ namespace PhilippWebsite.Client.Services.WorkbenchState
 {
     public class BarStateService<TSection> : IBarStateService<TSection> where TSection : struct, Enum 
     {
-        public event Action? OnChanged;
+        public event Action? OnStateChanged;
 
         private readonly ILogger<BarStateService<TSection>> _logger;
 
@@ -30,7 +30,7 @@ namespace PhilippWebsite.Client.Services.WorkbenchState
 
             this._logger = logger;
 
-            this.OnChanged?.Invoke();
+            this.OnStateChanged?.Invoke();
         }
 
 
@@ -40,7 +40,7 @@ namespace PhilippWebsite.Client.Services.WorkbenchState
 
             this._logger.LogInformation("Toggle to '{ActiveSection}'", this.ActiveSection);
 
-            this.OnChanged?.Invoke();
+            this.OnStateChanged?.Invoke();
         }
 
         public void Close()
@@ -49,7 +49,7 @@ namespace PhilippWebsite.Client.Services.WorkbenchState
 
             this.ActiveSection = null;
 
-            this.OnChanged?.Invoke();
+            this.OnStateChanged?.Invoke();
         }
 
         public void TogglePin()
@@ -58,7 +58,7 @@ namespace PhilippWebsite.Client.Services.WorkbenchState
 
             this._logger.LogInformation("Toggle pin '{ActiveSection}' to '{IsPinned}'", this.ActiveSection, this.IsPinned);
 
-            this.OnChanged?.Invoke();
+            this.OnStateChanged?.Invoke();
         }
     }
 }

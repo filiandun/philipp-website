@@ -1,7 +1,7 @@
 @* VsActivityBarPanel.razor *@
 
 
-@using PhilippWebsite.Client.Components.ActivityBar.SolutionExplorer
+@using PhilippWebsite.Client.Components.ActivityBar.Panel.Sections
 @using PhilippWebsite.Client.Components.Common
 
 @using PhilippWebsite.Client.Models.BarSections
@@ -34,7 +34,7 @@
             </div>
         </div>
 
-        <div class="vs-activity-bar-panel-content">
+        <div class="vs-activity-bar-panel-section">
             @switch (this.ActivityBarStateService.ActiveSection)
             {
                 case ActivityBarSection.SolutionExplorer: <VsSolutionExplorerRoot /> break;
@@ -50,7 +50,7 @@
 
     protected override void OnInitialized() 
     { 
-        this.ActivityBarStateService.OnChanged += this.StateHasChanged;
+        this.ActivityBarStateService.OnStateChanged += this.StateHasChanged;
     }
 
 
@@ -61,6 +61,6 @@
 
     public void Dispose()
     {
-        this.ActivityBarStateService.OnChanged -= this.StateHasChanged;
+        this.ActivityBarStateService.OnStateChanged -= this.StateHasChanged;
     }
 }

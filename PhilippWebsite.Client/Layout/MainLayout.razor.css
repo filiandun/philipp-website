@@ -78,7 +78,7 @@
             overflow: hidden;
         }
         
-            ::deep .vs-tabsbar-root {
+            ::deep .vs-tabs-bar-root {
                 grid-area: tabsbar;
             }
 
@@ -114,7 +114,7 @@
             align-self: start; 
         }
 
-        ::deep .vs-bottom-bar-panel {
+        ::deep .vs-bottom-bar-root {
             grid-area: bottombar;
             
             justify-self: start;

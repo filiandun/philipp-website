@@ -2,7 +2,7 @@
 {
     public interface IBarStateService<TSection> where TSection : struct, Enum
     {
-        public event Action? OnChanged;
+        public event Action? OnStateChanged;
 
         public TSection? ActiveSection { get; }
 

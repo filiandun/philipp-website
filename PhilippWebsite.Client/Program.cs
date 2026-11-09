@@ -3,7 +3,9 @@ using Microsoft.AspNetCore.Components.WebAssembly.Hosting;
 
 using PhilippWebsite.Client.Clients.EditorContent;
 using PhilippWebsite.Client.Clients.SolutionState;
+
 using PhilippWebsite.Client.Models.BarSections;
+
 using PhilippWebsite.Client.Services.EditorContent;
 using PhilippWebsite.Client.Services.OutputLogger;
 using PhilippWebsite.Client.Services.SolutionExplorer;
@@ -30,6 +32,7 @@ namespace PhilippWebsite.Client
 
             builder.Logging.AddOutpurLogger();
 
+
             // api clients
 
             string apiBaseUrl = builder.Configuration["ApiBaseUrl"] ?? throw new InvalidOperationException("Missing configuration: 'ApiBaseUrl' is not set in appsettings.json.");
@@ -45,6 +48,8 @@ namespace PhilippWebsite.Client
 
             builder.Services.AddScoped<IBarStateService<ActivityBarSection>>(sp => new BarStateService<ActivityBarSection>(sp.GetRequiredService<ILogger<BarStateService<ActivityBarSection>>>(), ActivityBarSection.SolutionExplorer, true));
             builder.Services.AddScoped<IBarStateService<BottomBarSection>>(sp => new BarStateService<BottomBarSection>(sp.GetRequiredService<ILogger<BarStateService<BottomBarSection>>>()));
+
+            builder.Services.AddScoped<WorkbenchStateService>();
 
             builder.Services.AddScoped<ISolutionExplorerService, SolutionExplorerService>();
 

@@ -16,8 +16,6 @@
 
     border: 1px solid var(--vs-palette-primary);
     border-radius: var(--vs-default-borderradius);
-
-    z-index: 11;
 }
 
     .vs-bottom-bar-panel-root.absolute {
@@ -29,7 +27,7 @@
 
         box-shadow: -5px 0 0 8px var(--vs-palette-background);
 
-        z-index: 11;
+        z-index: 10;
     }
 
     .vs-bottom-bar-panel-header {
@@ -48,7 +46,7 @@
             gap: 10px;
         }
 
-    .vs-bottom-bar-panel-content {
+    .vs-bottom-bar-panel-section {
         position: relative;
 
         flex: 1;

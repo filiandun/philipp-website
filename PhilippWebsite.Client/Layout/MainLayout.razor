@@ -2,9 +2,14 @@
 
 
 @using PhilippWebsite.Client.Components.ActivityBar
+@using PhilippWebsite.Client.Components.ActivityBar.Panel
+
 @using PhilippWebsite.Client.Components.BottomBar
+@using PhilippWebsite.Client.Components.BottomBar.Panel
+
 @using PhilippWebsite.Client.Components.Layout
 @using PhilippWebsite.Client.Components.Layout.ToolBar
+
 @using PhilippWebsite.Client.Components.TabsBar
 
 @using PhilippWebsite.Client.Services.SolutionState;
@@ -14,6 +19,8 @@
 @inherits LayoutComponentBase
 
 @inject ISolutionStateInitializer SolutionStateInitializer
+
+@inject WorkbenchStateService WorkbenchStateService
 
 
 <div class="vs-window">
@@ -25,14 +32,17 @@
     <main class="vs-workbench">
         <div class="vs-workbench-viewport">
             <VsTabsBar/>
-            <div class="vs-workbench-viewport-content">@Body</div>
 
-            <VsActivityBarPanel/>             
+            <div class="vs-workbench-viewport-content">
+                @Body
+            </div>
+
+            <VsActivityBarPanel/>     
             <VsBottomBarPanel/> 
         </div>
 
-        <VsActivityBar/>
-        <VsBottomBar/>
+        <VsActivityBar />
+        <VsBottomBar />
     </main>
 
     <footer class="vs-footer">

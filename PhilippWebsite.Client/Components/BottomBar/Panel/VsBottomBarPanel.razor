@@ -1,7 +1,7 @@
 @* VsBottomBarPanel.razor *@
 
 
-@using PhilippWebsite.Client.Components.BottomBar.Content
+@using PhilippWebsite.Client.Components.BottomBar.Panel.Sections
 @using PhilippWebsite.Client.Components.Common
 
 @using PhilippWebsite.Client.Models.BarSections
@@ -34,8 +34,11 @@
             </div>
         </div>
 
-        <div class="vs-bottom-bar-panel-content">
-            <VsOutput />
+        <div class="vs-bottom-bar-panel-section">
+            @switch (this.BottomBarStateService.ActiveSection)
+            {
+                case BottomBarSection.Output: <VsOutput /> break;
+            }
         </div>
     </div>
 }
@@ -47,7 +50,7 @@
 
     protected override void OnInitialized()
     {
-        this.BottomBarStateService.OnChanged += this.StateHasChanged;
+        this.BottomBarStateService.OnStateChanged += this.StateHasChanged;
     }
 
 
@@ -58,6 +61,6 @@
 
     public void Dispose()
     {
-        this.BottomBarStateService.OnChanged -= this.StateHasChanged;
+        this.BottomBarStateService.OnStateChanged -= this.StateHasChanged;
     }
 }
