@@ -26,18 +26,9 @@ namespace PhilippWebsite.Client.Services.WorkbenchState
         {
             if (this._activityBarStateService.IsOpen && !this._bottomBarStateService.IsPinned)
             {
-                if (!this._activityBarStateService.IsPinned)
-                {
-                    this._logger.LogInformation("Activity bar unpinned. Closing Activity bar.");
+                this._logger.LogInformation("Activity bar opened. Closing unpinned Bottom bar.");
 
-                    this._activityBarStateService.Close();
-                }
-                else
-                {
-                    this._logger.LogInformation("Activity bar opened. Closing unpinned Bottom bar.");
-
-                    this._bottomBarStateService.Close();
-                }
+                this._bottomBarStateService.Close();
             }
         }
 
@@ -45,18 +36,9 @@ namespace PhilippWebsite.Client.Services.WorkbenchState
         {
             if (this._bottomBarStateService.IsOpen && !this._activityBarStateService.IsPinned)
             {
-                if (!this._bottomBarStateService.IsPinned)
-                {
-                    this._logger.LogInformation("Bottom bar unpinned. Closing Bottom bar.");
+                this._logger.LogInformation("Bottom bar opened. Closing unpinned Activity bar.");
 
-                    this._bottomBarStateService.Close();
-                }
-                else
-                {
-                    this._logger.LogInformation("Bottom bar opened. Closing unpinned Activity bar.");
-
-                    this._activityBarStateService.Close();
-                }
+                this._activityBarStateService.Close();
             }
         }
 
