@@ -1,14 +1,14 @@
-/* /Components/ActivityBar/SolutionExplorer/VsSolutionExplorerItem.razor.rz.scp.css */
+/* /Components/ActivityBar/Panel/Sections/VsSolutionExplorerItem.razor.rz.scp.css */
 /* CSS for VsProjectTreeNode component */
 
 
-.vs-solution-explorer-item-root[b-h86cud8mdw] {
+.vs-solution-explorer-item-root[b-yeuaj06iel] {
     flex: 1;
     min-width: 100%;
     width: max-content;
 }
 
-    .vs-solution-explorer-item-head[b-h86cud8mdw] {
+    .vs-solution-explorer-item-head[b-yeuaj06iel] {
         display: flex;
         flex-direction: row;
         justify-content: start;
@@ -19,11 +19,11 @@
         border-radius: var(--vs-default-borderradius);
     }
 
-        .vs-solution-explorer-item-head:hover[b-h86cud8mdw] {
+        .vs-solution-explorer-item-head:hover[b-yeuaj06iel] {
             background-color: var(--vs-palette-gray-light);
         }
 
-        .vs-solution-explorer-item-head-expand[b-h86cud8mdw] {
+        .vs-solution-explorer-item-head-expand[b-yeuaj06iel] {
             display: flex;
             justify-content: center;
             align-items: center;  
@@ -33,7 +33,7 @@
             flex-shrink: 0;
         }
 
-        .vs-solution-explorer-item-head-icon[b-h86cud8mdw] {
+        .vs-solution-explorer-item-head-icon[b-yeuaj06iel] {
             display: flex;
             justify-content: center;
             align-items: center;  
@@ -48,52 +48,52 @@
             Также надо сделать открытие по двум кликам, а не по одному.
         */
 
-        .vs-solution-explorer-item-head-content[b-h86cud8mdw] {
+        .vs-solution-explorer-item-head-content[b-yeuaj06iel] {
 
         }
-            .vs-solution-explorer-item-head-content.active[b-h86cud8mdw] {
+            .vs-solution-explorer-item-head-content.active[b-yeuaj06iel] {
                 font-weight: var(--vs-typography-active-weight);
                 color: var(--vs-palette-text-active);
             }
 
 
-            .vs-solution-explorer-item-head-content span[b-h86cud8mdw] {
+            .vs-solution-explorer-item-head-content span[b-yeuaj06iel] {
                 overflow: hidden;
 
                 white-space: nowrap;
                 text-overflow: ellipsis;
             }
 
-    .vs-solution-explorer-item-child[b-h86cud8mdw] {
+    .vs-solution-explorer-item-child[b-yeuaj06iel] {
         
     }
-/* /Components/ActivityBar/SolutionExplorer/VsSolutionExplorerRoot.razor.rz.scp.css */
+/* /Components/ActivityBar/Panel/Sections/VsSolutionExplorerRoot.razor.rz.scp.css */
 /* CSS for VsProjectTreeRoot component */
 
 
-.vs-solution-explorer-root[b-9fetz9y2sw] {
+.vs-solution-explorer-root[b-5uj335j23e] {
     flex: 1;
 
     min-width: 100%;
     width: max-content;
 }
 
-.vs-solution-explorer-skeleton[b-9fetz9y2sw] {
+.vs-solution-explorer-skeleton[b-5uj335j23e] {
     position: absolute;
     inset: 0;
 
     overflow: hidden;
 }
 
-    .vs-solution-explorer-skeleton[b-9fetz9y2sw]::after {
+    .vs-solution-explorer-skeleton[b-5uj335j23e]::after {
         content: "";
         position: absolute;
         inset: 0;
         background: linear-gradient(90deg, transparent, var(--vs-palette-background), transparent);
-        animation: shimmer-b-9fetz9y2sw 1.5s infinite;
+        animation: shimmer-b-5uj335j23e 1.5s infinite;
     }
 
-@keyframes shimmer-b-9fetz9y2sw {
+@keyframes shimmer-b-5uj335j23e {
     0% {
         transform: translateX(-100%);
     }
@@ -102,6 +102,91 @@
         transform: translateX(100%);
     }
 }
+/* /Components/ActivityBar/Panel/VsActivityBarPanel.razor.rz.scp.css */
+/* CSS for VsSolutionExplorerPanel component */
+
+
+*[b-ictnn86ri9] {
+    scrollbar-width: thin;
+}
+
+[b-ictnn86ri9]::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+    [b-ictnn86ri9]::-webkit-scrollbar:hover {
+        background: var(--vs-palette-gray-light)
+    }
+
+    [b-ictnn86ri9]::-webkit-scrollbar:active {
+        background: var(--vs-palette-gray-light)
+    }
+
+[b-ictnn86ri9]::-webkit-scrollbar-thumb {
+    border: 2px solid transparent;
+}
+
+
+.vs-activity-bar-panel-root[b-ictnn86ri9] {
+    display: flex;
+    flex-direction: column;
+
+    width: 300px;
+    height: 100%;
+    min-width: 0;
+
+    margin-left: 5px;
+
+    overflow: hidden;
+
+    background: var(--vs-palette-surface);
+
+    border: 1px solid var(--vs-palette-primary);
+    border-radius: var(--vs-default-borderradius);
+}
+
+    .vs-activity-bar-panel-root.absolute[b-ictnn86ri9] {
+        position: absolute;
+        top: 0;
+        right: 0;
+
+        margin-left: 5px;
+
+        box-shadow: -5px 0 0 2.5px var(--vs-palette-background);
+
+        z-index: 10;
+    }
+
+    .vs-activity-bar-panel-header[b-ictnn86ri9] {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        flex-shrink: 0; 
+
+        padding: 5px 10px;
+
+        background: var(--vs-palette-surface);
+    }
+
+        .vs-activity-bar-panel-header-controls[b-ictnn86ri9] {
+            display: flex;
+            gap: 10px;
+        }
+
+    .vs-activity-bar-panel-section[b-ictnn86ri9] {
+        position: relative;
+
+        flex: 1;
+        width: 100%;
+        height: 100%;
+
+        padding: 5px 10px;
+
+        box-sizing: padding-box;
+
+        overflow: auto;
+    }
 /* /Components/ActivityBar/VsActivityBar.razor.rz.scp.css */
 /* CSS for VsActivityBar component */
 
@@ -137,96 +222,11 @@
         .vs-activity-bar-btn:hover[b-6zlwtfbugx] {
             border-right: 5px solid var(--vs-palette-primary);
         }
-/* /Components/ActivityBar/VsActivityBarPanel.razor.rz.scp.css */
-/* CSS for VsSolutionExplorerPanel component */
-
-
-*[b-3tx2fv4x6j] {
-    scrollbar-width: thin;
-}
-
-[b-3tx2fv4x6j]::-webkit-scrollbar {
-    width: 8px;
-    height: 8px;
-}
-
-    [b-3tx2fv4x6j]::-webkit-scrollbar:hover {
-        background: var(--vs-palette-gray-light)
-    }
-
-    [b-3tx2fv4x6j]::-webkit-scrollbar:active {
-        background: var(--vs-palette-gray-light)
-    }
-
-[b-3tx2fv4x6j]::-webkit-scrollbar-thumb {
-    border: 2px solid transparent;
-}
-
-
-.vs-activity-bar-panel-root[b-3tx2fv4x6j] {
-    display: flex;
-    flex-direction: column;
-
-    width: 300px;
-    height: 100%;
-    min-width: 0;
-
-    margin-left: 5px;
-
-    overflow: hidden;
-
-    background: var(--vs-palette-surface);
-
-    border: 1px solid var(--vs-palette-primary);
-    border-radius: var(--vs-default-borderradius);
-}
-
-    .vs-activity-bar-panel-root.absolute[b-3tx2fv4x6j] {
-        position: absolute;
-        top: 0;
-        right: 0;
-
-        margin-left: 5px;
-
-        box-shadow: -5px 0 0 2.5px var(--vs-palette-background);
-
-        z-index: 10;
-    }
-
-    .vs-activity-bar-panel-header[b-3tx2fv4x6j] {
-        display: flex;
-        flex-direction: row;
-        justify-content: space-between;
-        flex-shrink: 0; 
-
-        padding: 5px 10px;
-
-        background: var(--vs-palette-surface);
-    }
-
-        .vs-activity-bar-panel-header-controls[b-3tx2fv4x6j] {
-            display: flex;
-            gap: 10px;
-        }
-
-    .vs-activity-bar-panel-content[b-3tx2fv4x6j] {
-        position: relative;
-
-        flex: 1;
-        width: 100%;
-        height: 100%;
-
-        padding: 5px 10px;
-
-        box-sizing: padding-box;
-
-        overflow: auto;
-    }
-/* /Components/BottomBar/Content/VsOutput.razor.rz.scp.css */
+/* /Components/BottomBar/Panel/Sections/VsOutput.razor.rz.scp.css */
 /* CSS for VsOutput component */
 
 
-.vs-output-root[b-7sm4glt2dz] {
+.vs-output-root[b-7nluozr6xm] {
     display: flex;
     flex-direction: column;
 
@@ -238,15 +238,15 @@
     overflow: hidden;
 }
 
-    .vs-output-settings[b-7sm4glt2dz] {
+    .vs-output-settings[b-7nluozr6xm] {
         flex-shrink: 0;
     }
 
-        [b-7sm4glt2dz] .vs-menu-root {
+        [b-7nluozr6xm] .vs-menu-root {
             background: var(--vs-palette-gray-light);
         }
 
-    .vs-output-logs[b-7sm4glt2dz] {
+    .vs-output-logs[b-7nluozr6xm] {
         display: flex;
         flex-direction: column;
 
@@ -255,6 +255,68 @@
         text-wrap: nowrap;
         font-size: 13px;
         font-family: Consolas, monospace;
+    }
+/* /Components/BottomBar/Panel/VsBottomBarPanel.razor.rz.scp.css */
+/* CSS for VsBottomBarPanel component */
+
+
+.vs-bottom-bar-panel-root[b-ey8dmxxxva] {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    height: 200px;
+
+    margin-top: 5px;
+
+    overflow: hidden;
+
+    background: var(--vs-palette-surface);
+
+    border: 1px solid var(--vs-palette-primary);
+    border-radius: var(--vs-default-borderradius);
+}
+
+    .vs-bottom-bar-panel-root.absolute[b-ey8dmxxxva] {
+        position: absolute;
+        left: 0;
+        bottom: 0;
+
+        margin-top: 0px;
+
+        box-shadow: -5px 0 0 8px var(--vs-palette-background);
+
+        z-index: 10;
+    }
+
+    .vs-bottom-bar-panel-header[b-ey8dmxxxva] {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        flex-shrink: 0; 
+
+        padding: 5px 10px;
+
+        background: var(--vs-palette-surface);
+    }
+
+        .vs-bottom-bar-panel-header-controls[b-ey8dmxxxva] {
+            display: flex;
+            gap: 10px;
+        }
+
+    .vs-bottom-bar-panel-section[b-ey8dmxxxva] {
+        position: relative;
+
+        flex: 1;
+        width: 100%;
+        height: 100px;
+
+        padding: 5px 10px;
+
+        box-sizing: padding-box;
+
+        overflow: auto;
     }
 /* /Components/BottomBar/VsBottomBar.razor.rz.scp.css */
 /* CSS for VsBottomBar component */
@@ -291,70 +353,6 @@
         .vs-bottom-bar-btn:hover[b-2gp9ezkoy7] {
             border-bottom: 5px solid var(--vs-palette-primary);
         }
-/* /Components/BottomBar/VsBottomBarPanel.razor.rz.scp.css */
-/* CSS for VsBottomBarPanel component */
-
-
-.vs-bottom-bar-panel-root[b-u0ehibn7sm] {
-    display: flex;
-    flex-direction: column;
-
-    width: 100%;
-    height: 200px;
-
-    margin-top: 5px;
-
-    overflow: hidden;
-
-    background: var(--vs-palette-surface);
-
-    border: 1px solid var(--vs-palette-primary);
-    border-radius: var(--vs-default-borderradius);
-
-    z-index: 11;
-}
-
-    .vs-bottom-bar-panel-root.absolute[b-u0ehibn7sm] {
-        position: absolute;
-        left: 0;
-        bottom: 0;
-
-        margin-top: 0px;
-
-        box-shadow: -5px 0 0 8px var(--vs-palette-background);
-
-        z-index: 11;
-    }
-
-    .vs-bottom-bar-panel-header[b-u0ehibn7sm] {
-        display: flex;
-        flex-direction: row;
-        justify-content: space-between;
-        flex-shrink: 0; 
-
-        padding: 5px 10px;
-
-        background: var(--vs-palette-surface);
-    }
-
-        .vs-bottom-bar-panel-header-controls[b-u0ehibn7sm] {
-            display: flex;
-            gap: 10px;
-        }
-
-    .vs-bottom-bar-panel-content[b-u0ehibn7sm] {
-        position: relative;
-
-        flex: 1;
-        width: 100%;
-        height: 100px;
-
-        padding: 5px 10px;
-
-        box-sizing: padding-box;
-
-        overflow: auto;
-    }
 /* /Components/Common/Menu/VsMenu.razor.rz.scp.css */
 /* CSS for VsMenu component */
 
@@ -674,7 +672,7 @@
 /* CSS for VsTabsBar component */
 
 
-.vs-tabsbar-root[b-v4hgzhx2fn] {
+.vs-tabs-bar-root[b-v4hgzhx2fn] {
     position: relative;
     display: flex;
     flex-wrap: wrap;
@@ -689,7 +687,7 @@
     z-index: 2;
 }
 
-    .vs-tabsbar-tab[b-v4hgzhx2fn] {
+    .vs-tabs-bar-tab[b-v4hgzhx2fn] {
         display: flex;
         align-items: center;
 
@@ -701,13 +699,13 @@
         text-decoration: none;
     }
 
-        .vs-tabsbar-tab:hover[b-v4hgzhx2fn] {
+        .vs-tabs-bar-tab:hover[b-v4hgzhx2fn] {
             background-color: var(--vs-palette-gray-light);
             border-radius: var(--vs-default-borderradius);
         }
 
 
-        .vs-tabsbar-tab.active[b-v4hgzhx2fn] {
+        .vs-tabs-bar-tab.active[b-v4hgzhx2fn] {
             margin-bottom: -1px;
 
             color: var(--vs-palette-text-active);
@@ -723,7 +721,7 @@
             z-index: 3;
         }
 
-            .vs-tabsbar-tab.active:hover[b-v4hgzhx2fn] {
+            .vs-tabs-bar-tab.active:hover[b-v4hgzhx2fn] {
                 background-color: var(--vs-palette-surface);
 
                 border-radius: 0;
@@ -731,13 +729,13 @@
                 border-top-right-radius: var(--vs-default-borderradius);
             }
 
-            .vs-tabsbar-tab.active *[b-v4hgzhx2fn] {
+            .vs-tabs-bar-tab.active *[b-v4hgzhx2fn] {
                 visibility: visible;
             }
 
 
 
-        .vs-tabsbar-tab-content[b-v4hgzhx2fn] {
+        .vs-tabs-bar-tab-content[b-v4hgzhx2fn] {
             padding: 5px 10px; 
 
             white-space: nowrap; 
@@ -745,7 +743,7 @@
             text-overflow: ellipsis;
         }
 
-        .vs-tabsbar-tab-pin[b-v4hgzhx2fn] {
+        .vs-tabs-bar-tab-pin[b-v4hgzhx2fn] {
             display: flex;
             align-items: center;
             justify-content: center;
@@ -758,16 +756,16 @@
             padding: 5px 10px;   
         }
 
-            .vs-tabsbar-tab-pin:hover[b-v4hgzhx2fn] {
+            .vs-tabs-bar-tab-pin:hover[b-v4hgzhx2fn] {
                 background-color: var(--vs-palette-action-disabled);
                 border-radius: var(--vs-default-borderradius);
             }
 
-            .vs-tabsbar-tab:hover .vs-tabsbar-tab-pin[b-v4hgzhx2fn] {
+            .vs-tabs-bar-tab:hover .vs-tabs-bar-tab-pin[b-v4hgzhx2fn] {
                 visibility: visible;
             }
 
-        .vs-tabsbar-tab-close[b-v4hgzhx2fn] {
+        .vs-tabs-bar-tab-close[b-v4hgzhx2fn] {
             display: flex;
             align-items: center;
             justify-content: center;
@@ -780,12 +778,12 @@
             padding: 5px 10px;   
         }
 
-            .vs-tabsbar-tab-close:hover[b-v4hgzhx2fn] {
+            .vs-tabs-bar-tab-close:hover[b-v4hgzhx2fn] {
                 background-color: var(--vs-palette-action-disabled);
                 border-radius: var(--vs-default-borderradius);
             }
 
-            .vs-tabsbar-tab:hover .vs-tabsbar-tab-close[b-v4hgzhx2fn] {
+            .vs-tabs-bar-tab:hover .vs-tabs-bar-tab-close[b-v4hgzhx2fn] {
                 visibility: visible;
             }
 /* /Layout/MainLayout.razor.rz.scp.css */
@@ -869,7 +867,7 @@
             overflow: hidden;
         }
         
-            [b-m2z3qs3z9j] .vs-tabsbar-root {
+            [b-m2z3qs3z9j] .vs-tabs-bar-root {
                 grid-area: tabsbar;
             }
 
@@ -905,7 +903,7 @@
             align-self: start; 
         }
 
-        [b-m2z3qs3z9j] .vs-bottom-bar-panel {
+        [b-m2z3qs3z9j] .vs-bottom-bar-root {
             grid-area: bottombar;
             
             justify-self: start;
