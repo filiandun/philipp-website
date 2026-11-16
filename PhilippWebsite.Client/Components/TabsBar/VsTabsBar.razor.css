@@ -25,6 +25,8 @@
         font-size: 13px;
         color: var(--vs-palette-text-secondary);
 
+        overflow: hidden;
+
         text-decoration: none;
     }
 
@@ -86,8 +88,7 @@
         }
 
             .vs-tabs-bar-tab-pin:hover {
-                background-color: var(--vs-palette-action-disabled);
-                border-radius: var(--vs-default-borderradius);
+                background-color: var(--vs-palette-gray-lighter);
             }
 
             .vs-tabs-bar-tab:hover .vs-tabs-bar-tab-pin {
@@ -108,8 +109,7 @@
         }
 
             .vs-tabs-bar-tab-close:hover {
-                background-color: var(--vs-palette-action-disabled);
-                border-radius: var(--vs-default-borderradius);
+                background-color: var(--vs-palette-gray-lighter);
             }
 
             .vs-tabs-bar-tab:hover .vs-tabs-bar-tab-close {

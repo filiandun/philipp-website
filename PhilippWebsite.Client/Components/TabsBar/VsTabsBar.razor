@@ -19,13 +19,13 @@
         <div class="vs-tabs-bar-tab @(TabsBarStateService.ActiveTab == tab ? "active" : "")" @onclick="() => this.TabsBarStateService.SetActive(tab)">
             <span class="vs-tabs-bar-tab-content">@tab.Name</span>
 
-            <span class="vs-tabs-bar-tab-pin" @onclick:stopPropagation="true">
+            <button class="vs-tabs-bar-tab-pin" @onclick:stopPropagation="true">
                 <VsIcon Class="vs-tabs-bar-tab-pin-icon" Icon="@VsIcons.TabsBar.Pin" IconSize="16" />
-            </span>
+            </button>
 
-            <span class="vs-tabs-bar-tab-close" @onclick="() => this.TabsBarStateService.Close(tab)" @onclick:stopPropagation="true">
+            <button class="vs-tabs-bar-tab-close" @onclick="() => this.TabsBarStateService.Close(tab)" @onclick:stopPropagation="true">
                 <VsIcon Class="vs-tabs-bar-tab-close-icon" Icon="@VsIcons.TabsBar.Close" IconSize="16" />
-            </span>
+            </button>
         </div>        
     }
 </div>
