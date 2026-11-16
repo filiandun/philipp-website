@@ -4,6 +4,7 @@ using PhilippWebsite.Server.Infrastructure;
 using PhilippWebsite.Server.Infrastructure.Storage;
 
 using PhilippWebsite.Server.Options;
+
 using PhilippWebsite.Server.Services.EditorContent;
 using PhilippWebsite.Server.Services.EditorContent.Content;
 using PhilippWebsite.Server.Services.EditorContent.Content.Source;
@@ -17,6 +18,7 @@ using PhilippWebsite.Server.Services.SolutionState.Tree;
 using PhilippWebsite.Server.Services.SolutionState.Tree.Providers;
 using PhilippWebsite.Server.Services.SolutionState.Tree.Providers.GitHub;
 using PhilippWebsite.Server.Services.SolutionState.Tree.Providers.Local;
+using PhilippWebsite.Server.Services.Webhooks;
 
 
 namespace PhilippWebsite.Server
@@ -103,6 +105,9 @@ namespace PhilippWebsite.Server
 
             builder.Services.AddScoped<ISolutionStateService, SolutionStateService>();
 
+            // webhooks
+
+            builder.Services.AddScoped<IGitHubWebhookService, GitHubWebhookService>();
 
             var app = builder.Build();
 

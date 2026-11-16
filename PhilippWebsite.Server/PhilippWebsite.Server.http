@@ -23,3 +23,8 @@ Accept: application/json
 
 POST {{PhilippWebsite.Server_HostAddress}}/RepositorySync/PostSync?repo={{repo}}
 Accept: application/json
+
+###
+
+GET {{PhilippWebsite.Server_HostAddress}}/webhooks/github
+Accept: application/json
