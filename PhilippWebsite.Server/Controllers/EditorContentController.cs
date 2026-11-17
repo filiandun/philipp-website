@@ -1,12 +1,13 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 
 using PhilippWebsite.Server.Services.EditorContent;
+using PhilippWebsite.Shared.Api;
 
 
 namespace PhilippWebsite.Server.Controllers
 {
     [ApiController]
-    [Route("[controller]")]
+    [Route(ApiRoutes.EditorContent)]
     public class EditorContentController : Controller
     {
         private readonly ILogger<EditorContentController> _logger;
@@ -21,8 +22,7 @@ namespace PhilippWebsite.Server.Controllers
             this._codeViewerService = codeViewerService;
         }
 
-
-        [HttpGet("GetContent", Name = "GetContent")]
+        [HttpGet]
         public async Task<ActionResult<string[]>> GetContent([FromQuery] string path)
         {
             this._logger.LogInformation("Request to Get Content by '{FilePath}'.", path);

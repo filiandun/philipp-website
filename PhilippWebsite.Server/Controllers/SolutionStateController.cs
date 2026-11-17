@@ -1,14 +1,14 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 
 using PhilippWebsite.Server.Services.SolutionState;
-
+using PhilippWebsite.Shared.Api;
 using PhilippWebsite.Shared.SolutionState;
 
 
 namespace PhilippWebsite.Server.Controllers
 {
     [ApiController]
-    [Route("[controller]")]
+    [Route(ApiRoutes.SolutionState)]
     public class SolutionStateController : ControllerBase
     {
         private readonly ILogger<SolutionStateController> _logger;
@@ -24,8 +24,8 @@ namespace PhilippWebsite.Server.Controllers
         }
 
 
-        [HttpGet("GetModel", Name = "GetModel")]
-        public async Task<ActionResult<SolutionStateModel>> GetModel()
+        [HttpGet]
+        public async Task<ActionResult<SolutionStateModel>> GetState()
         {
             this._logger.LogInformation("Request to Get Solution State.");
 

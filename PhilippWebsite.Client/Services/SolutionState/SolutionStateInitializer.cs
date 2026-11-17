@@ -39,7 +39,7 @@ namespace PhilippWebsite.Client.Services.SolutionState
         {
             this._logger.LogInformation("Get Solution State from Solution State Client.");
 
-            this._solutionState = await this._solutionStateClient.GetModel();
+            this._solutionState = await this._solutionStateClient.GetStateAsync();
 
 
             if (this._solutionState is null)

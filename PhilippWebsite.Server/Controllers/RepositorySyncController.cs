@@ -2,12 +2,13 @@
 
 using PhilippWebsite.Server.Models;
 using PhilippWebsite.Server.Services.RepositorySync;
+using PhilippWebsite.Shared.Api;
 
 
 namespace PhilippWebsite.Server.Controllers
 {
     [ApiController]
-    [Route("[controller]")]
+    [Route(ApiRoutes.RepositorySync)]
     public class RepositorySyncController : Controller
     {
         private readonly ILogger<RepositorySyncController> _logger;
@@ -23,7 +24,7 @@ namespace PhilippWebsite.Server.Controllers
         }
 
 
-        [HttpPost("PostSync", Name = "PostSync")]
+        [HttpPost]
         public async Task<ActionResult<Repository>> PostSync([FromQuery] string repo)
         {
             this._logger.LogInformation("Request to sync repo '{Repo}'.", repo);

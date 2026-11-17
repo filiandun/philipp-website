@@ -5,23 +5,22 @@ Accept: application/json
 
 ###
 
-# @file = Content/AboutMe.md
-@file = d
+@file = About Philipp/AboutMe.md
 
-GET {{PhilippWebsite.Server_HostAddress}}/EditorContent/GetContent?path={{file}}
+GET {{PhilippWebsite.Server_HostAddress}}/editor-content?path={{file}}
 Accept: application/json
 
 
 ###
 
-GET {{PhilippWebsite.Server_HostAddress}}/SolutionState/GetModel
+GET {{PhilippWebsite.Server_HostAddress}}/solution-state
 Accept: application/json
 
 ###
 
 @repo = philipp-website
 
-POST {{PhilippWebsite.Server_HostAddress}}/RepositorySync/PostSync?repo={{repo}}
+POST {{PhilippWebsite.Server_HostAddress}}/repository-sync?repo={{repo}}
 Accept: application/json
 
 ###

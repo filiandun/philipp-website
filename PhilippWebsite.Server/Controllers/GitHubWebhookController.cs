@@ -1,12 +1,13 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 
 using PhilippWebsite.Server.Services.Webhooks;
+using PhilippWebsite.Shared.Api;
 
 
 namespace PhilippWebsite.Server.Controllers
 {
     [ApiController]
-    [Route("webhooks/github")]
+    [Route(ApiRoutes.GitHubWebhooks)]
     public class GitHubWebhookController : Controller
     {
         private readonly ILogger<GitHubWebhookController> _logger;
@@ -25,6 +26,8 @@ namespace PhilippWebsite.Server.Controllers
         [HttpPost]
         public async Task<ActionResult> Receive(CancellationToken cancellationToken)
         {
+            this._logger.LogInformation("Request from GitHub Webhooks.");
+
             try
             {
                 await this._gitHubWebhookService.HandleAsync(this.Request, cancellationToken);

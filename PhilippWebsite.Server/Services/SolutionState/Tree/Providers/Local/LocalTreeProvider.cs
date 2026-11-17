@@ -31,7 +31,7 @@ namespace PhilippWebsite.Server.Services.SolutionState.Tree.Providers.Local
 
         public async Task<SolutionTreeItem> GetTreeAsync()
         {
-            if (this._memoryCache.TryGetValue(CacheKeys.LOCAL_PROJECT_TREE, out SolutionTreeItem? cachedTree) && cachedTree is not null)
+            if (this._memoryCache.TryGetValue(CacheKeys.LocalTree, out SolutionTreeItem? cachedTree) && cachedTree is not null)
             {
                 this._logger.LogInformation("Local tree loaded from cache.");
 
@@ -42,7 +42,7 @@ namespace PhilippWebsite.Server.Services.SolutionState.Tree.Providers.Local
 
             SolutionTreeItem solutionTree = await this.BuildTree();
 
-            this._memoryCache.Set(CacheKeys.LOCAL_PROJECT_TREE, solutionTree, TimeSpan.FromHours(1));
+            this._memoryCache.Set(CacheKeys.LocalTree, solutionTree, TimeSpan.FromHours(1));
             this._logger.LogInformation("Local tree successfully fetched and cached.");
 
             return solutionTree;
