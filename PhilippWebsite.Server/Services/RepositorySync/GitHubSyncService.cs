@@ -1,9 +1,11 @@
 ﻿using Microsoft.Extensions.Options;
 
+using PhilippWebsite.Server.Infrastructure.GitHub;
 using PhilippWebsite.Server.Infrastructure.Storage;
 
 using PhilippWebsite.Server.Models;
 using PhilippWebsite.Server.Options;
+
 using PhilippWebsite.Server.Services.RepositorySync.Content;
 using PhilippWebsite.Server.Services.SolutionState.Tree.Providers.GitHub;
 
@@ -15,14 +17,14 @@ namespace PhilippWebsite.Server.Services.RepositorySync
         private readonly ILogger<GitHubSyncService> _logger;
 
         private readonly HttpClient _httpClient;
-        private readonly GitHubContentOptions _options;
+        private readonly GitHubOptions _options;
 
         private readonly IRepositoryWriter _repositoryWriter;
 
         private readonly IRepositoryContentService _gitHubContentService;
 
 
-        public GitHubSyncService(ILogger<GitHubSyncService> logger, HttpClient httpClient, IOptions<GitHubContentOptions> options, IRepositoryWriter repositoryWriter, IRepositoryContentService gitHubContentService)
+        public GitHubSyncService(ILogger<GitHubSyncService> logger, HttpClient httpClient, IOptions<GitHubOptions> options, IRepositoryWriter repositoryWriter, IRepositoryContentService gitHubContentService)
         {
             this._logger = logger;
 
@@ -55,7 +57,7 @@ namespace PhilippWebsite.Server.Services.RepositorySync
 
         private async Task<GitHubTreeResponse> GetGitHubTreeAsync(string repo)
         {
-            string repoUrl = this._options.GetApiUrl(repo);
+            string repoUrl = GitHubSyncRoutes.GetApiUrl(this._options.Username, repo, this._options.Branch);
 
             this._logger.LogDebug("Http request to '{RepoUrl}'.", repoUrl);
 

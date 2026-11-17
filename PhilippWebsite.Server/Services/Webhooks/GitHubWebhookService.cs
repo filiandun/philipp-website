@@ -15,10 +15,10 @@ namespace PhilippWebsite.Server.Services.Webhooks
 
         private readonly IRepositorySyncService _repositorySyncService;
 
-        private readonly GitHubContentOptions _gitHubOptions;
+        private readonly GitHubOptions _gitHubOptions;
 
 
-        public GitHubWebhookService(ILogger<GitHubWebhookService> logger, IRepositorySyncService repositorySyncService, IOptions<GitHubContentOptions> gitHubOptions)
+        public GitHubWebhookService(ILogger<GitHubWebhookService> logger, IRepositorySyncService repositorySyncService, IOptions<GitHubOptions> gitHubOptions)
         {
             this._logger = logger;
 

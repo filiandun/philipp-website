@@ -4,72 +4,21 @@ using System.IO.Compression;
 using System.Text;
 
 using PhilippWebsite.Server.Options;
+using PhilippWebsite.Server.Infrastructure.GitHub;
 
 
 namespace PhilippWebsite.Server.Services.RepositorySync.Content
 {
     public class GitHubContentService : IRepositoryContentService
     {
-        private static readonly HashSet<string> _allowedFileExtensions = new(StringComparer.OrdinalIgnoreCase) // TODO вынести отсюда в статический класс типа options
-        {
-            // C#, .NET, WPF
-            ".cs",
-            ".razor",
-            ".xaml",
-            ".csproj",
-            ".sln",
-            ".slnx",
-            ".props",
-            ".targets",
-            ".resx",
-            ".config",
-
-            // VS Code Extension
-            ".ts",
-            ".tsx",
-            ".js",
-            ".mjs",
-            ".cjs",
-            ".json",
-            ".jsonc",
-            ".vscodeignore",
-
-            // Web (Blazor)
-            ".html",
-            ".htm",
-            ".css",
-            ".scss",
-            ".less",
-            ".svg",
-
-            // Docs
-            ".md",
-            ".txt",
-            ".yml",
-            ".yaml",
-            ".xml",
-            ".editorconfig",
-            ".gitattributes",
-            ".gitignore",
-            ".dockerignore",
-            ".http"
-        };
-
-        private static readonly HashSet<string> _allowedFileNames = new(StringComparer.OrdinalIgnoreCase)
-        {
-            "dockerfile",
-            "license",
-            "cname"
-        };
-
         private readonly ILogger<GitHubContentService> _logger;
 
         private readonly HttpClient _httpClient;
 
-        private readonly GitHubContentOptions _options;
+        private readonly GitHubOptions _options;
 
 
-        public GitHubContentService(ILogger<GitHubContentService> logger, HttpClient httpClient, IOptions<GitHubContentOptions> options)
+        public GitHubContentService(ILogger<GitHubContentService> logger, HttpClient httpClient, IOptions<GitHubOptions> options)
         {
             this._logger = logger;
 
@@ -95,7 +44,7 @@ namespace PhilippWebsite.Server.Services.RepositorySync.Content
         {
             this._logger.LogInformation("Get Content for repo '{Repo}' sha '{Sha}'.", repo, sha);
 
-            string url = $"https://api.github.com/repos/{this._options.Username}/{repo}/zipball/{sha}"; // TODO вынести в options или в константу
+            string url = GitHubContentRules.GetZipUrl(this._options.Username, repo, sha);
 
             var response = await this._httpClient.GetAsync(url);
 
@@ -122,7 +71,7 @@ namespace PhilippWebsite.Server.Services.RepositorySync.Content
 
                 this._logger.LogTrace("Handling entry '{EntryName}' has size '{EntryLength}' byte", entry.FullName, entry.Length);
 
-                if (!IsTextFile(entry.Name))
+                if (!GitHubContentRules.IsAllowedFile(entry.Name))
                 {
                     this._logger.LogTrace("Entry '{EntryName}' has not allowed extension.", entry.Name);
 
@@ -140,15 +89,6 @@ namespace PhilippWebsite.Server.Services.RepositorySync.Content
             }
 
             return dictionary;
-        }
-
-        public static bool IsTextFile(string path)
-        {
-            string fileName = Path.GetFileName(path);
-            if (_allowedFileNames.Contains(fileName)) return true;
-
-            string extension = Path.GetExtension(path);
-            return _allowedFileExtensions.Contains(extension);
         }
     }
 }

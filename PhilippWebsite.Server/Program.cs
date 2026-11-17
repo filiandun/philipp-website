@@ -62,7 +62,7 @@ namespace PhilippWebsite.Server
             // Options
 
             builder.Services.AddOptions<LocalContentOptions>().Bind(builder.Configuration.GetSection("LocalContent")).ValidateDataAnnotations().ValidateOnStart();
-            builder.Services.AddOptions<GitHubContentOptions>().Bind(builder.Configuration.GetSection("GitHubContent")).ValidateDataAnnotations().ValidateOnStart();
+            builder.Services.AddOptions<GitHubOptions>().Bind(builder.Configuration.GetSection("GitHubContent")).ValidateDataAnnotations().ValidateOnStart();
 
             builder.Services.AddOptions<SolutionStateOptions>().Bind(builder.Configuration.GetSection("SolutionState")).ValidateDataAnnotations().ValidateOnStart();
 
@@ -73,7 +73,6 @@ namespace PhilippWebsite.Server
 
             builder.Services.AddHttpClient<IRepositorySyncService, GitHubSyncService>(httpClient =>
             {
-                httpClient.BaseAddress = new Uri("https://api.github.com/");
                 httpClient.DefaultRequestHeaders.Add("User-Agent", "PhilippWebsite");
             });
 

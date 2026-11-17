@@ -16,10 +16,10 @@ namespace PhilippWebsite.Server.Services.SolutionState.Tree.Providers.GitHub
 
         private readonly IRepositoryReader _repositoryReader;
 
-        private readonly GitHubContentOptions _options;
+        private readonly GitHubOptions _options;
 
 
-        public GitHubTreeProvider(ILogger<GitHubTreeProvider> logger, IRepositoryReader repositoryReader, IOptions<GitHubContentOptions> options)
+        public GitHubTreeProvider(ILogger<GitHubTreeProvider> logger, IRepositoryReader repositoryReader, IOptions<GitHubOptions> options)
         {
             this._logger = logger;
 
