@@ -1,52 +1,46 @@
-﻿using Microsoft.Extensions.Options;
-
-using PhilippWebsite.Server.Infrastructure.GitHub;
-using PhilippWebsite.Server.Infrastructure.Storage;
+﻿using PhilippWebsite.Server.Infrastructure.Storage;
 
 using PhilippWebsite.Server.Models;
-using PhilippWebsite.Server.Options;
 
 using PhilippWebsite.Server.Services.RepositorySync.Content;
+using PhilippWebsite.Server.Services.RepositorySync.Tree;
+
 using PhilippWebsite.Server.Services.SolutionState.Tree.Providers.GitHub;
 
 
 namespace PhilippWebsite.Server.Services.RepositorySync
 {
-    public class GitHubSyncService : IRepositorySyncService
+    public class GitHubSyncService : IGitHubSyncService
     {
         private readonly ILogger<GitHubSyncService> _logger;
 
-        private readonly HttpClient _httpClient;
-        private readonly GitHubOptions _options;
-
         private readonly IRepositoryWriter _repositoryWriter;
 
-        private readonly IRepositoryContentService _gitHubContentService;
+        private readonly IGitHubTreeProvider _gitHubTreeProvider;
+        private readonly IGitHubContentProvider _gitHubContentProvider;
 
 
-        public GitHubSyncService(ILogger<GitHubSyncService> logger, HttpClient httpClient, IOptions<GitHubOptions> options, IRepositoryWriter repositoryWriter, IRepositoryContentService gitHubContentService)
+        public GitHubSyncService(ILogger<GitHubSyncService> logger, IRepositoryWriter repositoryWriter, IGitHubTreeProvider gitHubTreeProvider, IGitHubContentProvider gitHubContentService)
         {
             this._logger = logger;
 
-            this._httpClient = httpClient;
-            this._options = options.Value;
-
             this._repositoryWriter = repositoryWriter;
 
-            this._gitHubContentService = gitHubContentService;
+            this._gitHubTreeProvider = gitHubTreeProvider;
+            this._gitHubContentProvider = gitHubContentService;
         }
 
 
-        public async Task<Repository> SyncRepoAsync(string repo)
+        public async Task<Repository> SyncRepoAsync(string username, string repo, string branch) // TODO две первые задачи распараллелить можно
         {
-            this._logger.LogInformation("Get GitHub tree by repo '{Repo}'.", repo);
-            GitHubTreeResponse gitHubTree = await this.GetGitHubTreeAsync(repo);
+            this._logger.LogInformation("Get GitHub tree by username '{Username}', repo '{Repo}', branch '{Branch}'.", username, repo, branch);
+            GitHubTreeResponse gitHubTree = await this._gitHubTreeProvider.GetTreeAsync(username, repo, branch);
 
-            this._logger.LogInformation("Get GitHub content by repo '{Repo}' sha '{Sha}'.", repo, gitHubTree.Sha);
-            Dictionary<string, string> githubContent = await this._gitHubContentService.GetContentAsync(repo, gitHubTree.Sha);
+            this._logger.LogInformation("Get GitHub content by repo username '{Username}', '{Repo}', sha '{Sha}'.", username, repo, gitHubTree.Sha);
+            Dictionary<string, string> githubContent = await this._gitHubContentProvider.GetContentAsync(username, repo, gitHubTree.Sha);
 
             this._logger.LogInformation("Map GitHub tree repo '{Repo}' sha '{Sha}' to database model.", repo, gitHubTree.Sha);
-            Repository repository = this.MapGitHubTreeToRepository(repo, gitHubTree, githubContent);
+            Repository repository = this.MapGitHubToRepository(repo, gitHubTree, githubContent);
 
             this._logger.LogInformation("Update databse for repo '{Repo}' sha '{Sha}'", repository.Name, repository.LastCommitSha);
             await this._repositoryWriter.UpdateRepositoryAsync(repository);
@@ -55,35 +49,7 @@ namespace PhilippWebsite.Server.Services.RepositorySync
         }
 
 
-        private async Task<GitHubTreeResponse> GetGitHubTreeAsync(string repo)
-        {
-            string repoUrl = GitHubSyncRoutes.GetApiUrl(this._options.Username, repo, this._options.Branch);
-
-            this._logger.LogDebug("Http request to '{RepoUrl}'.", repoUrl);
-
-            HttpResponseMessage response = await this._httpClient.GetAsync(repoUrl);
-
-            if (!response.IsSuccessStatusCode)
-            {
-                this._logger.LogWarning("GitHub returned {StatusCode} for repo '{Repo}'.", response.StatusCode, repo);
-
-                throw new HttpRequestException($"GitHub returned {response.StatusCode} for repo '{repo}'.");
-            }
-
-            GitHubTreeResponse? gitHubTree = await response.Content.ReadFromJsonAsync<GitHubTreeResponse>();
-
-            if (gitHubTree is null)
-            {
-                this._logger.LogWarning("Repo '{Repo}' tree is null.", repo);
-
-                throw new HttpRequestException($"Repo '{repo}' tree is null.");
-            }
-
-            return gitHubTree;
-        }
-
-
-        private Repository MapGitHubTreeToRepository(string repo, GitHubTreeResponse gitHubTree, Dictionary<string, string> gitHubContent)
+        private Repository MapGitHubToRepository(string repo, GitHubTreeResponse gitHubTree, Dictionary<string, string> gitHubContent)
         {
             this._logger.LogInformation("Start map GitHub Tree by repo '{Repo}' to Repository.", repo);
 

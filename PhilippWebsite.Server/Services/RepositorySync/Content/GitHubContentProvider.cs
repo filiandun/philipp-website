@@ -1,36 +1,29 @@
-﻿using Microsoft.Extensions.Options;
-
-using System.IO.Compression;
+﻿using System.IO.Compression;
 using System.Text;
 
-using PhilippWebsite.Server.Options;
 using PhilippWebsite.Server.Infrastructure.GitHub;
 
 
 namespace PhilippWebsite.Server.Services.RepositorySync.Content
 {
-    public class GitHubContentService : IRepositoryContentService
+    public class GitHubContentProvider : IGitHubContentProvider
     {
-        private readonly ILogger<GitHubContentService> _logger;
+        private readonly ILogger<GitHubContentProvider> _logger;
 
         private readonly HttpClient _httpClient;
 
-        private readonly GitHubOptions _options;
 
-
-        public GitHubContentService(ILogger<GitHubContentService> logger, HttpClient httpClient, IOptions<GitHubOptions> options)
+        public GitHubContentProvider(ILogger<GitHubContentProvider> logger, HttpClient httpClient)
         {
             this._logger = logger;
 
             this._httpClient = httpClient;
-
-            this._options = options.Value;
         }
 
 
-        public async Task<Dictionary<string, string>> GetContentAsync(string repo, string sha)
+        public async Task<Dictionary<string, string>> GetContentAsync(string username, string repo, string sha)
         {
-            using ZipArchive archiveContent = await this.GetGitHubArchive(repo, sha);
+            using ZipArchive archiveContent = await this.GetGitHubArchive(username, repo, sha);
 
             Dictionary<string, string> fileContents = await this.MapArchiveToDictionary(archiveContent);
 
@@ -40,11 +33,11 @@ namespace PhilippWebsite.Server.Services.RepositorySync.Content
         }
 
 
-        private async Task<ZipArchive> GetGitHubArchive(string repo, string sha)
+        private async Task<ZipArchive> GetGitHubArchive(string username, string repo, string sha)
         {
             this._logger.LogInformation("Get Content for repo '{Repo}' sha '{Sha}'.", repo, sha);
 
-            string url = GitHubContentRules.GetZipUrl(this._options.Username, repo, sha);
+            string url = GitHubContentRules.GetZipUrl(username, repo, sha);
 
             var response = await this._httpClient.GetAsync(url);
 

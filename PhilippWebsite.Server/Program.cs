@@ -12,12 +12,13 @@ using PhilippWebsite.Server.Services.EditorContent.Syntax;
 
 using PhilippWebsite.Server.Services.RepositorySync;
 using PhilippWebsite.Server.Services.RepositorySync.Content;
-
+using PhilippWebsite.Server.Services.RepositorySync.Tree;
 using PhilippWebsite.Server.Services.SolutionState;
 using PhilippWebsite.Server.Services.SolutionState.Tree;
 using PhilippWebsite.Server.Services.SolutionState.Tree.Providers;
 using PhilippWebsite.Server.Services.SolutionState.Tree.Providers.GitHub;
 using PhilippWebsite.Server.Services.SolutionState.Tree.Providers.Local;
+
 using PhilippWebsite.Server.Services.Webhooks;
 
 
@@ -71,12 +72,18 @@ namespace PhilippWebsite.Server
 
             // cache
 
-            builder.Services.AddHttpClient<IRepositorySyncService, GitHubSyncService>(httpClient =>
+            builder.Services.AddHttpClient<IGitHubSyncService, GitHubSyncService>(httpClient =>
             {
                 httpClient.DefaultRequestHeaders.Add("User-Agent", "PhilippWebsite");
             });
 
-            builder.Services.AddHttpClient<IRepositoryContentService, GitHubContentService>(httpClient =>
+
+            builder.Services.AddHttpClient<IGitHubTreeProvider, Services.RepositorySync.Tree.GitHubTreeProvider>(httpClient =>
+            {
+                httpClient.DefaultRequestHeaders.Add("User-Agent", "PhilippWebsite");
+            });
+
+            builder.Services.AddHttpClient<IGitHubContentProvider, GitHubContentProvider>(httpClient =>
             {
                 httpClient.DefaultRequestHeaders.Add("User-Agent", "PhilippWebsite");
             });
@@ -84,7 +91,7 @@ namespace PhilippWebsite.Server
             // tree
 
             builder.Services.AddScoped<ITreeProvider, LocalTreeProvider>();
-            builder.Services.AddScoped<ITreeProvider, GitHubTreeProvider>();
+            builder.Services.AddScoped<ITreeProvider, Services.SolutionState.Tree.Providers.GitHub.GitHubTreeProvider>();
 
             builder.Services.AddScoped<ISolutionTreeService, SolutionTreeService>();
 
@@ -94,7 +101,6 @@ namespace PhilippWebsite.Server
             builder.Services.AddScoped<IFileSource, GitHubFileSource>();
 
             builder.Services.AddScoped<IFileContentService, FileContentService>();
-
 
             builder.Services.AddScoped<ISyntaxHighlighterService, SyntaxHighlighterService>();
 

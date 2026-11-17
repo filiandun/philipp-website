@@ -1,10 +1,9 @@
 ﻿using Microsoft.Extensions.Options;
+using System.Text.Json;
 
 using PhilippWebsite.Server.Models.Webhooks;
 using PhilippWebsite.Server.Options;
 using PhilippWebsite.Server.Services.RepositorySync;
-
-using System.Text.Json;
 
 
 namespace PhilippWebsite.Server.Services.Webhooks
@@ -13,12 +12,12 @@ namespace PhilippWebsite.Server.Services.Webhooks
     {
         private readonly ILogger<GitHubWebhookService> _logger;
 
-        private readonly IRepositorySyncService _repositorySyncService;
+        private readonly IGitHubSyncService _repositorySyncService;
 
         private readonly GitHubOptions _gitHubOptions;
 
 
-        public GitHubWebhookService(ILogger<GitHubWebhookService> logger, IRepositorySyncService repositorySyncService, IOptions<GitHubOptions> gitHubOptions)
+        public GitHubWebhookService(ILogger<GitHubWebhookService> logger, IGitHubSyncService repositorySyncService, IOptions<GitHubOptions> gitHubOptions)
         {
             this._logger = logger;
 

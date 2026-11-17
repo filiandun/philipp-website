@@ -13,10 +13,10 @@ namespace PhilippWebsite.Server.Controllers
     {
         private readonly ILogger<RepositorySyncController> _logger;
 
-        private readonly IRepositorySyncService _repositorySyncService;
+        private readonly IGitHubSyncService _repositorySyncService;
 
 
-        public RepositorySyncController(ILogger<RepositorySyncController> logger, IRepositorySyncService repositorySyncService)
+        public RepositorySyncController(ILogger<RepositorySyncController> logger, IGitHubSyncService repositorySyncService)
         {
             this._logger = logger;
 
@@ -25,13 +25,13 @@ namespace PhilippWebsite.Server.Controllers
 
 
         [HttpPost]
-        public async Task<ActionResult<Repository>> PostSync([FromQuery] string repo)
+        public async Task<ActionResult<Repository>> PostSync([FromQuery] string username, [FromQuery]string repo, [FromQuery]string branch)
         {
             this._logger.LogInformation("Request to sync repo '{Repo}'.", repo);
 
             try
             {
-                Repository repository = await this._repositorySyncService.SyncRepoAsync(repo);
+                Repository repository = await this._repositorySyncService.SyncRepoAsync(username, repo, branch);
 
                 return Ok(repository);
             }
