@@ -1,21 +1,22 @@
 ﻿using Microsoft.Extensions.Options;
 
 using PhilippWebsite.Server.Infrastructure.Storage;
+using PhilippWebsite.Server.Models;
 using PhilippWebsite.Server.Options;
 
 
 namespace PhilippWebsite.Server.Services.EditorContent.Content.Source
 {
-    public class GitHubFileSource : IFileSource
+    public class RepositoryFileSource : IFileSource
     {
-        private readonly ILogger<GitHubFileSource> _logger;
+        private readonly ILogger<RepositoryFileSource> _logger;
 
         private readonly IRepositoryReader _repositoryReader;
 
         private readonly RepositoryContentOptions _options;
 
 
-        public GitHubFileSource(ILogger<GitHubFileSource> logger, IOptions<RepositoryContentOptions> options, IRepositoryReader repositoryReader)
+        public RepositoryFileSource(ILogger<RepositoryFileSource> logger, IOptions<RepositoryContentOptions> options, IRepositoryReader repositoryReader)
         {
             this._logger = logger;
 
@@ -34,7 +35,7 @@ namespace PhilippWebsite.Server.Services.EditorContent.Content.Source
 
             this._logger.LogDebug("Path '{Path}' file content cut to '{SubPath}'.", path, subPath);
 
-            Models.FileContent? fileContent = await this._repositoryReader.GetFileContentAsync(subPath);
+            FileContent? fileContent = await this._repositoryReader.GetFileContentAsync(subPath);
 
             if (fileContent is null)
             {

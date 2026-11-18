@@ -8,18 +8,18 @@ using PhilippWebsite.Server.Services.Common;
 using PhilippWebsite.Shared.SolutionState;
 
 
-namespace PhilippWebsite.Server.Services.SolutionState.Tree.Providers.GitHub
+namespace PhilippWebsite.Server.Services.SolutionState.Tree.Providers
 {
-    public class GitHubTreeProvider : ITreeProvider
+    public class RepositoryTreeProvider : ITreeProvider
     { 
-        private readonly ILogger<GitHubTreeProvider> _logger;
+        private readonly ILogger<RepositoryTreeProvider> _logger;
 
         private readonly IRepositoryReader _repositoryReader;
 
         private readonly RepositoryContentOptions _options;
 
 
-        public GitHubTreeProvider(ILogger<GitHubTreeProvider> logger, IRepositoryReader repositoryReader, IOptions<RepositoryContentOptions> options)
+        public RepositoryTreeProvider(ILogger<RepositoryTreeProvider> logger, IRepositoryReader repositoryReader, IOptions<RepositoryContentOptions> options)
         {
             this._logger = logger;
 

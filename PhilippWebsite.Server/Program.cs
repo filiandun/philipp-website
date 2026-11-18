@@ -17,8 +17,6 @@ using PhilippWebsite.Server.Services.RepositorySync.Tree;
 using PhilippWebsite.Server.Services.SolutionState;
 using PhilippWebsite.Server.Services.SolutionState.Tree;
 using PhilippWebsite.Server.Services.SolutionState.Tree.Providers;
-using PhilippWebsite.Server.Services.SolutionState.Tree.Providers.GitHub;
-using PhilippWebsite.Server.Services.SolutionState.Tree.Providers.Local;
 
 using PhilippWebsite.Server.Services.Webhooks;
 
@@ -94,14 +92,14 @@ namespace PhilippWebsite.Server
             // tree
 
             builder.Services.AddScoped<ITreeProvider, LocalTreeProvider>();
-            builder.Services.AddScoped<ITreeProvider, Services.SolutionState.Tree.Providers.GitHub.GitHubTreeProvider>();
+            builder.Services.AddScoped<ITreeProvider, RepositoryTreeProvider>();
 
             builder.Services.AddScoped<ISolutionTreeService, SolutionTreeService>();
 
             // file content
 
             builder.Services.AddScoped<IFileSource, LocalFileSource>();
-            builder.Services.AddScoped<IFileSource, GitHubFileSource>();
+            builder.Services.AddScoped<IFileSource, RepositoryFileSource>();
 
             builder.Services.AddScoped<IFileContentService, FileContentService>();
 

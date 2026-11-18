@@ -8,7 +8,7 @@ using PhilippWebsite.Server.Services.Common;
 using PhilippWebsite.Shared.SolutionState;
 
 
-namespace PhilippWebsite.Server.Services.SolutionState.Tree.Providers.Local
+namespace PhilippWebsite.Server.Services.SolutionState.Tree.Providers
 {
     public class LocalTreeProvider : ITreeProvider
     {
