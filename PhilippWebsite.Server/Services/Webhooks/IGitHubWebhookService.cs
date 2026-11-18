@@ -1,7 +1,8 @@
-﻿namespace PhilippWebsite.Server.Services.Webhooks
+﻿
+namespace PhilippWebsite.Server.Services.Webhooks
 {
     public interface IGitHubWebhookService
     {
-        public Task HandleAsync(HttpRequest request, CancellationToken cancellationToken);
+        public Task<GitHubWebhookResult> HandleAsync(HttpRequest request, CancellationToken cancellationToken);
     }
 }

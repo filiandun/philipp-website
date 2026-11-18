@@ -1,10 +1,11 @@
-﻿using Microsoft.Extensions.Options;
+﻿using System.Security.Cryptography;
+using System.Text;
 using System.Text.Json;
 
+using Microsoft.Extensions.Options;
+
 using PhilippWebsite.Server.Models.Webhooks;
-
 using PhilippWebsite.Server.Options;
-
 using PhilippWebsite.Server.Services.RepositorySync;
 
 
@@ -29,41 +30,68 @@ namespace PhilippWebsite.Server.Services.Webhooks
         }
 
 
-        public async Task HandleAsync(HttpRequest request, CancellationToken cancellationToken)
+        public async Task<GitHubWebhookResult> HandleAsync(HttpRequest request, CancellationToken cancellationToken)
         {
             string eventName = request.Headers["X-GitHub-Event"].ToString();
             if (!string.Equals(eventName, "push", StringComparison.OrdinalIgnoreCase))
             {
                 this._logger.LogDebug("Unexpected GitHub event '{EventName}'.", eventName);
 
-                return;
+                return GitHubWebhookResult.Ignored;
             }
 
             using MemoryStream bodyStream = new MemoryStream();
             await request.Body.CopyToAsync(bodyStream, cancellationToken);
-            byte[] body = bodyStream.ToArray();
+            ReadOnlyMemory<byte> body = bodyStream.TryGetBuffer(out ArraySegment<byte> segment) ? segment : bodyStream.ToArray();
 
-            GitHubPushEvent? pushEvent = JsonSerializer.Deserialize<GitHubPushEvent>(body);
+            if (!this.IsValidSignature(request, body))
+            {
+                this._logger.LogWarning("Invalid GitHub webhook signature.");
+
+                return GitHubWebhookResult.InvalidSignature;
+            }
+
+            GitHubPushEvent? pushEvent = JsonSerializer.Deserialize<GitHubPushEvent>(body.Span);
 
             if (pushEvent?.Repository?.Name is null || pushEvent.Repository.Owner?.Login is null || pushEvent.Ref is null)
             {
-                throw new InvalidDataException("GitHub push payload does not contain required fields.");
+                this._logger.LogWarning("GitHub push payload does not contain required fields.");
+
+                return GitHubWebhookResult.InvalidPayload;
             }
 
-            bool isExpectedOwner = string.Equals(pushEvent.Repository.Owner.Login, this._gitHubOptions.Username, StringComparison.OrdinalIgnoreCase);
-            bool isAllowedRepository = this._gitHubOptions.Repositories.Contains(pushEvent.Repository.Name);
-            bool isExpectedBranch = string.Equals(pushEvent.Ref, $"refs/heads/{this._gitHubOptions.Branch}", StringComparison.OrdinalIgnoreCase);
-
-            if (!isExpectedOwner || !isAllowedRepository || !isExpectedBranch)
+            if (!this.IsAllowedPayload(pushEvent.Repository.Owner.Login, pushEvent.Repository.Name, pushEvent.Ref))
             {
                 this._logger.LogWarning("Ignoring GitHub push for repository '{Repository}' and ref '{Ref}'.", pushEvent.Repository.FullName, pushEvent.Ref);
 
-                return;
+                return GitHubWebhookResult.Ignored;
             }
 
             this._logger.LogInformation("Handling GitHub push for repository '{Repository}' and ref '{Ref}'.", pushEvent.Repository.FullName, pushEvent.Ref);
 
             //await this._repositorySyncService.SyncRepoAsync(pushEvent.Repository.Name);
+
+            return GitHubWebhookResult.Accepted;
+        }
+
+
+        private bool IsValidSignature(HttpRequest request, ReadOnlyMemory<byte> body)
+        {
+            string signature = request.Headers["X-Hub-Signature-256"].ToString();
+
+            string expectedSignature = "sha256=" + Convert.ToHexString(HMACSHA256.HashData(Encoding.UTF8.GetBytes(this._gitHubOptions.Secret), body.Span)).ToLowerInvariant();
+
+            return CryptographicOperations.FixedTimeEquals(Encoding.UTF8.GetBytes(signature), Encoding.UTF8.GetBytes(expectedSignature));
+        }
+
+
+        private bool IsAllowedPayload(string username, string repo, string branch)
+        {
+            bool isExpectedOwner = string.Equals(username, this._gitHubOptions.Username, StringComparison.OrdinalIgnoreCase);
+            bool isAllowedRepository = this._gitHubOptions.Repositories.Contains(repo);
+            bool isExpectedBranch = string.Equals(branch, $"refs/heads/{this._gitHubOptions.Branch}", StringComparison.OrdinalIgnoreCase);
+
+            return isExpectedOwner && isAllowedRepository && isExpectedBranch;
         }
     }
 }

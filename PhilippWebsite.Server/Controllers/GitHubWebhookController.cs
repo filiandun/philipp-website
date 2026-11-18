@@ -30,15 +30,23 @@ namespace PhilippWebsite.Server.Controllers
 
             try
             {
-                await this._gitHubWebhookService.HandleAsync(this.Request, cancellationToken);
+                GitHubWebhookResult webhookResult = await this._gitHubWebhookService.HandleAsync(this.Request, cancellationToken);
 
-                return Ok();
+                return webhookResult switch
+                {
+                    GitHubWebhookResult.Accepted => this.Ok(),
+                    GitHubWebhookResult.InvalidSignature => this.Unauthorized(),
+                    GitHubWebhookResult.InvalidPayload => this.BadRequest(),
+                    GitHubWebhookResult.Ignored => this.NoContent(),
+
+                    _ => this.StatusCode(StatusCodes.Status500InternalServerError)
+                };
             }
             catch (Exception ex)
             {
                 this._logger.LogError(ex, "Error occurred while retrieving the GitHub Webhook.");
 
-                return StatusCode(500, "Internal server error occurred while retrieving the GitHub Webhook.");
+                return StatusCode(StatusCodes.Status500InternalServerError, "Internal server error occurred while retrieving the GitHub Webhook.");
             }
         }
     }
