@@ -5,8 +5,6 @@ using PhilippWebsite.Server.Models;
 using PhilippWebsite.Server.Services.RepositorySync.Content;
 using PhilippWebsite.Server.Services.RepositorySync.Tree;
 
-using PhilippWebsite.Server.Services.SolutionState.Tree.Providers.GitHub;
-
 
 namespace PhilippWebsite.Server.Services.RepositorySync
 {

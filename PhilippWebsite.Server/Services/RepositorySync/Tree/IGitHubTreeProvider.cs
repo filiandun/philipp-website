@@ -1,7 +1,4 @@
-﻿using PhilippWebsite.Server.Services.SolutionState.Tree.Providers.GitHub;
-
-
-namespace PhilippWebsite.Server.Services.RepositorySync.Tree
+﻿namespace PhilippWebsite.Server.Services.RepositorySync.Tree
 {
     public interface IGitHubTreeProvider
     {

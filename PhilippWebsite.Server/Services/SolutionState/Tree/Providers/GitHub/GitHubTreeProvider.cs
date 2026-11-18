@@ -4,7 +4,7 @@ using PhilippWebsite.Server.Infrastructure.Storage;
 using PhilippWebsite.Server.Models;
 using PhilippWebsite.Server.Options;
 using PhilippWebsite.Server.Services.Common;
-using PhilippWebsite.Server.Services.SolutionState.Tree.Providers;
+
 using PhilippWebsite.Shared.SolutionState;
 
 
@@ -79,14 +79,14 @@ namespace PhilippWebsite.Server.Services.SolutionState.Tree.Providers.GitHub
         private List<SolutionTreeItem> MapRepositoryToSolutionTree(IEnumerable<FileNode> fileNodes, string repo)
         {
             return fileNodes.OrderByDescending(f => f.IsDirectory).ThenBy(f => f.Name).Select(fileNode => new SolutionTreeItem
-                    {
-                        Name = fileNode.Name,
-                        TreePath = PathHelper.Combine(this._options.SectionName, fileNode.Path),
+            {
+                Name = fileNode.Name,
+                TreePath = PathHelper.Combine(this._options.SectionName, fileNode.Path),
 
-                        Type = fileNode.IsDirectory ? SolutionTreeItemType.Folder : SolutionTreeItemType.File,
+                Type = fileNode.IsDirectory ? SolutionTreeItemType.Folder : SolutionTreeItemType.File,
 
-                        Children = this.MapRepositoryToSolutionTree(fileNode.Children, repo)
-                    }).ToList();
+                Children = this.MapRepositoryToSolutionTree(fileNode.Children, repo)
+            }).ToList();
         }
     }
 }

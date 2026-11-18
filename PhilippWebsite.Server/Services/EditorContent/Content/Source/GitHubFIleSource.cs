@@ -32,18 +32,18 @@ namespace PhilippWebsite.Server.Services.EditorContent.Content.Source
         {
             string subPath = path.Substring(this._options.SectionName.Length + 1);
 
-            this._logger.LogDebug("Path '{Path}' GitHub file content cut to '{SubPath}'.", path, subPath);
+            this._logger.LogDebug("Path '{Path}' file content cut to '{SubPath}'.", path, subPath);
 
             Models.FileContent? fileContent = await this._repositoryReader.GetFileContentAsync(subPath);
 
             if (fileContent is null)
             {
-                this._logger.LogWarning("Database return null for GitHub file content by '{Path}'.", subPath);
+                this._logger.LogWarning("Database return null for file content by '{Path}'.", subPath);
 
-                throw new FileNotFoundException($"Database return null for GitHub file content by '{subPath}'.");
+                throw new FileNotFoundException($"Database return null for file content by '{subPath}'.");
             }
 
-            this._logger.LogInformation("Success loading from databse GitHub file content '{Path}'.", path);
+            this._logger.LogInformation("Success loading from storage file content '{Path}'.", path);
 
             return fileContent.Text;
         }

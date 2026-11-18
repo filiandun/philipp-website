@@ -1,7 +1,7 @@
 ﻿using System.Text.Json.Serialization;
 
 
-namespace PhilippWebsite.Server.Services.SolutionState.Tree.Providers.GitHub
+namespace PhilippWebsite.Server.Services.RepositorySync.Tree
 {
     public class GitHubTreeItem
     {

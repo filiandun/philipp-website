@@ -1,7 +1,5 @@
 ﻿using PhilippWebsite.Server.Infrastructure.GitHub;
 
-using PhilippWebsite.Server.Services.SolutionState.Tree.Providers.GitHub;
-
 
 namespace PhilippWebsite.Server.Services.RepositorySync.Tree
 {
