@@ -13,6 +13,7 @@ using PhilippWebsite.Server.Services.EditorContent.Syntax;
 using PhilippWebsite.Server.Services.RepositorySync;
 using PhilippWebsite.Server.Services.RepositorySync.Content;
 using PhilippWebsite.Server.Services.RepositorySync.Tree;
+
 using PhilippWebsite.Server.Services.SolutionState;
 using PhilippWebsite.Server.Services.SolutionState.Tree;
 using PhilippWebsite.Server.Services.SolutionState.Tree.Providers;
@@ -62,8 +63,10 @@ namespace PhilippWebsite.Server
 
             // Options
 
+            builder.Services.AddOptions<GitHubSyncOptions>().Bind(builder.Configuration.GetSection("GitHubSync")).ValidateDataAnnotations().ValidateOnStart();
+
             builder.Services.AddOptions<LocalContentOptions>().Bind(builder.Configuration.GetSection("LocalContent")).ValidateDataAnnotations().ValidateOnStart();
-            builder.Services.AddOptions<GitHubOptions>().Bind(builder.Configuration.GetSection("GitHubContent")).ValidateDataAnnotations().ValidateOnStart();
+            builder.Services.AddOptions<RepositoryContentOptions>().Bind(builder.Configuration.GetSection("RepositoryContent")).ValidateDataAnnotations().ValidateOnStart();
 
             builder.Services.AddOptions<SolutionStateOptions>().Bind(builder.Configuration.GetSection("SolutionState")).ValidateDataAnnotations().ValidateOnStart();
 

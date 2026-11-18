@@ -2,7 +2,9 @@
 using System.Text.Json;
 
 using PhilippWebsite.Server.Models.Webhooks;
+
 using PhilippWebsite.Server.Options;
+
 using PhilippWebsite.Server.Services.RepositorySync;
 
 
@@ -14,10 +16,10 @@ namespace PhilippWebsite.Server.Services.Webhooks
 
         private readonly IGitHubSyncService _repositorySyncService;
 
-        private readonly GitHubOptions _gitHubOptions;
+        private readonly GitHubSyncOptions _gitHubOptions;
 
 
-        public GitHubWebhookService(ILogger<GitHubWebhookService> logger, IGitHubSyncService repositorySyncService, IOptions<GitHubOptions> gitHubOptions)
+        public GitHubWebhookService(ILogger<GitHubWebhookService> logger, IGitHubSyncService repositorySyncService, IOptions<GitHubSyncOptions> gitHubOptions)
         {
             this._logger = logger;
 
@@ -49,7 +51,7 @@ namespace PhilippWebsite.Server.Services.Webhooks
             }
 
             bool isExpectedOwner = string.Equals(pushEvent.Repository.Owner.Login, this._gitHubOptions.Username, StringComparison.OrdinalIgnoreCase);
-            bool isAllowedRepository = this._gitHubOptions.Repositories.ContainsKey(pushEvent.Repository.Name);
+            bool isAllowedRepository = this._gitHubOptions.Repositories.Contains(pushEvent.Repository.Name);
             bool isExpectedBranch = string.Equals(pushEvent.Ref, $"refs/heads/{this._gitHubOptions.Branch}", StringComparison.OrdinalIgnoreCase);
 
             if (!isExpectedOwner || !isAllowedRepository || !isExpectedBranch)

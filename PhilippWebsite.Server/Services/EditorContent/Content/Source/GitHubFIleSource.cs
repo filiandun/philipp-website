@@ -12,10 +12,10 @@ namespace PhilippWebsite.Server.Services.EditorContent.Content.Source
 
         private readonly IRepositoryReader _repositoryReader;
 
-        private readonly GitHubOptions _options;
+        private readonly RepositoryContentOptions _options;
 
 
-        public GitHubFileSource(ILogger<GitHubFileSource> logger, IOptions<GitHubOptions> options, IRepositoryReader repositoryReader)
+        public GitHubFileSource(ILogger<GitHubFileSource> logger, IOptions<RepositoryContentOptions> options, IRepositoryReader repositoryReader)
         {
             this._logger = logger;
 
