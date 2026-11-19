@@ -12,8 +12,9 @@ using PhilippWebsite.Server.Services.EditorContent.Syntax;
 
 using PhilippWebsite.Server.Services.RepositorySync;
 using PhilippWebsite.Server.Services.RepositorySync.Content;
+using PhilippWebsite.Server.Services.RepositorySync.Queue;
 using PhilippWebsite.Server.Services.RepositorySync.Tree;
-
+using PhilippWebsite.Server.Services.RepositorySync.Worker;
 using PhilippWebsite.Server.Services.SolutionState;
 using PhilippWebsite.Server.Services.SolutionState.Tree;
 using PhilippWebsite.Server.Services.SolutionState.Tree.Providers;
@@ -73,18 +74,17 @@ namespace PhilippWebsite.Server
 
             // cache
 
-            builder.Services.AddHttpClient<IGitHubSyncService, GitHubSyncService>(httpClient =>
-            {
-                httpClient.DefaultRequestHeaders.Add("User-Agent", "PhilippWebsite");
-            });
-
-
-            builder.Services.AddHttpClient<IGitHubTreeProvider, Services.RepositorySync.Tree.GitHubTreeProvider>(httpClient =>
+            builder.Services.AddHttpClient<IGitHubTreeProvider, GitHubTreeProvider>(httpClient =>
             {
                 httpClient.DefaultRequestHeaders.Add("User-Agent", "PhilippWebsite");
             });
 
             builder.Services.AddHttpClient<IGitHubContentProvider, GitHubContentProvider>(httpClient =>
+            {
+                httpClient.DefaultRequestHeaders.Add("User-Agent", "PhilippWebsite");
+            });
+
+            builder.Services.AddHttpClient<IGitHubSyncService, GitHubSyncService>(httpClient =>
             {
                 httpClient.DefaultRequestHeaders.Add("User-Agent", "PhilippWebsite");
             });
@@ -113,14 +113,17 @@ namespace PhilippWebsite.Server
 
             // webhooks
 
+            builder.Services.AddSingleton<RepositorySyncCoordinator>();
+
+            builder.Services.AddSingleton<IRepositorySyncReader>(provider => provider.GetRequiredService<RepositorySyncCoordinator>());
+            builder.Services.AddSingleton<IRepositorySyncWriter>(provider => provider.GetRequiredService<RepositorySyncCoordinator>());
+
+            builder.Services.AddHostedService<RepositorySyncWorker>();
+
             builder.Services.AddScoped<IGitHubWebhookService, GitHubWebhookService>();
 
+
             var app = builder.Build();
-
-
-            // CORS
-
-            app.UseCors("AllowLocalFront");
 
 
             // Db auto migration
@@ -135,13 +138,15 @@ namespace PhilippWebsite.Server
 
             // Configure the HTTP request pipeline.
 
+            // CORS
+
+            app.UseCors("AllowLocalFront");
+
             if (app.Environment.IsDevelopment())
             {
                 app.MapOpenApi();
                 app.UseHttpsRedirection();
             }
-
-            app.UseAuthorization();
 
             app.MapControllers();
 

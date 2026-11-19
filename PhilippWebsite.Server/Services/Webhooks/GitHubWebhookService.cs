@@ -6,7 +6,7 @@ using Microsoft.Extensions.Options;
 
 using PhilippWebsite.Server.Models.Webhooks;
 using PhilippWebsite.Server.Options;
-using PhilippWebsite.Server.Services.RepositorySync;
+using PhilippWebsite.Server.Services.RepositorySync.Queue;
 
 
 namespace PhilippWebsite.Server.Services.Webhooks
@@ -15,16 +15,16 @@ namespace PhilippWebsite.Server.Services.Webhooks
     {
         private readonly ILogger<GitHubWebhookService> _logger;
 
-        private readonly IGitHubSyncService _repositorySyncService;
+        private readonly IRepositorySyncWriter _repositorySyncWriter;
 
         private readonly GitHubSyncOptions _gitHubOptions;
 
 
-        public GitHubWebhookService(ILogger<GitHubWebhookService> logger, IGitHubSyncService repositorySyncService, IOptions<GitHubSyncOptions> gitHubOptions)
+        public GitHubWebhookService(ILogger<GitHubWebhookService> logger, IRepositorySyncWriter repositorySyncWriter, IOptions<GitHubSyncOptions> gitHubOptions)
         {
             this._logger = logger;
 
-            this._repositorySyncService = repositorySyncService;
+            this._repositorySyncWriter = repositorySyncWriter;
 
             this._gitHubOptions = gitHubOptions.Value;
         }
@@ -60,6 +60,13 @@ namespace PhilippWebsite.Server.Services.Webhooks
                 return GitHubWebhookResult.InvalidPayload;
             }
 
+            if (string.IsNullOrWhiteSpace(pushEvent.After))
+            {
+                this._logger.LogWarning("GitHub push payload does not contain commit SHA.");
+
+                return GitHubWebhookResult.InvalidPayload;
+            }
+
             if (!this.IsAllowedPayload(pushEvent.Repository.Owner.Login, pushEvent.Repository.Name, pushEvent.Ref))
             {
                 this._logger.LogWarning("Ignoring GitHub push for repository '{Repository}' and ref '{Ref}'.", pushEvent.Repository.FullName, pushEvent.Ref);
@@ -69,7 +76,10 @@ namespace PhilippWebsite.Server.Services.Webhooks
 
             this._logger.LogInformation("Handling GitHub push for repository '{Repository}' and ref '{Ref}'.", pushEvent.Repository.FullName, pushEvent.Ref);
 
-            //await this._repositorySyncService.SyncRepoAsync(pushEvent.Repository.Name);
+            string branch = pushEvent.Ref["refs/heads/".Length..];
+            RepositorySyncRequest syncRequest = new RepositorySyncRequest(pushEvent.After, pushEvent.Repository.Owner.Login, pushEvent.Repository.Name, branch);
+
+            await this._repositorySyncWriter.EnqueueAsync(syncRequest, cancellationToken);
 
             return GitHubWebhookResult.Accepted;
         }
