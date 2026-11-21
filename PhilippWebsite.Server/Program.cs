@@ -84,10 +84,7 @@ namespace PhilippWebsite.Server
                 httpClient.DefaultRequestHeaders.Add("User-Agent", "PhilippWebsite");
             });
 
-            builder.Services.AddHttpClient<IGitHubSyncService, GitHubSyncService>(httpClient =>
-            {
-                httpClient.DefaultRequestHeaders.Add("User-Agent", "PhilippWebsite");
-            });
+            builder.Services.AddScoped<IGitHubSyncService, GitHubSyncService>();
 
             // tree
 
