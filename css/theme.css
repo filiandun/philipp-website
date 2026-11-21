@@ -19,14 +19,13 @@
 
     --vs-palette-text-active: rgba(255,255,255,1);
 
-    --vs-palette-action-disabled: rgba(77,77,77,1);
-
     --vs-palette-surface: rgba(37,37,38,1);
     --vs-palette-background: rgba(30,30,30,1);
 
     --vs-default-borderradius: 4px;
 
-    --vs-palette-gray-light: #333337;
+    --vs-palette-gray-light: rgba(51,51,55,1);
+    --vs-palette-gray-lighter: rgba(77,77,77,1);
 
     --vs-typography-default-family: "Segoe UI Variable Text", "Segoe UI Variable", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
 
