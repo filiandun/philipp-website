@@ -1,23 +1,28 @@
 
 
 <!-- =========================================================================
-             _   _ ______ _______      _____    _  _   
-            | \ | |  ____|__   __|    / ____| _| || |_ 
-            |  \| | |__     | |      | |     |_  __  _|
-            | . ` |  __|    | |      | |      _| || |_ 
-         _  | |\  | |____   | |      | |____ |_  __  _|
-        (_) |_| \_|______|  |_|       \_____|  |_||_|  
+                 _   _ ______ _______      _____    _  _   
+                | \ | |  ____|__   __|    / ____| _| || |_ 
+                |  \| | |__     | |      | |     |_  __  _|
+                | . ` |  __|    | |      | |      _| || |_ 
+             _  | |\  | |____   | |      | |____ |_  __  _|
+            (_) |_| \_|______|  |_|       \_____|  |_||_|  
 
-                    JUNIOR BACKEND DEVELOPER
+                        JUNIOR BACKEND DEVELOPER
 ===========================================================================-->
 
 
 # Филипп | 22 года
-> "Строгая типизация, чистая архитектура и никакого легаси в голове."
+> Начинающий C# / .NET Backend разработчик. 
+
+Изучаю системное и прикладное программирование в «Школе 21» (язык C, алгоритмы, Linux, SQL). 
+Самостоятельно разрабатываю клиент-серверные и десктопные пет-проекты на .NET 10 
+(ASP.NET Core, EF Core, PostgreSQL, WPF, Blazor WASM). Умею работать с внешними API, настраивать БД,
+оборачивать приложение в Docker и разворачивать его на Linux-сервере
 
 
 ## Базовая информация
-- **Локация:** РФ (Рассматриваю только **Удаленный формат**)
+- **Локация:** РФ (МСК)
 - **Обучение:** School 21 (Backend Software Engineering)
 - **Сайт-портфолио:** [philipp.website] (https://philipp.website)
 - **GitHub:** [filiandun] (https://github.com/filiandun)
@@ -27,35 +32,66 @@
 ## Технический стек
 
 {
-  "Languages": [ "C#", "C", "C++", "TypeScript", "SQL" ],
-  "Backend":   [ "ASP.NET Core", "Minimal APIs", "Entity Framework Core" ],
-  "Frontend":  [ "Blazor WebAssembly", "WPF" ],
-  "Databases": [ "PostgreSQL" ],
-  "Tools":     [ "Git", "Visual Studio", "VS Code" ]
+  "Languages":                  [ "C#", "C" ],
+  "Backend":                    [ ".NET 10", "ASP.NET", "Minimal APIs", "Entity Framework", "LINQ", "REST API", "Dependency Injection" ],
+  "Desktop & Frontend":         [ "WPF", "Blazor WebAssembly", "HTML", "CSS" ],
+  "Databases & Infrastructure": [ "PostgreSQL", "Git", "Docker", "Linux", "Nginx" ],
+  "Tools":                      [ "GitHub", "Visual Studio", "VS Code", "pgAdmin" ]
 }
 
 ---
 
 ## Ключевые проекты
 
-### 1. Собственное SPA Портфолио (Текущий проект)
+### 1. Сайт-портфолио в стиле IDE Visual Studio - philipp.website
 
-* **Стек:** Blazor WebAssembly, C#, JS Interop.
-* **Что делает:** Полностью клиентское приложение, имитирующее интерфейс IDE Visual Studio.
-* **Под капотом:**
-* Кастомная виртуальная файловая система.
-* Интеграция с GitHub API для динамической подгрузки контента файлов.
-* Ленивая загрузка JS-модулей (Shiki для подсветки синтаксиса с защитой от race conditions).
-* Строгая архитектура: сервисы состояния, MVVM, инъекция зависимостей.
+*Стек: C#, .NET 10, ASP.NET Core, EF Core, PostgreSQL, Blazor WASM, Docker*
 
-### 2. RecBinder (WPF Desktop App)
+– Интеграция с GitHub API и Webhooks: Написал сервис синхронизации репозиториев (GitHubSyncService),
+который получает дерево проекта через Git Trees API, скачивает исходники одним ZIP-архивом (ZipArchive) с
+фильтрацией нужных файлов и автоматически обновляет проект по push-вебхукам от GitHub
+(GitHubWebhookService).
 
-* **Стек:** C#, WPF.
-* **Что делает:** Десктопное приложение для точного захвата, записи в JSON и последующего воспроизведения траектории мыши и нажатий клавиатуры.
+– Работа с БД (EF Core + PostgreSQL): Реализовал сервис чтения и сохранения структуры папок и текста
+файлов в БД (RepositoryStorage) с обновлением данных внутри транзакции, чтением через AsNoTracking и
+кэшированием локальных файлов в IMemoryCache.
 
-### 3. Docx Markdown Editor (VS Code Extension)
+– Бэкенд-логика: Подключил серверную подсветку синтаксиса кода через библиотеку TextMateSharp и разделил
+получение файлов из БД и локальной папки сервера через общие интерфейсы (ITreeProvider, IFileSource).
 
-* **Стек:** TypeScript, VS Code API.
-* **Что делает:** Кастомное расширение, опубликованное в Visual Studio Marketplace.
+– Клиент и деплой: Сверстал интерфейс IDE на Blazor WASM (дерево решения, вкладки) и написал собственный
+ILoggerProvider для вывода логов приложения в панель Output. Настроил сборку бэкенда и запуск вместе с
+PostgreSQL через Docker Compose.
+
+
+### 2. RecBinder — Desktop Macro Recorder
+
+*Стек: C#, .NET 10, WPF, MVVM, Dependency Injection, System.Text.Json*
+
+– [Структура проекта]: Разделил приложение на слои (Domain, ApplicationLayer, Infrastructure, Presentation),
+применил паттерн MVVM, подключил стандартный DI-контейнер (Microsoft.Extensions.DependencyInjection) и
+логирование.
+
+– [Запись и воспроизведение]: Реализовал перехват и эмуляцию действий мыши и клавиатуры через библиотеки
+MouseKeyHook и H.InputSimulator с поддержкой горячих клавиш, паузы, фильтрации событий и настройки циклов.
+
+– [Хранение данных]: Сделал сохранение и загрузку записанных макросов и настроек приложения в JSON-файлы
+(System.Text.Json), добавил смену темы оформления и языка интерфейса (RU/EN).
+
+
+### 3. Docx Markdown Editor (VS Code Extension) - VS Marketplace (460+ установок)
+
+*Стек: TypeScript, Node.js, VS Code API, Pandoc CLI*
+
+- [Работа с документами]: Реализовал предпросмотр .docx в редакторе и его открытие как временного
+Markdown-файла с извлечением картинок в отдельную папку и автоматической конвертации обратно в .docx при
+сохранении.
+
+– [Конвертация форматов]: Написал вызов консольной утилиты Pandoc для конвертации файлов между DOCX,
+Markdown, HTML, PDF и EPUB с автоматическим скачиванием утилиты при первом запуске, если она не установлена на
+ПК.
+
+– [Релиз]: Добавил команды в контекстное меню проводника VS Code, вывод логов в Output и опубликовал расширение
+в Visual Studio Marketplace.
 
 ---

@@ -26,7 +26,7 @@ namespace PhilippWebsite.Server.Controllers
 
 
         [HttpPost]
-        public async Task<ActionResult<Repository>> PostSync([FromQuery] string username, [FromQuery]string repo, [FromQuery]string branch)
+        public async Task<ActionResult<Repository>> PostSync([FromQuery]string username, [FromQuery]string repo, [FromQuery]string branch)
         {
             this._logger.LogInformation("Request to sync repo '{Repo}'.", repo);
 
