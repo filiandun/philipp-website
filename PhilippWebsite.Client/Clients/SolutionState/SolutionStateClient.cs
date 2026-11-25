@@ -1,14 +1,14 @@
-﻿using PhilippWebsite.Shared.Api;
-using PhilippWebsite.Shared.SolutionState;
+﻿using System.Net.Http.Json;
 
-using System.Net.Http.Json;
+using PhilippWebsite.Shared.Api;
+using PhilippWebsite.Shared.SolutionState;
 
 
 namespace PhilippWebsite.Client.Clients.SolutionState
 {
     public class SolutionStateClient : ISolutionStateClient
     {
-        private const string GetStateUrl = ApiRoutes.SolutionState;
+        private const string BaseRoute = ApiRoutes.SolutionState;
 
         private readonly ILogger<SolutionStateClient> _logger;
 
@@ -25,7 +25,7 @@ namespace PhilippWebsite.Client.Clients.SolutionState
 
         public async Task<SolutionStateModel?> GetStateAsync()
         {
-            string url = GetStateUrl;
+            string url = BaseRoute;
 
             try
             {

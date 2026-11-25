@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Components.Web;
 using Microsoft.AspNetCore.Components.WebAssembly.Hosting;
 
 using PhilippWebsite.Client.Clients.EditorContent;
+using PhilippWebsite.Client.Clients.Profile;
 using PhilippWebsite.Client.Clients.SolutionState;
 
 using PhilippWebsite.Client.Models.BarSections;
@@ -40,6 +41,8 @@ namespace PhilippWebsite.Client
             builder.Services.AddHttpClient<ISolutionStateClient, SolutionStateClient>(client => client.BaseAddress = new Uri(apiBaseUrl));
 
             builder.Services.AddHttpClient<IEditorContentClient, EditorContentClient>(client => client.BaseAddress = new Uri(apiBaseUrl));
+
+            builder.Services.AddHttpClient<IProfileClient, ProfileClient>(client => client.BaseAddress = new Uri(apiBaseUrl));
 
 
             // services

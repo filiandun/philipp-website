@@ -1,13 +1,13 @@
-﻿using PhilippWebsite.Shared.Api;
+﻿using System.Net.Http.Json;
 
-using System.Net.Http.Json;
+using PhilippWebsite.Shared.Api;
 
 
 namespace PhilippWebsite.Client.Clients.EditorContent
 {
     public class EditorContentClient : IEditorContentClient
     {
-        private const string GetContentUrl = ApiRoutes.EditorContent;
+        private const string BaseRoute = ApiRoutes.EditorContent;
 
         private readonly ILogger<EditorContentClient> _logger;
 
@@ -24,7 +24,7 @@ namespace PhilippWebsite.Client.Clients.EditorContent
 
         public async Task<string[]?> GetContentAsync(string path)
         {
-            string url = $"{GetContentUrl}?path={path}";
+            string url = $"{BaseRoute}?path={path}";
 
             try
             {
