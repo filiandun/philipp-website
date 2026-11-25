@@ -9,12 +9,14 @@ using PhilippWebsite.Server.Services.EditorContent;
 using PhilippWebsite.Server.Services.EditorContent.Content;
 using PhilippWebsite.Server.Services.EditorContent.Content.Source;
 using PhilippWebsite.Server.Services.EditorContent.Syntax;
+using PhilippWebsite.Server.Services.Profile;
 
 using PhilippWebsite.Server.Services.RepositorySync;
 using PhilippWebsite.Server.Services.RepositorySync.Content;
 using PhilippWebsite.Server.Services.RepositorySync.Queue;
 using PhilippWebsite.Server.Services.RepositorySync.Tree;
 using PhilippWebsite.Server.Services.RepositorySync.Worker;
+
 using PhilippWebsite.Server.Services.SolutionState;
 using PhilippWebsite.Server.Services.SolutionState.Tree;
 using PhilippWebsite.Server.Services.SolutionState.Tree.Providers;
@@ -35,6 +37,8 @@ namespace PhilippWebsite.Server
             builder.Services.AddOpenApi();
 
             builder.Services.AddMemoryCache();
+
+            builder.Services.AddProblemDetails();
 
 
             // CORS
@@ -68,6 +72,8 @@ namespace PhilippWebsite.Server
             builder.Services.AddOptions<RepositoryContentOptions>().Bind(builder.Configuration.GetSection("RepositoryContent")).ValidateDataAnnotations().ValidateOnStart();
 
             builder.Services.AddOptions<SolutionStateOptions>().Bind(builder.Configuration.GetSection("SolutionState")).ValidateDataAnnotations().ValidateOnStart();
+
+            builder.Services.AddOptions<PublicProfileOptions>().Bind(builder.Configuration.GetSection("PublicProfile")).ValidateDataAnnotations().ValidateOnStart();
 
 
             // Services
@@ -119,6 +125,10 @@ namespace PhilippWebsite.Server
 
             builder.Services.AddScoped<IGitHubWebhookService, GitHubWebhookService>();
 
+            // public profile
+
+            builder.Services.AddScoped<IProfileService, ProfileService>();
+
 
             var app = builder.Build();
 
@@ -138,6 +148,8 @@ namespace PhilippWebsite.Server
             // CORS
 
             app.UseCors("AllowLocalFront");
+
+            app.UseExceptionHandler();
 
             if (app.Environment.IsDevelopment())
             {
