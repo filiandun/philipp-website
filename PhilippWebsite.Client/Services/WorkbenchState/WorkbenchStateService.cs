@@ -22,6 +22,7 @@ namespace PhilippWebsite.Client.Services.WorkbenchState
             this._bottomBarStateService.OnStateChanged += this.OnBottomBarStateChanged;
         }
 
+
         private void OnActivityBarStateChanged()
         {
             if (this._activityBarStateService.IsOpen && !this._bottomBarStateService.IsPinned)

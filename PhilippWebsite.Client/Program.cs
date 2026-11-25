@@ -7,6 +7,7 @@ using PhilippWebsite.Client.Clients.SolutionState;
 
 using PhilippWebsite.Client.Models.BarSections;
 
+using PhilippWebsite.Client.Services;
 using PhilippWebsite.Client.Services.EditorContent;
 using PhilippWebsite.Client.Services.OutputLogger;
 using PhilippWebsite.Client.Services.SolutionExplorer;
@@ -53,6 +54,8 @@ namespace PhilippWebsite.Client
             builder.Services.AddScoped<IBarStateService<BottomBarSection>>(sp => new BarStateService<BottomBarSection>(sp.GetRequiredService<ILogger<BarStateService<BottomBarSection>>>()));
 
             builder.Services.AddScoped<WorkbenchStateService>();
+
+            builder.Services.AddScoped<TitleBarMenuService>();
 
             builder.Services.AddScoped<ISolutionExplorerService, SolutionExplorerService>();
 
