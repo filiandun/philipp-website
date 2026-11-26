@@ -1,7 +1,7 @@
-/* CSS for VsMenuLink component */
+/* CSS for VsTitleBarMenuLink component */
 
 
-.vs-menu-link-root {
+.vs-title-bar-menu-link-root {
     display: inline-flex;
     align-items: center;
 
@@ -12,16 +12,16 @@
     border-radius: var(--vs-default-borderradius);
 }
 
-    .vs-menu-link-root:hover {
+    .vs-title-bar-menu-link-root:hover {
         background-color: var(--vs-palette-gray-light);
     }
 
-    ::deep .vs-menu-link-icon {
+    ::deep .vs-title-bar-menu-link-icon {
         margin-right: 10px;
         padding: 2px;
     }
 
-    .vs-menu-link-text {
+    .vs-title-bar-menu-link-text {
         color: inherit;
         background-color: transparent;
 
@@ -31,7 +31,7 @@
         cursor: default;
     }
 
-        .vs-menu-link-text::after {
+        .vs-title-bar-menu-link-text::after {
             content: "";
             position: absolute;
             inset: 0;

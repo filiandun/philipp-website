@@ -1,7 +1,7 @@
-/* CSS for VsMenuItem component */
+/* CSS for VsTitleBarMenuAction component */
 
 
-.vs-menu-item-root {
+.vs-title-bar-menu-action-root {
     display: inline-flex;
     align-items: center;
 
@@ -12,15 +12,15 @@
     border-radius: var(--vs-default-borderradius);
 }
 
-    .vs-menu-item-root:hover {
+    .vs-title-bar-menu-action-root:hover {
         background-color: var(--vs-palette-gray-light);
     }
 
-    ::deep .vs-menu-item-icon {
+    ::deep .vs-title-bar-menu-action-icon {
         margin-right: 10px;
         padding: 2px;
     }
 
-    .vs-menu-item-text {
+    .vs-title-bar-menu-action-text {
         text-wrap: nowrap;
     }

@@ -50,7 +50,7 @@
 
         box-shadow: -5px 0 0 2.5px var(--vs-palette-background);
 
-        z-index: 10;
+        z-index: 5;
     }
 
     .vs-activity-bar-panel-header {

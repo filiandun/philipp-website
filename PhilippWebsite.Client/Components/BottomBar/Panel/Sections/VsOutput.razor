@@ -1,8 +1,6 @@
 ﻿@* VsOutput.razor *@
 
 
-@using PhilippWebsite.Client.Components.Common.Menu
-
 @using PhilippWebsite.Client.Services.OutputLogger
 
 
@@ -13,11 +11,11 @@
     <div class="vs-output-settings">
         <span class="vs-output-settings-title">Logging minimal level:</span>
 
-        <VsMenu Label="@this._currentLoggingLevel">
+        @* <VsMenu Label="@this._currentLoggingLevel">
             <VsMenuItem ItemText="Information" OnClick="@(() => this.SetLoggingLevel("Information"))" />
             <VsMenuItem ItemText="Debug" OnClick="@(() => this.SetLoggingLevel("Debug"))" />
             <VsMenuItem ItemText="Trace" OnClick="@(() => this.SetLoggingLevel("Trace"))" />
-        </VsMenu>
+        </VsMenu> *@
     </div>
 
     <div class="vs-output-logs">

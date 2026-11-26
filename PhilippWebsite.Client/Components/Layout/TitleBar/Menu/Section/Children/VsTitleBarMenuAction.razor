@@ -1,0 +1,24 @@
+﻿@* VsTitleBarMenuAction.razor *@
+
+
+@using PhilippWebsite.Client.Components.Common
+
+
+<div class="vs-title-bar-menu-action-root" @onclick="this.OnClick">
+    <VsIcon Class="vs-title-bar-menu-action-icon" Icon="@this.Icon" IconColor="@this.IconColor"></VsIcon>
+
+    @if (this.Text is not null)
+    {
+        <span class="vs-title-bar-menu-action-text">@this.Text</span>
+    }
+</div>
+
+
+@code {
+    [Parameter] public string Icon { get; set; } = string.Empty;
+    [Parameter] public string IconColor { get; set; } = "var(--vs-palette-text-primary)";
+
+    [Parameter] public string? Text { get; set; } = null;
+
+    [Parameter] public EventCallback OnClick { get; set; }
+}

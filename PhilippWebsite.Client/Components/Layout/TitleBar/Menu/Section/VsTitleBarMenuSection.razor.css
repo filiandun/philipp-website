@@ -1,0 +1,46 @@
+/* CSS for VsTitleBarMenuSection component */
+
+
+.vs-title-bar-menu-section-root {
+    position: relative;
+    display: inline-block;
+
+    font-size: 15px;
+}
+
+    .vs-title-bar-menu-section-button {
+        position: relative;
+
+        padding: 5px 10px;
+
+        border-radius: var(--vs-default-borderradius);
+
+        z-index: 10;
+    }
+
+        .vs-title-bar-menu-section-button:hover {
+            background-color: var(--vs-palette-surface);
+        }
+
+        .vs-title-bar-menu-section-button.active {
+            background-color: var(--vs-palette-surface);
+        }
+
+
+    .vs-title-bar-menu-section-dropdown {
+        position: absolute;
+        left: 0;
+
+        min-width: 200px;
+        margin-top: 5px;
+        padding: 5px;
+
+        font-size: 12px;
+
+        background-color: var(--vs-palette-surface);
+        
+        border-radius: var(--vs-default-borderradius);
+        box-shadow: 0px 0px 2px 1px rgba(0, 0, 0, 0.3);
+
+        z-index: 10;
+    }

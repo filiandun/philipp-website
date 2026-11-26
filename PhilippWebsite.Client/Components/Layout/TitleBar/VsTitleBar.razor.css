@@ -14,9 +14,11 @@
         align-items: center;
     }
 
+
         .vs-title-bar-menu {
             margin-left: 20px;
         }
+
 
         .vs-title-bar-solution-name {
             align-content: center;
@@ -34,9 +36,5 @@
         }
 
         .vs-title-bar-close {
-
+            
         }
-
-            ::deep .vs-close-btn {
-                margin-left: auto;
-            }

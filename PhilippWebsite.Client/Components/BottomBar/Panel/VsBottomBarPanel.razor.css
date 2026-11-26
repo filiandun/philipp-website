@@ -27,7 +27,7 @@
 
         box-shadow: -5px 0 0 8px var(--vs-palette-background);
 
-        z-index: 10;
+        z-index: 5;
     }
 
    .vs-bottom-bar-panel-header {

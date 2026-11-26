@@ -42,16 +42,16 @@ namespace PhilippWebsite.Client.Services
         }
 
 
-        public void OpenSolutionExplorer()
+        public void ToggleSolutionExplorer()
         {
             this._logger.LogDebug("Click to 'Solution Explorer'.");
 
             this._activityBarStateService.Toggle(ActivityBarSection.SolutionExplorer);
         }
 
-        public void OpenOutput()
+        public void ToggleOutput()
         {
-            this._logger.LogDebug("Click to 'Open Output'.");
+            this._logger.LogDebug("Click to 'Output'.");
 
             this._bottomBarStateService.Toggle(BottomBarSection.Output);
         }

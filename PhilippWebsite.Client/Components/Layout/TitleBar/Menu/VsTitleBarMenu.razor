@@ -1,0 +1,72 @@
+﻿@* VsTitleBarMenu.razor *@
+
+
+@using PhilippWebsite.Client.Components.Layout.TitleBar.Menu.Section
+@using PhilippWebsite.Client.Components.Layout.TitleBar.Menu.Section.Children
+
+@using PhilippWebsite.Client.Resources
+
+@using PhilippWebsite.Client.Services
+
+
+@inject TitleBarMenuService TitleBarMenuService
+
+
+<div class="vs-title-bar-menu">
+    @if (this._activeSection is not null)
+    {
+        <div class="vs-title-bar-menu-backdrop" @onclick="this.Close"></div>
+    }
+
+    <VsTitleBarMenuSection Label="File" IsOpen="this.IsOpen(TitleBarMenuSection.File)" OnClose="() => this.OnCloseSection(TitleBarMenuSection.File)" OnToggle="() => this.OnToggleSection(TitleBarMenuSection.File)" OnHover="() => this.OnHoverSection(TitleBarMenuSection.File)">
+        <VsTitleBarMenuLink Icon="@VsIcons.TitleBar.Menu.DownloadResume" Text="Download Resume (.pdf)" Href="@this.TitleBarMenuService.GetResumeDownloadUrl()" Action="LinkAction.Download"></VsTitleBarMenuLink>
+    </VsTitleBarMenuSection>
+
+    <VsTitleBarMenuSection Label="Git" IsOpen="this.IsOpen(TitleBarMenuSection.Git)" OnClose="() => this.OnCloseSection(TitleBarMenuSection.Git)" OnToggle="() => this.OnToggleSection(TitleBarMenuSection.Git)" OnHover="() => this.OnHoverSection(TitleBarMenuSection.Git)">
+        <VsTitleBarMenuLink Icon="@VsIcons.TitleBar.Menu.GitHub" Text="Open GitHub" Href="@this.TitleBarMenuService.GetGitHubUrl()" Action="LinkAction.NewTab"></VsTitleBarMenuLink>
+    </VsTitleBarMenuSection>
+
+    <VsTitleBarMenuSection Label="View" IsOpen="this.IsOpen(TitleBarMenuSection.View)" OnClose="() => this.OnCloseSection(TitleBarMenuSection.View)" OnToggle="() => this.OnToggleSection(TitleBarMenuSection.View)" OnHover="() => this.OnHoverSection(TitleBarMenuSection.View)">
+        <VsTitleBarMenuAction Icon="@VsIcons.TitleBar.Menu.SolutionExplorer" Text="Solution Explorer" OnClick="this.TitleBarMenuService.ToggleSolutionExplorer"></VsTitleBarMenuAction>
+        <VsTitleBarMenuAction Icon="@VsIcons.TitleBar.Menu.Terminal" Text="Output" OnClick="this.TitleBarMenuService.ToggleOutput"></VsTitleBarMenuAction>
+    </VsTitleBarMenuSection>
+</div>
+
+
+@code {
+    private TitleBarMenuSection? _activeSection { get; set; } = null;
+
+
+    private bool IsOpen(TitleBarMenuSection section) => section == this._activeSection;
+
+    private void Close() => this._activeSection = null;
+
+
+    private void OnCloseSection(TitleBarMenuSection section)
+    {
+        if (this._activeSection == section)
+        {
+            this.Close();
+        }
+    }
+
+    private void OnToggleSection(TitleBarMenuSection section)
+    {
+        if (this._activeSection == section)
+        {
+            this.Close();
+        }
+        else
+        {
+            this._activeSection = section;
+        }
+    }
+
+    private void OnHoverSection(TitleBarMenuSection section)
+    {
+        if (this._activeSection is not null)
+        {
+            this._activeSection = section;
+        }
+    }
+}

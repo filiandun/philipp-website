@@ -1,0 +1,26 @@
+﻿@* VsTitleBarMenuLink.razor *@
+
+
+@using PhilippWebsite.Client.Components.Common
+
+
+<div class="vs-title-bar-menu-link-root">
+    <VsIcon Class="vs-title-bar-menu-link-icon" Icon="@this.Icon" IconColor="@this.IconColor"></VsIcon>
+
+    @switch (this.Action)
+    {
+        case LinkAction.NewTab: <a class="vs-title-bar-menu-link-text" href="@this.Href" target="_blank" rel="noopener">@this.Text</a>; break;
+        case LinkAction.Download: <a class="vs-title-bar-menu-link-text" href="@this.Href" download>@this.Text</a>; break;
+    }
+</div>
+
+
+@code {
+    [Parameter] public string Icon { get; set; } = string.Empty;
+    [Parameter] public string IconColor { get; set; } = "var(--vs-palette-text-primary)";
+
+    [Parameter] public required string Text { get; set; }
+
+    [Parameter] public required string Href { get; set; }
+    [Parameter] public LinkAction Action { get; set; } = LinkAction.NewTab;
+}
