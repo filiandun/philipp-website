@@ -1,0 +1,30 @@
+﻿@* VsTitleBarMenu.razor *@
+
+
+@using PhilippWebsite.Client.Components.Common.Menu
+@using PhilippWebsite.Client.Resources
+@using PhilippWebsite.Client.Services
+
+
+@inject TitleBarMenuService TitleBarMenuService
+
+
+<div class="vs-title-bar-menu">
+    <VsMenu Label="File">
+        <VsMenuLink LinkIcon="@VsIcons.TitleBar.Menu.DownloadResume" LinkText="Download Resume (.pdf)" Href="@this.TitleBarMenuService.GetResumeDownloadUrl()" Action="LinkAction.Download"></VsMenuLink>
+    </VsMenu>
+
+    <VsMenu Label="Git">
+        <VsMenuLink LinkIcon="@VsIcons.TitleBar.Menu.GitHub" LinkText="Open GitHub" Href="@this.TitleBarMenuService.GetGitHubUrl()" Action="LinkAction.NewTab"></VsMenuLink>
+    </VsMenu>
+
+    <VsMenu Label="View">
+        <VsMenuItem ItemIcon="@VsIcons.TitleBar.Menu.SolutionExplorer" ItemText="Open Solution Explorer" OnClick="this.TitleBarMenuService.OpenSolutionExplorer"></VsMenuItem>
+        <VsMenuItem ItemIcon="@VsIcons.TitleBar.Menu.Terminal" ItemText="Open Output" OnClick="this.TitleBarMenuService.OpenOutput"></VsMenuItem>
+    </VsMenu>
+</div>
+
+
+@code {
+
+}

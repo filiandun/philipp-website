@@ -1,0 +1,23 @@
+﻿@* VsMenuLink.razor *@
+
+
+<div class="vs-menu-link-root">
+    <VsIcon Class="vs-menu-link-icon" Icon="@this.LinkIcon" IconColor="@this.IconColor"></VsIcon>
+
+    @switch (this.Action)
+    {
+        case LinkAction.NewTab: <a class="vs-menu-link-text" href="@this.Href" target="_blank" rel="noopener">@this.LinkText</a>; break;
+        case LinkAction.Download: <a class="vs-menu-link-text" href="@this.Href" download>@this.LinkText</a>; break;
+    }
+</div>
+
+
+@code {
+    [Parameter] public string LinkIcon { get; set; } = string.Empty;
+    [Parameter] public string IconColor { get; set; } = "var(--vs-palette-text-primary)";
+
+    [Parameter] public required string LinkText { get; set; }
+
+    [Parameter] public required string Href { get; set; }
+    [Parameter] public LinkAction Action { get; set; } = LinkAction.NewTab;
+}

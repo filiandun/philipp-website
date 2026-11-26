@@ -2,7 +2,6 @@
 
 
 @using PhilippWebsite.Client.Components.Common
-@using PhilippWebsite.Client.Components.Common.Menu
 @using PhilippWebsite.Client.Components.Layout.ToolBar
 
 @using PhilippWebsite.Client.Resources
@@ -13,22 +12,7 @@
         <VsIcon Icon="@VsIcons.Common.VisualStudio" IconSize="32" IconColor="var(--vs-palette-primary)"></VsIcon>
 
         <div class="vs-title-bar-menu">
-            <VsMenu Label="File">
-                <VsMenuItem ItemIcon="@VsIcons.Common.VisualStudio" ItemText="Download CV (.pdf)"></VsMenuItem>
-                <VsMenuItem ItemIcon="@VsIcons.Common.VisualStudio" ItemText="Print"></VsMenuItem>
-            </VsMenu>
-
-            <VsMenu Label="Git">
-                <VsMenuItem ItemIcon="@VsIcons.Common.VisualStudio" ItemText="Open GitHub"></VsMenuItem>
-            </VsMenu>
-
-            <VsMenu Label="Help">
-                <VsMenuItem ItemIcon="@VsIcons.Common.VisualStudio" ItemText="About This Portfolio"></VsMenuItem>
-            </VsMenu>
-
-            <VsMenu Label="Search">
-                <VsMenuItem ItemIcon="@VsIcons.Common.VisualStudio" ItemText="PhilippWebsite (Ctrl+Q)"></VsMenuItem>
-            </VsMenu>
+            <VsTitleBarMenu/>
         </div>
 
         <div class="vs-title-bar-solution-name">

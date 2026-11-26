@@ -1,0 +1,38 @@
+/* CSS for VsMenuLink component */
+
+
+.vs-menu-link-root {
+    display: inline-flex;
+    align-items: center;
+
+    width: stretch;
+
+    padding: 5px 10px;
+
+    border-radius: var(--vs-default-borderradius);
+}
+
+    .vs-menu-link-root:hover {
+        background-color: var(--vs-palette-gray-light);
+    }
+
+    ::deep .vs-menu-link-icon {
+        margin-right: 10px;
+        padding: 2px;
+    }
+
+    .vs-menu-link-text {
+        color: inherit;
+        background-color: transparent;
+
+        text-decoration: none;
+        text-wrap: nowrap;
+
+        cursor: default;
+    }
+
+        .vs-menu-link-text::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+        }

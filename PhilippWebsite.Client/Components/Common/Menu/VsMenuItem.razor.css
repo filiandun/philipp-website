@@ -1,5 +1,6 @@
 /* CSS for VsMenuItem component */
 
+
 .vs-menu-item-root {
     display: inline-flex;
     align-items: center;
@@ -15,11 +16,11 @@
         background-color: var(--vs-palette-gray-light);
     }
 
-::deep .vs-menu-item-icon {
-    margin-right: 10px;
-    padding: 2px;
-}
+    ::deep .vs-menu-item-icon {
+        margin-right: 10px;
+        padding: 2px;
+    }
 
-.vs-menu-item-text {
-    text-wrap: nowrap;
-}
+    .vs-menu-item-text {
+        text-wrap: nowrap;
+    }

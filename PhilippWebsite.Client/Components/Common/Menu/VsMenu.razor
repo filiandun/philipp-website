@@ -1,14 +1,13 @@
 ﻿@* VsMenu.razor *@
 
 
-<div class="vs-menu-root" @onclick="this.Toggle" @onfocusout="this.Close" tabindex="0">
-    <span class="vs-menu-label">@Label</span>
+<div class="vs-menu-root @(this._isOpen ? "active" : "")">
+    <span class="vs-menu-label" @onclick="this.Toggle">@Label</span>
 
     @if (this._isOpen)
     {
-        <div class="vs-menu-dropdown">
-            @this.ChildContent
-        </div>
+        <div class="vs-menu-focus" @onclick="this.Close"></div>
+        <div class="vs-menu-dropdown">@this.ChildContent</div>
     }
 </div>
 
@@ -21,6 +20,5 @@
     private bool _isOpen;
 
     private void Toggle() => this._isOpen = !this._isOpen;
-
     private void Close() => this._isOpen = false;
 }
