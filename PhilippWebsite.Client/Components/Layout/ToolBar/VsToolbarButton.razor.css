@@ -1,6 +1,7 @@
-/* CSS for VsIconButton component */
+/* CSS for VsToolBarButton component */
 
-.vs-toolbar-btn {
+
+.vs-toolbar-button {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -8,8 +9,8 @@
     min-width: 30px;
     height: 30px;
 
-    padding: 1px;
-    margin: 0 5px;
+    padding: 5px;
+    margin: 0 2px;
 
     box-sizing: border-box;
 
@@ -18,7 +19,7 @@
     border-radius: var(--vs-default-borderradius);
 }
 
-    .vs-toolbar-btn:hover {
+    .vs-toolbar-button:hover {
         background-color: var(--vs-palette-gray-light);
     }
 
