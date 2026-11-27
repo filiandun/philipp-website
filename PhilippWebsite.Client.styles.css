@@ -155,7 +155,7 @@
 
         box-shadow: -5px 0 0 2.5px var(--vs-palette-background);
 
-        z-index: 10;
+        z-index: 5;
     }
 
     .vs-activity-bar-panel-header[b-ictnn86ri9] {
@@ -318,7 +318,7 @@
 
         box-shadow: -5px 0 0 8px var(--vs-palette-background);
 
-        z-index: 10;
+        z-index: 5;
     }
 
    .vs-bottom-bar-panel-header[b-ey8dmxxxva] {
@@ -417,75 +417,6 @@
         .vs-bottom-bar-btn:hover[b-2gp9ezkoy7] {
             border-bottom: 5px solid var(--vs-palette-primary);
         }
-/* /Components/Common/Menu/VsMenu.razor.rz.scp.css */
-/* CSS for VsMenu component */
-
-.vs-menu-root[b-8nw5ghj54f] {
-    position: relative;
-    display: inline-block;
-
-    margin: 0 5px;
-    padding: 5px 10px;
-
-    font-size: 15px;
-
-    border-radius: var(--vs-default-borderradius);
-}
-
-    .vs-menu-root:hover[b-8nw5ghj54f] {
-        background-color: var(--vs-palette-surface);
-    }
-
-    /*TODO надо сделать, чтобы когда меню было активно (содержимое dropdown открыто), то стиль был такой же как и у :hover*/
-
-.vs-menu-label[b-8nw5ghj54f] {
-
-}
-
-.vs-menu-dropdown[b-8nw5ghj54f] {
-    position: absolute;
-/*    top: 0;*/
-    left: 0;
-
-    min-width: 200px;
-    margin-top: 10px;
-    padding: 5px;
-
-    font-size: 12px;
-
-    background-color: var(--vs-palette-surface);
-        
-    border-radius: var(--vs-default-borderradius);
-    box-shadow: 0px 0px 2px 1px rgba(0, 0, 0, 0.3);
-
-    z-index: 999;
-}
-/* /Components/Common/Menu/VsMenuItem.razor.rz.scp.css */
-/* CSS for VsMenuItem component */
-
-.vs-menu-item-root[b-4rosdnlvxr] {
-    display: inline-flex;
-    align-items: center;
-
-    width: stretch;
-
-    padding: 5px 10px;
-
-    border-radius: var(--vs-default-borderradius);
-}
-
-    .vs-menu-item-root:hover[b-4rosdnlvxr] {
-        background-color: var(--vs-palette-gray-light);
-    }
-
-[b-4rosdnlvxr] .vs-menu-item-icon {
-    margin-right: 10px;
-    padding: 2px;
-}
-
-.vs-menu-item-text[b-4rosdnlvxr] {
-    text-wrap: nowrap;
-}
 /* /Components/Editor/VsCodeEditor.razor.rz.scp.css */
 /* CSS for VsCodeEditor component */
 
@@ -598,6 +529,170 @@
         transform: translateX(100%);
     }
 }
+/* /Components/Layout/TitleBar/Menu/Section/Children/VsTitleBarMenuAction.razor.rz.scp.css */
+/* CSS for VsTitleBarMenuAction component */
+
+
+.vs-title-bar-menu-action-root[b-d6yjtang5l] {
+    display: inline-flex;
+    align-items: center;
+
+    width: stretch;
+
+    padding: 5px 10px;
+
+    border-radius: var(--vs-default-borderradius);
+}
+
+    .vs-title-bar-menu-action-root:hover[b-d6yjtang5l] {
+        background-color: var(--vs-palette-gray-light);
+    }
+
+    [b-d6yjtang5l] .vs-title-bar-menu-action-icon {
+        margin-right: 10px;
+        padding: 2px;
+    }
+
+    .vs-title-bar-menu-action-text[b-d6yjtang5l] {
+        text-wrap: nowrap;
+    }
+/* /Components/Layout/TitleBar/Menu/Section/Children/VsTitleBarMenuLink.razor.rz.scp.css */
+/* CSS for VsTitleBarMenuLink component */
+
+
+.vs-title-bar-menu-link-root[b-v9tgxc3r4n] {
+    display: inline-flex;
+    align-items: center;
+
+    width: stretch;
+
+    padding: 5px 10px;
+
+    border-radius: var(--vs-default-borderradius);
+}
+
+    .vs-title-bar-menu-link-root:hover[b-v9tgxc3r4n] {
+        background-color: var(--vs-palette-gray-light);
+    }
+
+    [b-v9tgxc3r4n] .vs-title-bar-menu-link-icon {
+        margin-right: 10px;
+        padding: 2px;
+    }
+
+    .vs-title-bar-menu-link-text[b-v9tgxc3r4n] {
+        color: inherit;
+        background-color: transparent;
+
+        text-decoration: none;
+        text-wrap: nowrap;
+
+        cursor: default;
+    }
+
+        .vs-title-bar-menu-link-text[b-v9tgxc3r4n]::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+        }
+/* /Components/Layout/TitleBar/Menu/Section/VsTitleBarMenuSection.razor.rz.scp.css */
+/* CSS for VsTitleBarMenuSection component */
+
+
+.vs-title-bar-menu-section-root[b-zjonpzrbsu] {
+    position: relative;
+    display: inline-block;
+
+    font-size: 15px;
+}
+
+    .vs-title-bar-menu-section-button[b-zjonpzrbsu] {
+        position: relative;
+
+        padding: 5px 10px;
+
+        border-radius: var(--vs-default-borderradius);
+
+        z-index: 10;
+    }
+
+        .vs-title-bar-menu-section-button:hover[b-zjonpzrbsu] {
+            background-color: var(--vs-palette-surface);
+        }
+
+        .vs-title-bar-menu-section-button.active[b-zjonpzrbsu] {
+            background-color: var(--vs-palette-surface);
+        }
+
+
+    .vs-title-bar-menu-section-dropdown[b-zjonpzrbsu] {
+        position: absolute;
+        left: 0;
+
+        min-width: 200px;
+        margin-top: 5px;
+        padding: 5px;
+
+        font-size: 12px;
+
+        background-color: var(--vs-palette-surface);
+        
+        border-radius: var(--vs-default-borderradius);
+        box-shadow: 0px 0px 2px 1px rgba(0, 0, 0, 0.3);
+
+        z-index: 10;
+    }
+/* /Components/Layout/TitleBar/Menu/VsTitleBarMenu.razor.rz.scp.css */
+/* CSS for VsTitleBarMenu component */
+
+
+.vs-title-bar-menu-backdrop[b-fyr9v5mqrj] {
+    position: fixed;
+    inset: 0;
+
+    z-index: 10;
+}
+/* /Components/Layout/TitleBar/VsTitleBar.razor.rz.scp.css */
+/* CSS for VsTitleBar component */
+
+
+.vs-title-bar-root[b-rl9l4iocsr] {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    font-size: 12px;
+}
+
+    .vs-title-bar-header[b-rl9l4iocsr] {
+        display: inline-flex;
+        align-items: center;
+    }
+
+
+        .vs-title-bar-menu[b-rl9l4iocsr] {
+            margin-left: 20px;
+        }
+
+
+        .vs-title-bar-solution-name[b-rl9l4iocsr] {
+            align-content: center;
+            padding: 5px 10px;
+            margin-left: 30px;
+
+            min-width: 100px;
+
+            color: var(--vs-palette-text-active);
+
+            background: var(--vs-palette-surface);
+
+            border: 1px solid rgb(0, 0, 0);
+            border-radius: var(--vs-default-borderradius);
+        }
+
+        .vs-title-bar-close[b-rl9l4iocsr] {
+            
+        }
 /* /Components/Layout/ToolBar/VsToolbar.razor.rz.scp.css */
 /* CSS for VsToolbar component */
 
@@ -689,49 +784,6 @@
     display: flex;
     gap: 16px;
 }
-/* /Components/Layout/VsTitleBar.razor.rz.scp.css */
-/* CSS for VsTitleBar component */
-
-
-.vs-title-bar-root[b-6h90q3mnrn] {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-
-    font-size: 12px;
-}
-
-    .vs-title-bar-header[b-6h90q3mnrn] {
-        display: inline-flex;
-        align-items: center;
-    }
-
-        .vs-title-bar-menu[b-6h90q3mnrn] {
-            margin-left: 20px;
-        }
-
-        .vs-title-bar-solution-name[b-6h90q3mnrn] {
-            align-content: center;
-            padding: 5px 10px;
-            margin-left: 30px;
-
-            min-width: 100px;
-
-            color: var(--vs-palette-text-active);
-
-            background: var(--vs-palette-surface);
-
-            border: 1px solid rgb(0, 0, 0);
-            border-radius: var(--vs-default-borderradius);
-        }
-
-        .vs-title-bar-close[b-6h90q3mnrn] {
-
-        }
-
-            [b-6h90q3mnrn] .vs-close-btn {
-                margin-left: auto;
-            }
 /* /Components/TabsBar/VsTabsBar.razor.rz.scp.css */
 /* CSS for VsTabsBar component */
 
