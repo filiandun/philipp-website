@@ -7,8 +7,6 @@ namespace PhilippWebsite.Client.Clients.EditorContent
 {
     public class EditorContentClient : IEditorContentClient
     {
-        private const string BaseRoute = ApiRoutes.EditorContent;
-
         private readonly ILogger<EditorContentClient> _logger;
 
         private readonly HttpClient _httpClient;
@@ -24,7 +22,7 @@ namespace PhilippWebsite.Client.Clients.EditorContent
 
         public async Task<string[]?> GetContentAsync(string path)
         {
-            string url = $"{BaseRoute}?path={path}";
+            string url = ApiRoutes.EditorContent.GetUrl(path);
 
             try
             {

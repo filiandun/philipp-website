@@ -8,8 +8,6 @@ namespace PhilippWebsite.Client.Clients.SolutionState
 {
     public class SolutionStateClient : ISolutionStateClient
     {
-        private const string BaseRoute = ApiRoutes.SolutionState;
-
         private readonly ILogger<SolutionStateClient> _logger;
 
         private readonly HttpClient _httpClient;
@@ -25,7 +23,7 @@ namespace PhilippWebsite.Client.Clients.SolutionState
 
         public async Task<SolutionStateModel?> GetStateAsync()
         {
-            string url = BaseRoute;
+            string url = ApiRoutes.SolutionState;
 
             try
             {

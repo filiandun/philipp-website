@@ -7,7 +7,7 @@ using PhilippWebsite.Shared.Api;
 namespace PhilippWebsite.Server.Controllers
 {
     [ApiController]
-    [Route(ApiRoutes.EditorContent)]
+    [Route(ApiRoutes.EditorContent.Base)]
     public class EditorContentController : Controller
     {
         private readonly ILogger<EditorContentController> _logger;

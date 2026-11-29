@@ -5,8 +5,6 @@ namespace PhilippWebsite.Client.Clients.Profile
 {
     public class ProfileClient : IProfileClient
     {
-        private const string BaseRoute = ApiRoutes.PublicProfile;
-
         private readonly HttpClient _httpClient;
 
 
@@ -16,7 +14,7 @@ namespace PhilippWebsite.Client.Clients.Profile
         }
 
 
-        public string GetResumeUrl() => new Uri(this._httpClient.BaseAddress!, $"{BaseRoute}/Philipp-resume.pdf").AbsoluteUri;
-        public string GetGitHubUrl() => new Uri(this._httpClient.BaseAddress!, $"{BaseRoute}/github").AbsoluteUri;
+        public string GetResumeUrl() => new Uri(this._httpClient.BaseAddress!, ApiRoutes.Profile.ResumeUrl).AbsoluteUri;
+        public string GetGitHubUrl() => new Uri(this._httpClient.BaseAddress!, ApiRoutes.Profile.GitHubUrl).AbsoluteUri;
     }
 }
