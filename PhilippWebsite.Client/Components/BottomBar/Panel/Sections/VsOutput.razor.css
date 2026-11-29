@@ -23,7 +23,7 @@
 
     .vs-output-logs {
         display: flex;
-        flex-direction: column;
+        flex-direction: column-reverse;
 
         overflow: auto;
 
@@ -31,3 +31,7 @@
         font-size: 13px;
         font-family: Consolas, monospace;
     }
+
+        .vs-output-logs-line {
+            flex-shrink: 0; 
+        }

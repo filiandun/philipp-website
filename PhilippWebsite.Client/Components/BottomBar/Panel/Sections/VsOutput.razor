@@ -19,7 +19,7 @@
     </div>
 
     <div class="vs-output-logs">
-        @foreach (string log in this._logs)
+        @foreach (string log in this._logs.AsEnumerable().Reverse())
         {
             <span class="vs-output-logs-line">@log</span>
         }

@@ -29,15 +29,11 @@ namespace PhilippWebsite.Client.Services
 
         public string GetResumeUrl()
         {
-            this._logger.LogInformation("Click to 'Download Resume'.");
-
             return this._profileClient.GetResumeUrl();
         }
 
         public string GetGitHubUrl()
         {
-            this._logger.LogDebug("Click to 'Open GitHub'.");
-
             return this._profileClient.GetGitHubUrl();
         }
 
