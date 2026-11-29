@@ -19,11 +19,11 @@
     }
 
     <VsTitleBarMenuSection Label="File" IsOpen="this.IsOpen(TitleBarMenuSection.File)" OnClose="() => this.OnCloseSection(TitleBarMenuSection.File)" OnToggle="() => this.OnToggleSection(TitleBarMenuSection.File)" OnHover="() => this.OnHoverSection(TitleBarMenuSection.File)">
-        <VsTitleBarMenuLink Icon="@VsIcons.TitleBar.Menu.DownloadResume" Text="Download Resume (.pdf)" Href="@this.TitleBarMenuService.GetResumeDownloadUrl()" Action="LinkAction.Download"></VsTitleBarMenuLink>
+        <VsTitleBarMenuLink Icon="@VsIcons.TitleBar.Menu.Resume" Text="Open Resume (.pdf)" Href="@this.TitleBarMenuService.GetResumeUrl()"></VsTitleBarMenuLink>
     </VsTitleBarMenuSection>
 
     <VsTitleBarMenuSection Label="Git" IsOpen="this.IsOpen(TitleBarMenuSection.Git)" OnClose="() => this.OnCloseSection(TitleBarMenuSection.Git)" OnToggle="() => this.OnToggleSection(TitleBarMenuSection.Git)" OnHover="() => this.OnHoverSection(TitleBarMenuSection.Git)">
-        <VsTitleBarMenuLink Icon="@VsIcons.TitleBar.Menu.GitHub" Text="Open GitHub" Href="@this.TitleBarMenuService.GetGitHubUrl()" Action="LinkAction.NewTab"></VsTitleBarMenuLink>
+        <VsTitleBarMenuLink Icon="@VsIcons.TitleBar.Menu.GitHub" Text="Open GitHub" Href="@this.TitleBarMenuService.GetGitHubUrl()"></VsTitleBarMenuLink>
     </VsTitleBarMenuSection>
 
     <VsTitleBarMenuSection Label="View" IsOpen="this.IsOpen(TitleBarMenuSection.View)" OnClose="() => this.OnCloseSection(TitleBarMenuSection.View)" OnToggle="() => this.OnToggleSection(TitleBarMenuSection.View)" OnHover="() => this.OnHoverSection(TitleBarMenuSection.View)">

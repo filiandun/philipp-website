@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.Net.Http.Headers;
 
 using PhilippWebsite.Server.Models;
 using PhilippWebsite.Server.Services.Profile;
@@ -36,14 +37,18 @@ namespace PhilippWebsite.Server.Controllers
         }
 
 
-        [HttpGet("resume")]
-        public IActionResult DownloadResume()
+        [HttpGet("Philipp-resume.pdf")]
+        public IActionResult ViewResume()
         {
             ResumeFile resumeFile = this._profileService.GetResumeFile();
 
-            this._logger.LogInformation("Downloading resume for visitor '{ResumeName}'.", resumeFile.DownloadName);
+            ContentDispositionHeaderValue contentDisposition = new ContentDispositionHeaderValue("inline");
+            contentDisposition.SetHttpFileName(resumeFile.DownloadName);
+            this.Response.Headers.ContentDisposition = contentDisposition.ToString();
 
-            return this.PhysicalFile(resumeFile.Path, resumeFile.ContentType, fileDownloadName: resumeFile.DownloadName);
+            this._logger.LogInformation("Open resume '{ResumeName}'.", resumeFile.DownloadName);
+
+            return this.PhysicalFile(resumeFile.Path, resumeFile.ContentType);
         }
     }
 }

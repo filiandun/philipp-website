@@ -2,7 +2,7 @@
 {
     public interface IProfileClient
     {
-        public string GetResumeDownloadUrl();
+        public string GetResumeUrl();
         public string GetGitHubUrl();
     }
 }

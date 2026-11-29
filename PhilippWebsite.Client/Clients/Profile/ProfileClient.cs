@@ -16,7 +16,7 @@ namespace PhilippWebsite.Client.Clients.Profile
         }
 
 
-        public string GetResumeDownloadUrl() => new Uri(this._httpClient.BaseAddress!, $"{BaseRoute}/resume").AbsoluteUri;
+        public string GetResumeUrl() => new Uri(this._httpClient.BaseAddress!, $"{BaseRoute}/Philipp-resume.pdf").AbsoluteUri;
         public string GetGitHubUrl() => new Uri(this._httpClient.BaseAddress!, $"{BaseRoute}/github").AbsoluteUri;
     }
 }
