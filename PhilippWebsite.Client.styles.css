@@ -280,7 +280,7 @@
 
     .vs-output-logs[b-7nluozr6xm] {
         display: flex;
-        flex-direction: column;
+        flex-direction: column-reverse;
 
         overflow: auto;
 
@@ -288,6 +288,10 @@
         font-size: 13px;
         font-family: Consolas, monospace;
     }
+
+        .vs-output-logs-line[b-7nluozr6xm] {
+            flex-shrink: 0; 
+        }
 /* /Components/BottomBar/Panel/VsBottomBarPanel.razor.rz.scp.css */
 /* CSS for VsBottomBarPanel component */
 
