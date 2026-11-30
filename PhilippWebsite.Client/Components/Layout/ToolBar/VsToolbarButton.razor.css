@@ -19,9 +19,17 @@
     border-radius: var(--vs-default-borderradius);
 }
 
-    .vs-toolbar-button:hover {
+    .vs-toolbar-button:not(:disabled):hover {
         background-color: var(--vs-palette-gray-light);
     }
+
+    .vs-toolbar-button:disabled {
+        filter: grayscale(100%);
+        opacity: 0.5;
+
+        cursor: default;
+    }
+    
 
 .vs-toolbar-text {
     padding: 5px

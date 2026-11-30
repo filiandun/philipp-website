@@ -9,7 +9,7 @@
     flex-shrink: 0;
 }
 
-    .vs-activity-bar-btn {
+    .vs-activity-bar-button {
         display: inline-flex;
         align-items: center;
         justify-content: center;
@@ -29,6 +29,6 @@
     /*    border-radius: var(--vs-default-borderradius);*/
     }
 
-        .vs-activity-bar-btn:hover {
+        .vs-activity-bar-button:hover {
             border-right: 5px solid var(--vs-palette-primary);
         }

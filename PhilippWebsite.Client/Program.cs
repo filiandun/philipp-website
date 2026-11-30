@@ -56,6 +56,7 @@ namespace PhilippWebsite.Client
             builder.Services.AddScoped<WorkbenchStateService>();
 
             builder.Services.AddScoped<TitleBarMenuService>();
+            builder.Services.AddScoped<ToolBarService>();
 
             builder.Services.AddScoped<ISolutionExplorerService, SolutionExplorerService>();
 
