@@ -114,6 +114,7 @@ namespace PhilippWebsite.Client.Services.TabsBarState
                     TabModel? newActiveTab = this._openTabs.LastOrDefault();
                     this.ActiveTab = newActiveTab;
 
+                    // TODO сделать, чтобы открывалась предыдущая по навигации
                     this._logger.LogInformation("Active Tab set as '{TabName}'.", newActiveTab?.Name);
 
                     this.OnActiveTabChanged?.Invoke();
@@ -129,6 +130,24 @@ namespace PhilippWebsite.Client.Services.TabsBarState
             {
                 this._logger.LogWarning("Tab '{TabName}' not found for close.", tabModel.Name);
             }
+        }
+
+        public void ResetAll()
+        {
+            this._logger.LogDebug("Reset open tabs and navigation history.");
+
+            this._logger.LogDebug("Close active and all open tabs.");
+
+            this.ActiveTab = null;
+            this.OnActiveTabChanged?.Invoke();
+
+            this._openTabs.Clear();
+            this.OnOpenTabsChanged?.Invoke();
+
+            this._logger.LogDebug("Clear navigation history.");
+
+            this._navigationHistory.Clear();
+            this.OnNavigationChanged?.Invoke();
         }
 
 

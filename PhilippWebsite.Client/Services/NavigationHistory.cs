@@ -31,6 +31,13 @@ namespace PhilippWebsite.Client.Services
             this._currentIndex++;
         }
 
+        public void Clear()
+        {
+            this._historyList.Clear();
+            this._currentIndex = -1;
+        }
+
+
         public T? GoBackward()
         {
             if (!this.CanGoBackward) return default;
