@@ -22,16 +22,16 @@ namespace PhilippWebsite.Client.Services
         public bool CanNavigateForward => this._tabsBarStateService.CanNavigateForward;
 
         private readonly IBarStateService<BottomBarSection> _bottomBarStateService;
-        private readonly ISolutionStateInitializer _solutionStateInitializer;
+        private readonly ISolutionStateService _solutionStateService;
 
 
-        public ToolBarService(ILogger<ToolBarService> logger, TabsBarStateService tabsBarStateService, IBarStateService<BottomBarSection> bottomBarStateService, ISolutionStateInitializer solutionStateInitializer)
+        public ToolBarService(ILogger<ToolBarService> logger, TabsBarStateService tabsBarStateService, IBarStateService<BottomBarSection> bottomBarStateService, ISolutionStateService solutionStateService)
         {
             this._logger = logger;
 
             this._tabsBarStateService = tabsBarStateService;
             this._bottomBarStateService = bottomBarStateService;
-            this._solutionStateInitializer = solutionStateInitializer;
+            this._solutionStateService = solutionStateService;
         }
 
 
@@ -46,9 +46,11 @@ namespace PhilippWebsite.Client.Services
         }
 
 
-        public void OpenHome()
+        public async Task OpenHomeAsync()
         {
+            this._logger.LogInformation("Open home Solution State.");
 
+            await this._solutionStateService.OpenHomeAsync();
         }
 
 
@@ -69,14 +71,17 @@ namespace PhilippWebsite.Client.Services
 
             this._bottomBarStateService.Open(BottomBarSection.Output);
             this._bottomBarStateService.Pin();
+
+            // TODO надо ещё изменение у OutputLogStore с Information на Debug
+            // (есть другой вариант, так как переключение уровня логов для UI Output.Logger ещё не реализовано, то может это и надо будет в сервис вынести отдельный, а тогда уже с ним работать)
         }
 
 
-        public async Task ResetSolutionState()
+        public async Task ResetSolutionStateAsync()
         {
-            this._logger.LogInformation("Reset solution state to default.");
+            this._logger.LogInformation("Reset Solution State to default.");
 
-            await this._solutionStateInitializer.InitializeAsync();
+            await this._solutionStateService.ResetStateAsync();
         }
     }
 }

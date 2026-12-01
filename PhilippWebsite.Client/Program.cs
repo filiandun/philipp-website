@@ -48,7 +48,7 @@ namespace PhilippWebsite.Client
 
             // services
 
-            builder.Services.AddScoped<ISolutionStateInitializer, SolutionStateInitializer>();
+            builder.Services.AddScoped<ISolutionStateService, SolutionStateService>();
 
             builder.Services.AddScoped<IBarStateService<ActivityBarSection>>(sp => new BarStateService<ActivityBarSection>(sp.GetRequiredService<ILogger<BarStateService<ActivityBarSection>>>(), ActivityBarSection.SolutionExplorer, true));
             builder.Services.AddScoped<IBarStateService<BottomBarSection>>(sp => new BarStateService<BottomBarSection>(sp.GetRequiredService<ILogger<BarStateService<BottomBarSection>>>()));

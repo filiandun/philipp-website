@@ -17,9 +17,7 @@
 
         <div class="vs-tool-bar-section-divider"></div>
 
-        <VsToolBarButton Icon="@VsIcons.ToolBar.Home"></VsToolBarButton>
-
-        <div class="vs-tool-bar-section-divider"></div>
+        <VsToolBarButton Icon="@VsIcons.ToolBar.Home" OnClick="@this.ToolBarService.OpenHomeAsync"></VsToolBarButton>
     </div>
 
     <div class="vs-tool-bar-section">
@@ -28,7 +26,7 @@
 
         <div class="vs-tool-bar-section-divider"></div>
 
-        <VsToolBarButton Icon="@VsIcons.ToolBar.Refresh" OnClick="@this.ToolBarService.ResetSolutionState"></VsToolBarButton>
+        <VsToolBarButton Icon="@VsIcons.ToolBar.Refresh" OnClick="@this.ToolBarService.ResetSolutionStateAsync"></VsToolBarButton>
     </div>
 </div>
 
