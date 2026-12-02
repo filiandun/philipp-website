@@ -32,6 +32,8 @@ namespace PhilippWebsite.Client
 
             builder.Services.AddSingleton<OutputLogStore>();
 
+            builder.Logging.AddConfiguration(builder.Configuration.GetSection("Logging"));
+
             builder.Logging.AddOutpurLogger();
 
 
