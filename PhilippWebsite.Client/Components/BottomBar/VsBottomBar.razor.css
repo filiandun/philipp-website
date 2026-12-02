@@ -9,7 +9,7 @@
 }
 
 
-    .vs-bottom-bar-btn {
+    .vs-bottom-bar-button {
         display: inline-flex;
         align-items: center;
         justify-content: center;
@@ -29,6 +29,6 @@
     /*    border-radius: var(--mud-default-borderradius);*/
     }
 
-        .vs-bottom-bar-btn:hover {
+        .vs-bottom-bar-button:hover {
             border-bottom: 5px solid var(--vs-palette-primary);
         }

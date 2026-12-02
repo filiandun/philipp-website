@@ -32,6 +32,8 @@ namespace PhilippWebsite.Client
 
             builder.Services.AddSingleton<OutputLogStore>();
 
+            builder.Logging.AddConfiguration(builder.Configuration.GetSection("Logging"));
+
             builder.Logging.AddOutpurLogger();
 
 
@@ -48,7 +50,7 @@ namespace PhilippWebsite.Client
 
             // services
 
-            builder.Services.AddScoped<ISolutionStateInitializer, SolutionStateInitializer>();
+            builder.Services.AddScoped<ISolutionStateService, SolutionStateService>();
 
             builder.Services.AddScoped<IBarStateService<ActivityBarSection>>(sp => new BarStateService<ActivityBarSection>(sp.GetRequiredService<ILogger<BarStateService<ActivityBarSection>>>(), ActivityBarSection.SolutionExplorer, true));
             builder.Services.AddScoped<IBarStateService<BottomBarSection>>(sp => new BarStateService<BottomBarSection>(sp.GetRequiredService<ILogger<BarStateService<BottomBarSection>>>()));
@@ -56,10 +58,13 @@ namespace PhilippWebsite.Client
             builder.Services.AddScoped<WorkbenchStateService>();
 
             builder.Services.AddScoped<TitleBarMenuService>();
+            builder.Services.AddScoped<ToolBarService>();
 
             builder.Services.AddScoped<ISolutionExplorerService, SolutionExplorerService>();
 
             builder.Services.AddScoped<TabsBarStateService>();
+
+            builder.Services.AddScoped<OutputStateService>();
 
             builder.Services.AddScoped<IEditorContentService, EditorContentService>();
 

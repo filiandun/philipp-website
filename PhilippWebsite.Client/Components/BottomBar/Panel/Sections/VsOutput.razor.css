@@ -13,13 +13,21 @@
     overflow: hidden;
 }
 
-    .vs-output-settings {
+    .vs-output-loglevel {
         flex-shrink: 0;
     }
 
-        ::deep .vs-menu-root {
+        .vs-output-loglevel-button {
+            padding: 5px 10px;
+
             background: var(--vs-palette-gray-light);
+
+            border-radius: var(--vs-default-borderradius);
         }
+
+            .vs-output-loglevel-button:hover {
+                background: var(--vs-palette-gray-lighter);
+            }
 
     .vs-output-logs {
         display: flex;

@@ -1,55 +1,41 @@
 ﻿@* VsOutput.razor *@
 
 
+@using PhilippWebsite.Client.Services
 @using PhilippWebsite.Client.Services.OutputLogger
 
 
-@inject OutputLogStore OutputLogStore
+@implements IDisposable
+
+
+@inject OutputStateService OutputStateService
 
 
 <div class="vs-output-root">
-    <div class="vs-output-settings">
-        <span class="vs-output-settings-title">Logging minimal level:</span>
+    <div class="vs-output-loglevel">
+        <span class="vs-output-loglevel-title">Logging minimal level:</span>
 
-        @* <VsMenu Label="@this._currentLoggingLevel">
-            <VsMenuItem ItemText="Information" OnClick="@(() => this.SetLoggingLevel("Information"))" />
-            <VsMenuItem ItemText="Debug" OnClick="@(() => this.SetLoggingLevel("Debug"))" />
-            <VsMenuItem ItemText="Trace" OnClick="@(() => this.SetLoggingLevel("Trace"))" />
-        </VsMenu> *@
+        <button class="vs-output-loglevel-button" @onclick="this.OutputStateService.ChangeLogLevel">@this.OutputStateService.CurrentLogLevel</button>
     </div>
 
     <div class="vs-output-logs">
-        @foreach (string log in this._logs.AsEnumerable().Reverse())
+        @foreach (LogEntry logEntry in this.OutputStateService.Logs)
         {
-            <span class="vs-output-logs-line">@log</span>
+            <span class="vs-output-logs-line">@logEntry.ToString()</span>
         }
     </div>
 </div>
 
 
 @code {
-    private string _currentLoggingLevel = "Information";
-
-    private IEnumerable<string> _logs = [];
-
-
     protected override void OnInitialized()
     {
-        this.OutputLogStore.OnLogAdded += this.OnLogAdded;
-
-        this.OnLogAdded();
+        this.OutputStateService.OnLogAdded += this.StateHasChanged;
     }
 
 
-    private void SetLoggingLevel(string loggingLevel)
+    public void Dispose()
     {
-        this._currentLoggingLevel = loggingLevel;
-    }
-
-    private void OnLogAdded()
-    {
-        this._logs = this.OutputLogStore.GetLogs();
-
-        this.StateHasChanged();
+        this.OutputStateService.OnLogAdded -= this.StateHasChanged;
     }
 }

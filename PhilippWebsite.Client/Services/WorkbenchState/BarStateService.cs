@@ -1,4 +1,5 @@
 ﻿
+
 namespace PhilippWebsite.Client.Services.WorkbenchState
 {
     public class BarStateService<TSection> : IBarStateService<TSection> where TSection : struct, Enum 
@@ -34,11 +35,20 @@ namespace PhilippWebsite.Client.Services.WorkbenchState
         }
 
 
-        public void Toggle(TSection section)
+        public void Open(TSection section)
         {
-            this.ActiveSection = (this.ActiveSection is not null && this.ActiveSection.Equals(section)) ? null : section;
+            this.ActiveSection = section;
 
-            this._logger.LogInformation("Toggle to '{ActiveSection}'", this.ActiveSection);
+            this._logger.LogInformation("Open '{ActiveSection}'", this.ActiveSection);
+
+            this.OnStateChanged?.Invoke();
+        }
+
+        public void Pin()
+        {
+            this.IsPinned = true;
+
+            this._logger.LogInformation("Pin '{ActiveSection}'", this.ActiveSection);
 
             this.OnStateChanged?.Invoke();
         }
@@ -48,6 +58,16 @@ namespace PhilippWebsite.Client.Services.WorkbenchState
             this._logger.LogInformation("Close '{ActiveSection}'", this.ActiveSection);
 
             this.ActiveSection = null;
+
+            this.OnStateChanged?.Invoke();
+        }
+
+
+        public void Toggle(TSection section)
+        {
+            this.ActiveSection = (this.ActiveSection is not null && this.ActiveSection.Equals(section)) ? null : section;
+
+            this._logger.LogInformation("Toggle to '{ActiveSection}'", this.ActiveSection);
 
             this.OnStateChanged?.Invoke();
         }

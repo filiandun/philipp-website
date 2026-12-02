@@ -1,4 +1,5 @@
-﻿namespace PhilippWebsite.Client.Services.OutputLogger
+﻿
+namespace PhilippWebsite.Client.Services.OutputLogger
 {
     [ProviderAlias("Output")]
     public class OutputLoggerProvider : ILoggerProvider
@@ -14,7 +15,7 @@
 
         public ILogger CreateLogger(string categoryName)
         {
-            return new OutputLogger(this._outputLogStore,categoryName);
+            return new OutputLogger(this._outputLogStore, categoryName);
         }
 
         public void Dispose() { }

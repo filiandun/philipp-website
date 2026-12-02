@@ -19,7 +19,7 @@
 
 @inherits LayoutComponentBase
 
-@inject ISolutionStateInitializer SolutionStateInitializer
+@inject ISolutionStateService SolutionStateService
 
 @inject WorkbenchStateService WorkbenchStateService
 
@@ -58,6 +58,6 @@
     {
         base.OnInitialized();
 
-        await this.SolutionStateInitializer.InitializeAsync();
+        await this.SolutionStateService.InitializeAsync();
     }
 }

@@ -9,9 +9,11 @@
         public bool IsPinned { get; }
         public bool IsOpen { get; }
 
-        public void Toggle(TSection section);
+        public void Open(TSection section);
+        public void Pin();
         public void Close();
 
+        public void Toggle(TSection section);
         public void TogglePin();
     }
 }

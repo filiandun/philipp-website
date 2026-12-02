@@ -1,9 +1,10 @@
-﻿@* VsToolbarButton.razor *@
+﻿@* VsToolBarButton.razor *@
+
 
 @using PhilippWebsite.Client.Components.Common
 
 
-<button class="vs-toolbar-btn">
+<button class="vs-toolbar-button" disabled="@(!this.Enabled)" @onclick="this.OnClick">
     <VsIcon Icon="@this.Icon" IconColor="@this.IconColor" IconSize="@this.IconSize" Class="@this.Class" Style="@this.Style" />
 
     @if (this.Text is not null)
@@ -19,6 +20,9 @@
 
     [Parameter] public string? Class { get; set; }
     [Parameter] public string? Style { get; set; }
+
+    [Parameter] public bool Enabled { get; set; } = true;
+    [Parameter] public EventCallback<MouseEventArgs> OnClick { get; set; }
 
     [Parameter] public int IconSize { get; set; } = 20;
     [Parameter] public string IconColor { get; set; } = "var(--vs-palette-text-primary)";

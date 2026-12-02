@@ -2,33 +2,44 @@
 
 
 @using PhilippWebsite.Client.Resources
+@using PhilippWebsite.Client.Services
 
 
-<div class="vs-tool-bar-root @(this.IsDisabled ? "disabled" : "")">
-    <div class="vs-tool-bar-panel">
-        <VsToolBarButton Icon="@VsIcons.ToolBar.Backwards" IconColor="#3EA0E5"></VsToolBarButton>
-        <VsToolBarButton Icon="@VsIcons.ToolBar.Forwards" IconColor="#3EA0E5"></VsToolBarButton>
+@implements IDisposable
 
-        <div class="vs-tool-bar-divider"></div>
+@inject ToolBarService ToolBarService
 
-        <VsToolBarButton Icon="@VsIcons.ToolBar.Home"></VsToolBarButton>
 
-        <div class="vs-tool-bar-divider"></div>
+<div class="vs-tool-bar-root">
+    <div class="vs-tool-bar-section">
+        <VsToolBarButton Icon="@VsIcons.ToolBar.Backwards" IconColor="#3EA0E5" Enabled="@this.ToolBarService.CanNavigateBackward" OnClick="@this.ToolBarService.NavigateBackward"></VsToolBarButton>
+        <VsToolBarButton Icon="@VsIcons.ToolBar.Forwards" IconColor="#3EA0E5" Enabled="@this.ToolBarService.CanNavigateForward" OnClick="@this.ToolBarService.NavigateForward"></VsToolBarButton>
 
-        <VsToolBarButton Icon="@VsIcons.ToolBar.Save" IconColor="#3EA0E5"></VsToolBarButton>
+        <div class="vs-tool-bar-section-divider"></div>
+
+        <VsToolBarButton Icon="@VsIcons.ToolBar.Home" OnClick="@this.ToolBarService.OpenHomeAsync"></VsToolBarButton>
     </div>
 
-    <div class="vs-tool-bar-panel">
-        <VsToolBarButton Icon="@VsIcons.ToolBar.Run" Text="debug" IconColor="#85E876"></VsToolBarButton>
-        <VsToolBarButton Icon="@VsIcons.ToolBar.RunOutline" IconColor="#85E876"></VsToolBarButton>
+    <div class="vs-tool-bar-section">
+        <VsToolBarButton Icon="@VsIcons.ToolBar.Run" Text="Debug" IconColor="#85E876" OnClick="@this.ToolBarService.RunDebugging"></VsToolBarButton>
+        <VsToolBarButton Icon="@VsIcons.ToolBar.RunOutline" IconColor="#85E876" OnClick="@this.ToolBarService.RunWithoutDebugging"></VsToolBarButton>
 
-        <div class="vs-tool-bar-divider"></div>
+        <div class="vs-tool-bar-section-divider"></div>
 
-        <VsToolBarButton Icon="@VsIcons.ToolBar.Refresh"></VsToolBarButton>
+        <VsToolBarButton Icon="@VsIcons.ToolBar.Refresh" OnClick="@this.ToolBarService.ResetSolutionStateAsync"></VsToolBarButton>
     </div>
 </div>
 
 
 @code {
-    [Parameter] public bool IsDisabled { get; set; } = false;
+    protected override void OnInitialized()
+    {
+        this.ToolBarService.OnNavigationChanged += this.StateHasChanged;
+    }
+
+
+    public void Dispose()
+    {
+        this.ToolBarService.OnNavigationChanged -= this.StateHasChanged;
+    }
 }
