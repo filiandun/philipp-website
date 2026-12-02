@@ -39,6 +39,15 @@ namespace PhilippWebsite.Client.Services
             this.RefreshLogs();
         }
 
+        public void SetLogLevel(LogLevel level)
+        {
+            if (level == LogLevel.None) return;
+
+            this.CurrentLogLevel = level;
+
+            this.RefreshLogs();
+        }
+
 
         private void HandleLogAdded(LogLevel logLevel)
         {

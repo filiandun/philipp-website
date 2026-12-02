@@ -18,20 +18,22 @@ namespace PhilippWebsite.Client.Services
         private readonly ILogger<ToolBarService> _logger;
 
         private readonly TabsBarStateService _tabsBarStateService;
+        private readonly IBarStateService<BottomBarSection> _bottomBarStateService;
+        private readonly ISolutionStateService _solutionStateService;
+        private readonly OutputStateService _outputStateService;
+
         public bool CanNavigateBackward => this._tabsBarStateService.CanNavigateBackward;
         public bool CanNavigateForward => this._tabsBarStateService.CanNavigateForward;
 
-        private readonly IBarStateService<BottomBarSection> _bottomBarStateService;
-        private readonly ISolutionStateService _solutionStateService;
 
-
-        public ToolBarService(ILogger<ToolBarService> logger, TabsBarStateService tabsBarStateService, IBarStateService<BottomBarSection> bottomBarStateService, ISolutionStateService solutionStateService)
+        public ToolBarService(ILogger<ToolBarService> logger, TabsBarStateService tabsBarStateService, IBarStateService<BottomBarSection> bottomBarStateService, ISolutionStateService solutionStateService, OutputStateService outputStateService)
         {
             this._logger = logger;
 
             this._tabsBarStateService = tabsBarStateService;
             this._bottomBarStateService = bottomBarStateService;
             this._solutionStateService = solutionStateService;
+            this._outputStateService = outputStateService;
         }
 
 
@@ -61,8 +63,7 @@ namespace PhilippWebsite.Client.Services
             this._bottomBarStateService.Open(BottomBarSection.Output);
             this._bottomBarStateService.Pin();
 
-            // TODO надо ещё изменение у OutputLogStore с Information на Debug
-            // (есть другой вариант, так как переключение уровня логов для UI Output.Logger ещё не реализовано, то может это и надо будет в сервис вынести отдельный, а тогда уже с ним работать)
+            this._outputStateService.SetLogLevel(LogLevel.Trace);
         }
 
         public void RunWithoutDebugging()
@@ -72,8 +73,7 @@ namespace PhilippWebsite.Client.Services
             this._bottomBarStateService.Open(BottomBarSection.Output);
             this._bottomBarStateService.Pin();
 
-            // TODO надо ещё изменение у OutputLogStore с Information на Debug
-            // (есть другой вариант, так как переключение уровня логов для UI Output.Logger ещё не реализовано, то может это и надо будет в сервис вынести отдельный, а тогда уже с ним работать)
+            this._outputStateService.SetLogLevel(LogLevel.Information);
         }
 
 
