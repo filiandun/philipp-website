@@ -231,7 +231,7 @@
     flex-shrink: 0;
 }
 
-    .vs-activity-bar-btn[b-6zlwtfbugx] {
+    .vs-activity-bar-button[b-6zlwtfbugx] {
         display: inline-flex;
         align-items: center;
         justify-content: center;
@@ -251,7 +251,7 @@
     /*    border-radius: var(--vs-default-borderradius);*/
     }
 
-        .vs-activity-bar-btn:hover[b-6zlwtfbugx] {
+        .vs-activity-bar-button:hover[b-6zlwtfbugx] {
             border-right: 5px solid var(--vs-palette-primary);
         }
 /* /Components/BottomBar/Panel/Sections/VsOutput.razor.rz.scp.css */
@@ -270,13 +270,21 @@
     overflow: hidden;
 }
 
-    .vs-output-settings[b-7nluozr6xm] {
+    .vs-output-loglevel[b-7nluozr6xm] {
         flex-shrink: 0;
     }
 
-        [b-7nluozr6xm] .vs-menu-root {
+        .vs-output-loglevel-button[b-7nluozr6xm] {
+            padding: 5px 10px;
+
             background: var(--vs-palette-gray-light);
+
+            border-radius: var(--vs-default-borderradius);
         }
+
+            .vs-output-loglevel-button:hover[b-7nluozr6xm] {
+                background: var(--vs-palette-gray-lighter);
+            }
 
     .vs-output-logs[b-7nluozr6xm] {
         display: flex;
@@ -398,7 +406,7 @@
 }
 
 
-    .vs-bottom-bar-btn[b-2gp9ezkoy7] {
+    .vs-bottom-bar-button[b-2gp9ezkoy7] {
         display: inline-flex;
         align-items: center;
         justify-content: center;
@@ -418,7 +426,7 @@
     /*    border-radius: var(--mud-default-borderradius);*/
     }
 
-        .vs-bottom-bar-btn:hover[b-2gp9ezkoy7] {
+        .vs-bottom-bar-button:hover[b-2gp9ezkoy7] {
             border-bottom: 5px solid var(--vs-palette-primary);
         }
 /* /Components/Editor/VsCodeEditor.razor.rz.scp.css */
@@ -698,34 +706,15 @@
             
         }
 /* /Components/Layout/ToolBar/VsToolbar.razor.rz.scp.css */
-/* CSS for VsToolbar component */
+/* CSS for VsToolBar component */
+
 
 .vs-tool-bar-root[b-2tqyvddai0] {
     display: flex;
     flex-wrap: wrap;
 }
 
-/*    .vs-tool-bar-root.disabled {
-        pointer-events: none;
-        cursor: not-allowed;
-    }*/
-
-/*    .vs-tool-bar-root::after {
-        content: "";
-        position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
-        bottom: 0;
-
-        background-color: rgba(0, 0, 0, 0.35);
-        border-radius: var(--vs-default-borderradius);
-
-        pointer-events: auto;
-        z-index: 10;
-    }*/
-
-    .vs-tool-bar-panel[b-2tqyvddai0] {
+    .vs-tool-bar-section[b-2tqyvddai0] {
         display: flex;
         flex-direction: row;
 
@@ -736,16 +725,25 @@
 
         color: var(--vs-pallete-textprimary);
 
-        background: var(--vs-palette-surface);
+        background-color: var(--vs-palette-surface);
 
         border: 1px solid var(--vs-palette-black);
         border-left-width: 5px;
         border-radius: var(--vs-default-borderradius);
     }
-/* /Components/Layout/ToolBar/VsToolbarButton.razor.rz.scp.css */
-/* CSS for VsIconButton component */
+        
+        .vs-tool-bar-section-divider[b-2tqyvddai0] {
+            width: 0.5px;
 
-.vs-toolbar-btn[b-nbndkl18tf] {
+            margin: 5px 2px;
+
+            background-color: var(--vs-palette-gray-lighter);
+        }
+/* /Components/Layout/ToolBar/VsToolbarButton.razor.rz.scp.css */
+/* CSS for VsToolBarButton component */
+
+
+.vs-toolbar-button[b-nbndkl18tf] {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -753,8 +751,8 @@
     min-width: 30px;
     height: 30px;
 
-    padding: 1px;
-    margin: 0 5px;
+    padding: 5px;
+    margin: 0 2px;
 
     box-sizing: border-box;
 
@@ -763,9 +761,17 @@
     border-radius: var(--vs-default-borderradius);
 }
 
-    .vs-toolbar-btn:hover[b-nbndkl18tf] {
+    .vs-toolbar-button:not(:disabled):hover[b-nbndkl18tf] {
         background-color: var(--vs-palette-gray-light);
     }
+
+    .vs-toolbar-button:disabled[b-nbndkl18tf] {
+        filter: grayscale(100%);
+        opacity: 0.5;
+
+        cursor: default;
+    }
+    
 
 .vs-toolbar-text[b-nbndkl18tf] {
     padding: 5px
