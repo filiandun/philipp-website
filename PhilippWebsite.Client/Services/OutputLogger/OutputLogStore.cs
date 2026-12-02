@@ -1,33 +1,75 @@
-﻿namespace PhilippWebsite.Client.Services.OutputLogger
+﻿
+namespace PhilippWebsite.Client.Services.OutputLogger
 {
     public class OutputLogStore
     {
         private const int LOGS_LIMIT = 50;
 
-        public event Action? OnLogAdded;
+        public event Action<LogLevel>? OnLogAdded;
 
-        private readonly Queue<string> _logs;
+        private readonly Dictionary<LogLevel, Queue<LogEntry>> _logEntries;
 
 
         public OutputLogStore()
         {
-            this._logs = new Queue<string>();
+            this._logEntries = new Dictionary<LogLevel, Queue<LogEntry>>()
+            {
+                { LogLevel.Trace, [] },
+                { LogLevel.Debug, [] },
+                { LogLevel.Information, [] },
+                { LogLevel.Warning, [] },
+                { LogLevel.Error, [] },
+                { LogLevel.Critical, [] }
+            };
         }
 
 
-        public IEnumerable<string> GetLogs() => this._logs;
-
-        public void AddLog(string log)
+        public IReadOnlyList<LogEntry> GetAllLogs() => this.GetLogsFromLevel(LogLevel.Trace);
+        public IReadOnlyList<LogEntry> GetLogsByLevel(LogLevel level)
         {
-            this._logs.Enqueue(log);
+            if (level == LogLevel.None) return [];
 
-
-            while (this._logs.Count > LOGS_LIMIT)
+            if (this._logEntries.TryGetValue(level, out Queue<LogEntry>? logEntries))
             {
-                this._logs.Dequeue();
+                return logEntries.ToList();
             }
 
-            this.OnLogAdded?.Invoke();
+            return [];
+        }
+
+        public IReadOnlyList<LogEntry> GetLogsFromLevel(LogLevel level)
+        {
+            if (level == LogLevel.None) return [];
+
+            return this._logEntries.Where(l => l.Key >= level).SelectMany(l => l.Value).OrderBy(l => l.Timestamp).TakeLast(LOGS_LIMIT).ToList();
+        }
+
+
+        public void AddLog(LogLevel level, string name, string message)
+        {
+            if (level == LogLevel.None) return;
+
+            if (this._logEntries.TryGetValue(level, out Queue<LogEntry>? logEntries))
+            {
+                LogEntry logEntry = new LogEntry()
+                {
+                    Timestamp = DateTime.UtcNow,
+
+                    Level = level,
+
+                    Name = name,
+                    Message = message
+                };
+
+                logEntries.Enqueue(logEntry);
+
+                while (this._logEntries.Count > LOGS_LIMIT)
+                {
+                    logEntries.Dequeue();
+                }
+
+                this.OnLogAdded?.Invoke(level);
+            }
         }
     }
 }

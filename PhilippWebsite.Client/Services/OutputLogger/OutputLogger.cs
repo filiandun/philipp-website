@@ -1,10 +1,11 @@
-﻿namespace PhilippWebsite.Client.Services.OutputLogger
+﻿
+namespace PhilippWebsite.Client.Services.OutputLogger
 {
     public class OutputLogger : ILogger
     {
-        private readonly OutputLogStore _outputLogStore;
-
         private readonly string _name;
+
+        private readonly OutputLogStore _outputLogStore;
 
 
         public OutputLogger(OutputLogStore outputLogStore, string name)
@@ -26,7 +27,7 @@
 
             string message = formatter(state, exception);
 
-            this._outputLogStore.AddLog($"[{DateTime.Now:yyyy-MM-dd HH:mm:ss}] [{logLevel}] [{this._name}]: {message}");
+            this._outputLogStore.AddLog(logLevel, this._name, message);
         }
     }
 }

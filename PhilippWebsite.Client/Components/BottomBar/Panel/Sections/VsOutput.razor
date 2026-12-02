@@ -4,52 +4,72 @@
 @using PhilippWebsite.Client.Services.OutputLogger
 
 
+@implements IDisposable
+
 @inject OutputLogStore OutputLogStore
 
 
 <div class="vs-output-root">
-    <div class="vs-output-settings">
-        <span class="vs-output-settings-title">Logging minimal level:</span>
+    <div class="vs-output-loglevel">
+        <span class="vs-output-loglevel-title">Logging minimal level:</span>
 
-        @* <VsMenu Label="@this._currentLoggingLevel">
-            <VsMenuItem ItemText="Information" OnClick="@(() => this.SetLoggingLevel("Information"))" />
-            <VsMenuItem ItemText="Debug" OnClick="@(() => this.SetLoggingLevel("Debug"))" />
-            <VsMenuItem ItemText="Trace" OnClick="@(() => this.SetLoggingLevel("Trace"))" />
-        </VsMenu> *@
+        <button class="vs-output-loglevel-button" @onclick="this.ChangeLogLevel">@this._currentLogLevel</button>
     </div>
 
     <div class="vs-output-logs">
-        @foreach (string log in this._logs)
+        @foreach (LogEntry logEntry in this._logs)
         {
-            <span class="vs-output-logs-line">@log</span>
+            <span class="vs-output-logs-line">@logEntry.ToString()</span>
         }
     </div>
 </div>
 
 
 @code {
-    private string _currentLoggingLevel = "Information";
+    private LogLevel _currentLogLevel = LogLevel.Information;
 
-    private IEnumerable<string> _logs = [];
+    private IReadOnlyList<LogEntry> _logs = [];
 
 
     protected override void OnInitialized()
     {
         this.OutputLogStore.OnLogAdded += this.OnLogAdded;
 
-        this.OnLogAdded();
+        this.RefreshLogs();
     }
 
 
-    private void SetLoggingLevel(string loggingLevel)
+    private void ChangeLogLevel()
     {
-        this._currentLoggingLevel = loggingLevel;
+        if (this._currentLogLevel < LogLevel.Critical)
+        {
+            this._currentLogLevel++;
+        } 
+        else
+        {
+            this._currentLogLevel = LogLevel.Trace;   
+        }
+
+        this.RefreshLogs();
     }
 
-    private void OnLogAdded()
+    private void OnLogAdded(LogLevel logLevel)
     {
-        this._logs = this.OutputLogStore.GetLogs();
+        if (logLevel < this._currentLogLevel) return;
 
+        this.RefreshLogs();
         this.StateHasChanged();
+    }
+
+
+    private void RefreshLogs()
+    {
+        this._logs = this.OutputLogStore.GetLogsFromLevel(this._currentLogLevel);
+    }
+
+
+    public void Dispose()
+    {
+        this.OutputLogStore.OnLogAdded -= this.OnLogAdded;
     }
 }
