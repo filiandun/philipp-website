@@ -17,7 +17,7 @@
     </div>
 
     <div class="vs-output-logs">
-        @foreach (LogEntry logEntry in this._logs)
+        @foreach (LogEntry logEntry in this._logs.Reverse())
         {
             <span class="vs-output-logs-line">@logEntry.ToString()</span>
         }
