@@ -1,23 +1,25 @@
 ﻿@* VsOutput.razor *@
 
 
+@using PhilippWebsite.Client.Services
 @using PhilippWebsite.Client.Services.OutputLogger
 
 
 @implements IDisposable
 
-@inject OutputLogStore OutputLogStore
+
+@inject OutputStateService OutputStateService
 
 
 <div class="vs-output-root">
     <div class="vs-output-loglevel">
         <span class="vs-output-loglevel-title">Logging minimal level:</span>
 
-        <button class="vs-output-loglevel-button" @onclick="this.ChangeLogLevel">@this._currentLogLevel</button>
+        <button class="vs-output-loglevel-button" @onclick="this.OutputStateService.ChangeLogLevel">@this.OutputStateService.CurrentLogLevel</button>
     </div>
 
     <div class="vs-output-logs">
-        @foreach (LogEntry logEntry in this._logs.Reverse())
+        @foreach (LogEntry logEntry in this.OutputStateService.Logs)
         {
             <span class="vs-output-logs-line">@logEntry.ToString()</span>
         }
@@ -26,50 +28,14 @@
 
 
 @code {
-    private LogLevel _currentLogLevel = LogLevel.Information;
-
-    private IReadOnlyList<LogEntry> _logs = [];
-
-
     protected override void OnInitialized()
     {
-        this.OutputLogStore.OnLogAdded += this.OnLogAdded;
-
-        this.RefreshLogs();
-    }
-
-
-    private void ChangeLogLevel()
-    {
-        if (this._currentLogLevel < LogLevel.Critical)
-        {
-            this._currentLogLevel++;
-        } 
-        else
-        {
-            this._currentLogLevel = LogLevel.Trace;   
-        }
-
-        this.RefreshLogs();
-    }
-
-    private void OnLogAdded(LogLevel logLevel)
-    {
-        if (logLevel < this._currentLogLevel) return;
-
-        this.RefreshLogs();
-        this.StateHasChanged();
-    }
-
-
-    private void RefreshLogs()
-    {
-        this._logs = this.OutputLogStore.GetLogsFromLevel(this._currentLogLevel);
+        this.OutputStateService.OnLogAdded += this.StateHasChanged;
     }
 
 
     public void Dispose()
     {
-        this.OutputLogStore.OnLogAdded -= this.OnLogAdded;
+        this.OutputStateService.OnLogAdded -= this.StateHasChanged;
     }
 }

@@ -64,6 +64,8 @@ namespace PhilippWebsite.Client
 
             builder.Services.AddScoped<TabsBarStateService>();
 
+            builder.Services.AddScoped<OutputStateService>();
+
             builder.Services.AddScoped<IEditorContentService, EditorContentService>();
 
 
