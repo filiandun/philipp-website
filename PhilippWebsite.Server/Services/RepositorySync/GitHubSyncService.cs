@@ -2,6 +2,7 @@
 
 using PhilippWebsite.Server.Models;
 
+using PhilippWebsite.Server.Services.Common;
 using PhilippWebsite.Server.Services.RepositorySync.Content;
 using PhilippWebsite.Server.Services.RepositorySync.Tree;
 
@@ -76,7 +77,7 @@ namespace PhilippWebsite.Server.Services.RepositorySync
                     ParentId = null,
 
                     Name = itemName,
-                    Path = githubTreeItem.Path,
+                    Path = PathHelper.Combine(repo, githubTreeItem.Path),
                     IsDirectory = githubTreeItem.Type == "tree",
 
                     Repository = repository,
@@ -88,7 +89,7 @@ namespace PhilippWebsite.Server.Services.RepositorySync
                 {
                     this._logger.LogTrace("GitHub Tree Item '{ItemName}' has content with length '{ContentLength}'.", itemName, itemContent.Length);
 
-                    fileNode.Content = new Models.FileContent
+                    fileNode.Content = new FileContent
                     {
                         NodeId = fileNode.Id,
                         Text = itemContent,
