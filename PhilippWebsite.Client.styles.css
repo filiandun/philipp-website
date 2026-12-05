@@ -862,56 +862,64 @@
             }
 
 
-
-        .vs-tabs-bar-tab-content[b-v4hgzhx2fn] {
-            padding: 5px 10px; 
-
-            white-space: nowrap; 
-            overflow: hidden;
-            text-overflow: ellipsis;
+        .vs-tabs-bar-tab.pinned .vs-tabs-bar-tab-pin[b-v4hgzhx2fn] {
+            visibility: visible;
+            background-color: red;
         }
 
-        .vs-tabs-bar-tab-pin[b-v4hgzhx2fn] {
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            .vs-tabs-bar-tab-content[b-v4hgzhx2fn] {
+                padding: 5px 10px; 
 
-            visibility: hidden;
-
-            width: 36px;
-            height: stretch;
-
-            padding: 5px 10px;   
-        }
-
-            .vs-tabs-bar-tab-pin:hover[b-v4hgzhx2fn] {
-                background-color: var(--vs-palette-gray-lighter);
+                white-space: nowrap; 
+                overflow: hidden;
+                text-overflow: ellipsis;
             }
 
-            .vs-tabs-bar-tab:hover .vs-tabs-bar-tab-pin[b-v4hgzhx2fn] {
-                visibility: visible;
+            .vs-tabs-bar-tab-pin[b-v4hgzhx2fn] {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+
+                visibility: hidden;
+
+                width: 36px;
+                height: stretch;
+
+                padding: 5px 10px;   
             }
 
-        .vs-tabs-bar-tab-close[b-v4hgzhx2fn] {
-            display: flex;
-            align-items: center;
-            justify-content: center;
+                .vs-tabs-bar-tab-pin:hover[b-v4hgzhx2fn] {
+                    background-color: var(--vs-palette-gray-lighter);
+                }
 
-            visibility: hidden;
+                .vs-tabs-bar-tab:hover .vs-tabs-bar-tab-pin[b-v4hgzhx2fn] {
+                    visibility: visible;
+                }
 
-            width: 36px;
-            height: stretch;
+                .vs-tabs-bar-tab-pin.pinned[b-v4hgzhx2fn] {
+                    visibility: visible;
+                }
 
-            padding: 5px 10px;   
-        }
+            .vs-tabs-bar-tab-close[b-v4hgzhx2fn] {
+                display: flex;
+                align-items: center;
+                justify-content: center;
 
-            .vs-tabs-bar-tab-close:hover[b-v4hgzhx2fn] {
-                background-color: var(--vs-palette-gray-lighter);
+                visibility: hidden;
+
+                width: 36px;
+                height: stretch;
+
+                padding: 5px 10px;   
             }
 
-            .vs-tabs-bar-tab:hover .vs-tabs-bar-tab-close[b-v4hgzhx2fn] {
-                visibility: visible;
-            }
+                .vs-tabs-bar-tab-close:hover[b-v4hgzhx2fn] {
+                    background-color: var(--vs-palette-gray-lighter);
+                }
+
+                .vs-tabs-bar-tab:hover .vs-tabs-bar-tab-close[b-v4hgzhx2fn] {
+                    visibility: visible;
+                }
 /* /Layout/MainLayout.razor.rz.scp.css */
 /* CSS for MainLayout component */
 
