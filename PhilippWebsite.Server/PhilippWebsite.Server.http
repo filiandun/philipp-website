@@ -1,5 +1,5 @@
-@PhilippWebsite.Server_HostAddress = http://localhost:5155
-# @PhilippWebsite.Server_HostAddress = https://api.philipp.website
+# @PhilippWebsite.Server_HostAddress = http://localhost:5155
+@PhilippWebsite.Server_HostAddress = https://api.philipp.website
 
 GET {{PhilippWebsite.Server_HostAddress}}/ProjectTree/GetTree/
 Accept: application/json
@@ -20,7 +20,7 @@ Accept: application/json
 ###
 
 @username = filiandun
-@repo = recbinder
+@repo = docx-markdown-editor
 @branch = main
 
 POST {{PhilippWebsite.Server_HostAddress}}/repository-sync?username={{username}}&repo={{repo}}&branch={{branch}}

@@ -17,11 +17,15 @@ namespace PhilippWebsite.Client.Services.TabsBarState
         public bool CanNavigateBackward => this._navigationHistory.CanGoBackward;
         public bool CanNavigateForward => this._navigationHistory.CanGoForward;
 
-        private readonly List<TabModel> _openTabs;
-        public IReadOnlyList<TabModel> OpenTabs => this._openTabs;
+        private readonly List<TabModel> _pinnedTabs;
+        private readonly List<TabModel> _unpinnedTabs;
+
+        public IEnumerable<TabModel> OpenTabs => this._pinnedTabs.Concat(this._unpinnedTabs);
 
         public TabModel? ActiveTab { get; private set; }
 
+        private bool IsOpen(TabModel tabModel) => this._pinnedTabs.Contains(tabModel) || this._unpinnedTabs.Contains(tabModel);
+        public bool IsPinned(TabModel tabModel) => this._pinnedTabs.Contains(tabModel);
 
 
         public TabsBarStateService(ILogger<TabsBarStateService> logger)
@@ -30,7 +34,8 @@ namespace PhilippWebsite.Client.Services.TabsBarState
 
             this._navigationHistory = new NavigationHistory<TabModel>();
 
-            this._openTabs = new List<TabModel>();
+            this._pinnedTabs = new List<TabModel>();
+            this._unpinnedTabs = new List<TabModel>();
 
             this.ActiveTab = null;
         }
@@ -53,128 +58,148 @@ namespace PhilippWebsite.Client.Services.TabsBarState
 
         public void SetActive(TabModel tabModel)
         {
-            if (this._openTabs.Contains(tabModel))
+            if (!this.IsOpen(tabModel))
             {
-                this._navigationHistory.Push(tabModel);
-                this.OnNavigationChanged?.Invoke();
+                this._logger.LogWarning("Tab '{TabName}' not open for set active.", tabModel.Name);
 
-                this.ActiveTab = tabModel;
-                this.OnActiveTabChanged?.Invoke();
+                return;
+            }
 
-                this._logger.LogInformation("Tab '{TabName}' is now active.", tabModel.Name);
-            }
-            else
-            {
-                this._logger.LogWarning("Tab '{TabName}' not found for set active.", tabModel.Name);
-            }
+            this._navigationHistory.Push(tabModel);
+            this.OnNavigationChanged?.Invoke();
+
+            this.ActiveTab = tabModel;
+            this.OnActiveTabChanged?.Invoke();
+
+            this._logger.LogInformation("Tab '{TabName}' is now active.", tabModel.Name);
         }
 
 
         public void Open(TabModel tabModel)
         {
-            if (!this._openTabs.Contains(tabModel))
-            {
-                this._openTabs.Add(tabModel);
-
-                this.OnOpenTabsChanged?.Invoke();
-
-                this._logger.LogInformation("Tab '{TabName}' open.", tabModel.Name);
-            }
-            else
+            if (this.IsOpen(tabModel))
             {
                 this._logger.LogDebug("Tab '{TabName}' already open.", tabModel.Name);
+
+                return;
             }
 
+            this._unpinnedTabs.Add(tabModel);
+            this.OnOpenTabsChanged?.Invoke();
+
+            this._logger.LogInformation("Tab '{TabName}' open.", tabModel.Name);
         }
 
 
         public void OpenAsActive(TabModel tabModel)
         {
-            if (!this._openTabs.Contains(tabModel))
+            this.Open(tabModel);
+            this.SetActive(tabModel);
+
+            this._logger.LogDebug("Tab '{TabName}' open as active.", tabModel.Name);
+        }
+
+
+        public void TogglePin(TabModel tabModel)
+        {
+            if (this._unpinnedTabs.Remove(tabModel))
             {
-                this._openTabs.Add(tabModel);
+                this._pinnedTabs.Add(tabModel);
+            }
+            else if (this._pinnedTabs.Remove(tabModel))
+            {
+                this._unpinnedTabs.Insert(0, tabModel);
+            }
+            else 
+            {
+                this._logger.LogWarning("Tab '{TabName}' not open for toggle pin.", tabModel.Name);
 
-                this.OnOpenTabsChanged?.Invoke();
-
-                this._logger.LogInformation("Tab '{TabName}' open as active.", tabModel.Name);
+                return;
             }
 
-            this.SetActive(tabModel);
+            this.OnOpenTabsChanged?.Invoke();
+
+            this._logger.LogDebug("Tab '{TabName}' toggle pin to '{IsPinned}'.", tabModel.Name, this.IsPinned(tabModel));
         }
 
 
         public void Close(TabModel tabModel)
         {
-            if (this._openTabs.Remove(tabModel))
-            {
-                if (this.ActiveTab == tabModel)
-                {
-                    this._logger.LogInformation("Active Tab '{TabName}' close.", tabModel.Name);
-
-                    TabModel? newActiveTab = this._openTabs.LastOrDefault();
-                    this.ActiveTab = newActiveTab;
-
-                    // TODO сделать, чтобы открывалась предыдущая по навигации
-                    this._logger.LogInformation("Active Tab set as '{TabName}'.", newActiveTab?.Name);
-
-                    this.OnActiveTabChanged?.Invoke();
-                }
-                else
-                {
-                    this._logger.LogInformation("Tab '{TabName}' close.", tabModel.Name);
-
-                    this.OnOpenTabsChanged?.Invoke();
-                }
-            } 
-            else
+            if (!(this._pinnedTabs.Remove(tabModel) || this._unpinnedTabs.Remove(tabModel)))
             {
                 this._logger.LogWarning("Tab '{TabName}' not found for close.", tabModel.Name);
+
+                return;
+            }
+
+            this.OnOpenTabsChanged?.Invoke();
+
+            if (this.ActiveTab != tabModel)
+            {
+                this._logger.LogInformation("Tab '{TabName}' close.", tabModel.Name);
+            }
+            else
+            {
+                this._logger.LogInformation("Active Tab '{TabName}' close.", tabModel.Name);
+
+                TabModel? backwardTab;
+                do
+                {
+                    backwardTab = this._navigationHistory.GoBackward();
+                }
+                while (backwardTab is not null && !this.IsOpen(backwardTab));
+
+                this.OnNavigationChanged?.Invoke();
+
+                backwardTab ??= this._unpinnedTabs.LastOrDefault() ?? this._pinnedTabs.LastOrDefault();
+
+                this.ActiveTab = backwardTab;
+                this.OnActiveTabChanged?.Invoke();
+
+                this._logger.LogDebug("Active Tab set as '{TabName}'.", backwardTab?.Name);
             }
         }
 
         public void ResetAll()
         {
-            this._logger.LogDebug("Reset open tabs and navigation history.");
-
-            this._logger.LogDebug("Close active and all open tabs.");
-
             this.ActiveTab = null;
             this.OnActiveTabChanged?.Invoke();
 
-            this._openTabs.Clear();
+            this._pinnedTabs.Clear();
+            this._unpinnedTabs.Clear();
             this.OnOpenTabsChanged?.Invoke();
-
-            this._logger.LogDebug("Clear navigation history.");
 
             this._navigationHistory.Clear();
             this.OnNavigationChanged?.Invoke();
+
+            this._logger.LogInformation("Reset open tabs and navigation history.");
         }
 
 
         private void NavigationOpen(TabModel? tabModel)
         {
-            if (tabModel is not null)
-            {
-                if (!this._openTabs.Contains(tabModel))
-                {
-                    this._openTabs.Add(tabModel);
-                    this.OnOpenTabsChanged?.Invoke();
-
-                    this._logger.LogInformation("Tab '{TabName}' navigation open as active.", tabModel.Name);
-                }
-
-                this._navigationHistory.Push(tabModel);
-                this.OnNavigationChanged?.Invoke();
-
-                this.ActiveTab = tabModel;
-                this.OnActiveTabChanged?.Invoke();
-
-                this._logger.LogInformation("Tab '{TabName}' navigation is now active.", tabModel.Name);
-            }
-            else
+            if (tabModel is null)
             {
                 this._logger.LogWarning("Tab navigation is null.");
+                
+                return;
             }
+
+            if (!this.IsOpen(tabModel))
+            {
+                this._unpinnedTabs.Add(tabModel);
+                this.OnOpenTabsChanged?.Invoke();
+
+                this._logger.LogInformation("Tab '{TabName}' navigation open as active.", tabModel.Name);
+            }
+
+            this._navigationHistory.Push(tabModel);
+            this.OnNavigationChanged?.Invoke();
+
+            this.ActiveTab = tabModel;
+            this.OnActiveTabChanged?.Invoke();
+
+            this._logger.LogInformation("Tab '{TabName}' navigation is now active.", tabModel.Name);
         }
     }
 }

@@ -59,19 +59,6 @@ namespace PhilippWebsite.Client.Services.EditorContent
                 return;
             }
 
-            if (this._tabsBarStateService.ActiveTab.Path is null)
-            {
-                this._logger.LogWarning("Active Tab Path is null, current content set empty.");
-
-                this.CurrentContent = [];
-                this.OnContentChanged?.Invoke();
-
-                this.HasError = true;
-                this.NothingSelected = false;
-
-                return;
-            }
-
             this.IsLoading = true;
             this.HasError = false;
             this.OnContentChanged?.Invoke();

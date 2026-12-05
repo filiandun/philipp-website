@@ -65,53 +65,61 @@
             }
 
 
-
-        .vs-tabs-bar-tab-content {
-            padding: 5px 10px; 
-
-            white-space: nowrap; 
-            overflow: hidden;
-            text-overflow: ellipsis;
+        .vs-tabs-bar-tab.pinned .vs-tabs-bar-tab-pin {
+            visibility: visible;
+            background-color: red;
         }
 
-        .vs-tabs-bar-tab-pin {
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            .vs-tabs-bar-tab-content {
+                padding: 5px 10px; 
 
-            visibility: hidden;
-
-            width: 36px;
-            height: stretch;
-
-            padding: 5px 10px;   
-        }
-
-            .vs-tabs-bar-tab-pin:hover {
-                background-color: var(--vs-palette-gray-lighter);
+                white-space: nowrap; 
+                overflow: hidden;
+                text-overflow: ellipsis;
             }
 
-            .vs-tabs-bar-tab:hover .vs-tabs-bar-tab-pin {
-                visibility: visible;
+            .vs-tabs-bar-tab-pin {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+
+                visibility: hidden;
+
+                width: 36px;
+                height: stretch;
+
+                padding: 5px 10px;   
             }
 
-        .vs-tabs-bar-tab-close {
-            display: flex;
-            align-items: center;
-            justify-content: center;
+                .vs-tabs-bar-tab-pin:hover {
+                    background-color: var(--vs-palette-gray-lighter);
+                }
 
-            visibility: hidden;
+                .vs-tabs-bar-tab:hover .vs-tabs-bar-tab-pin {
+                    visibility: visible;
+                }
 
-            width: 36px;
-            height: stretch;
+                .vs-tabs-bar-tab-pin.pinned {
+                    visibility: visible;
+                }
 
-            padding: 5px 10px;   
-        }
+            .vs-tabs-bar-tab-close {
+                display: flex;
+                align-items: center;
+                justify-content: center;
 
-            .vs-tabs-bar-tab-close:hover {
-                background-color: var(--vs-palette-gray-lighter);
+                visibility: hidden;
+
+                width: 36px;
+                height: stretch;
+
+                padding: 5px 10px;   
             }
 
-            .vs-tabs-bar-tab:hover .vs-tabs-bar-tab-close {
-                visibility: visible;
-            }
+                .vs-tabs-bar-tab-close:hover {
+                    background-color: var(--vs-palette-gray-lighter);
+                }
+
+                .vs-tabs-bar-tab:hover .vs-tabs-bar-tab-close {
+                    visibility: visible;
+                }

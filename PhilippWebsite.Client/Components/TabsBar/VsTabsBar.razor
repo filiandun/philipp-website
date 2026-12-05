@@ -16,11 +16,11 @@
 <div class="vs-tabs-bar-root">
     @foreach (var tab in this.TabsBarStateService.OpenTabs)
     {
-        <div class="vs-tabs-bar-tab @(TabsBarStateService.ActiveTab == tab ? "active" : "")" @onclick="() => this.TabsBarStateService.SetActive(tab)">
+        <div @key="tab" class="vs-tabs-bar-tab @(this.TabsBarStateService.ActiveTab == tab ? "active" : "")" @onclick="() => this.TabsBarStateService.SetActive(tab)">
             <span class="vs-tabs-bar-tab-content">@tab.Name</span>
 
-            <button class="vs-tabs-bar-tab-pin" @onclick:stopPropagation="true">
-                <VsIcon Class="vs-tabs-bar-tab-pin-icon" Icon="@VsIcons.TabsBar.Pin" IconSize="16" />
+            <button class="vs-tabs-bar-tab-pin @(this.TabsBarStateService.IsPinned(tab) ? "pinned" : string.Empty)" @onclick="() => this.TabsBarStateService.TogglePin(tab)" @onclick:stopPropagation="true">
+                <VsIcon Class="vs-tabs-bar-tab-pin-icon" Icon="@(this.TabsBarStateService.IsPinned(tab) ? VsIcons.TabsBar.PushPin : VsIcons.TabsBar.Pin)" IconSize="16" />
             </button>
 
             <button class="vs-tabs-bar-tab-close" @onclick="() => this.TabsBarStateService.Close(tab)" @onclick:stopPropagation="true">
