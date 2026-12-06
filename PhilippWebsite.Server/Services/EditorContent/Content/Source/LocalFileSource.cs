@@ -24,7 +24,7 @@ namespace PhilippWebsite.Server.Services.EditorContent.Content.Source
         }
 
 
-        public bool CanHandle(string path) => path.StartsWith(this._options.SectionName);
+        public bool CanHandle(string path) => !string.IsNullOrWhiteSpace(path) && path.StartsWith(this._options.SectionName);
 
 
         public async Task<string> GetRawContentAsync(string path)
@@ -34,20 +34,27 @@ namespace PhilippWebsite.Server.Services.EditorContent.Content.Source
 
             string subPath = path.Substring(this._options.SectionName.Length + 1);
 
+            if (string.IsNullOrWhiteSpace(subPath))
+            {
+                this._logger.LogWarning("Empty sub path in request {Path}.", path);
+
+                throw new ArgumentException("File path is incomplete.", nameof(path));
+            }
+
             string targetPath = Path.GetFullPath(Path.Combine(safePath, subPath));
 
             if (!targetPath.StartsWith(safePath))
             {
                 this._logger.LogWarning("Path traversal attempt detected '{Path}'", targetPath);
 
-                throw new UnauthorizedAccessException("Invalid local path.");
+                throw new ArgumentException("Invalid local path.");
             }
 
             if (!File.Exists(targetPath))
             {
                 this._logger.LogWarning("Local file not found '{Path}'.", targetPath);
 
-                throw new FileNotFoundException($"File not found.", targetPath);
+                throw new FileNotFoundException($"File not found.", path);
             }
 
             string fileContent = await File.ReadAllTextAsync(targetPath);

@@ -26,12 +26,19 @@ namespace PhilippWebsite.Server.Services.EditorContent.Content.Source
         }
 
 
-        public bool CanHandle(string url) => url.StartsWith(this._options.SectionName);
+        public bool CanHandle(string path) => !string.IsNullOrWhiteSpace(path) && path.StartsWith(this._options.SectionName);
 
 
         public async Task<string> GetRawContentAsync(string path)
         {
             string subPath = path.Substring(this._options.SectionName.Length + 1);
+
+            if (string.IsNullOrWhiteSpace(subPath))
+            {
+                this._logger.LogWarning("Empty sub path in request {Path}.", path);
+
+                throw new ArgumentException("File path is incomplete.", nameof(path));
+            }
 
             this._logger.LogDebug("Path '{Path}' file content cut to '{SubPath}'.", path, subPath);
 
@@ -41,7 +48,7 @@ namespace PhilippWebsite.Server.Services.EditorContent.Content.Source
             {
                 this._logger.LogWarning("Database return null for file content by '{Path}'.", subPath);
 
-                throw new FileNotFoundException($"Database return null for file content by '{subPath}'.");
+                throw new FileNotFoundException("File not found.", path);
             }
 
             this._logger.LogInformation("Success loading from storage file content '{Path}'.", path);

@@ -26,7 +26,7 @@ namespace PhilippWebsite.Server.Services.EditorContent.Content
             {
                 this._logger.LogWarning("No file source registered to handle path '{FilePath}'.", filePath);
 
-                throw new InvalidOperationException($"No file source registered to handle path '{filePath}'");
+                throw new ArgumentException($"Invalid file path '{filePath}'");
             }
 
             this._logger.LogDebug("FileSource '{FileSource}' to handling path '{FilePath}'.", fileSource.GetType().Name, filePath);

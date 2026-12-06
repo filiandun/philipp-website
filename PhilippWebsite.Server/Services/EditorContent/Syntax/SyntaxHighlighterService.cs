@@ -42,7 +42,7 @@ namespace PhilippWebsite.Server.Services.EditorContent.Syntax
 
                 this._registry.SetTheme(customTheme);
 
-                this._logger.LogInformation("Set custom theme '{ThemeName}'.", customTheme.GetName());
+                this._logger.LogDebug("Set custom theme '{ThemeName}'.", customTheme.GetName());
             } 
             else
             {
@@ -55,9 +55,9 @@ namespace PhilippWebsite.Server.Services.EditorContent.Syntax
 
         public string[] GetHighlightedHtml(string fileContent, string filePath)
         {
-            if (string.IsNullOrEmpty(fileContent))
+            if (string.IsNullOrWhiteSpace(fileContent))
             {
-                this._logger.LogWarning("Content from '{FilePath}' is empty.", filePath);
+                this._logger.LogDebug("Content from '{FilePath}' is empty.", filePath);
 
                 return Array.Empty<string>();
             }
