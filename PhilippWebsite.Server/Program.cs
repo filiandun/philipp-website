@@ -38,8 +38,6 @@ namespace PhilippWebsite.Server
 
             builder.Services.AddMemoryCache();
 
-            builder.Services.AddProblemDetails();
-
 
             // CORS
 
@@ -129,6 +127,11 @@ namespace PhilippWebsite.Server
 
             builder.Services.AddScoped<IProfileService, ProfileService>();
 
+            // exceptions
+            
+            builder.Services.AddProblemDetails();
+            builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
+
 
             var app = builder.Build();
 
@@ -148,6 +151,7 @@ namespace PhilippWebsite.Server
             // CORS
 
             app.UseCors("AllowLocalFront");
+
 
             app.UseExceptionHandler();
 
