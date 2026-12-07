@@ -7,15 +7,21 @@
 
     <title>Philipp's website</title>
 
+    <meta name="description" content="Филипп - Junior C# / .NET Backend разработчик. Интерактивное портфолио в стиле Visual Studio." />
+    <meta property="og:title" content="Philipp's website - Junior .NET Backend Developer" />
+    <meta property="og:description" content="Интерактивное портфолио и резюме в стиле Visual Studio: проекты, стек, контакты." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://philipp.website/" />
+
     <base href="/" />
 
     <link rel="icon" type="image/png" href="icon.ico" />
 
-    <link href="_framework/dotnet.dg2x80ptin.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-rWL4LSc+2lURqC0Mzri2sl2rSMmqwaWLmIv0B3BAg+Y=" />
+    <link href="_framework/dotnet.kjbf0bm0ee.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-MFQRsbLrHxEK+CqA0shbZQRaJrp8mcRyzeTOuuE83yY=" />
     <script type="importmap">{
   "imports": {
     "./_framework/blazor.webassembly.js": "./_framework/blazor.webassembly.w3qd1tpl0e.js",
-    "./_framework/dotnet.js": "./_framework/dotnet.dg2x80ptin.js",
+    "./_framework/dotnet.js": "./_framework/dotnet.kjbf0bm0ee.js",
     "./_framework/dotnet.native.js": "./_framework/dotnet.native.6ilbvndvcf.js",
     "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.v2rwe8u38b.js"
   },
@@ -23,8 +29,8 @@
   "integrity": {
     "./_framework/blazor.webassembly.js": "sha256-lDXsDYFgm62F+YUvxES7IOTCXYpiHpU3uR45YdC6mq4=",
     "./_framework/blazor.webassembly.w3qd1tpl0e.js": "sha256-lDXsDYFgm62F+YUvxES7IOTCXYpiHpU3uR45YdC6mq4=",
-    "./_framework/dotnet.dg2x80ptin.js": "sha256-rWL4LSc+2lURqC0Mzri2sl2rSMmqwaWLmIv0B3BAg+Y=",
-    "./_framework/dotnet.js": "sha256-rWL4LSc+2lURqC0Mzri2sl2rSMmqwaWLmIv0B3BAg+Y=",
+    "./_framework/dotnet.js": "sha256-MFQRsbLrHxEK+CqA0shbZQRaJrp8mcRyzeTOuuE83yY=",
+    "./_framework/dotnet.kjbf0bm0ee.js": "sha256-MFQRsbLrHxEK+CqA0shbZQRaJrp8mcRyzeTOuuE83yY=",
     "./_framework/dotnet.native.6ilbvndvcf.js": "sha256-YvNi2Q+yHnXi8iT7ROza0OEWWv2tCpuTI2Ggaeura3U=",
     "./_framework/dotnet.native.js": "sha256-YvNi2Q+yHnXi8iT7ROza0OEWWv2tCpuTI2Ggaeura3U=",
     "./_framework/dotnet.runtime.js": "sha256-6SBqDbLLy460Bxd7wMZoiO97hZfLTuF+HRhWT3elS7U=",
@@ -40,7 +46,7 @@
 </head>
     <body>
         <div id="app">
-            <div class="load-screen">
+            <div class="load-screen" data-nosnippet>
                 <img class="load-screen-icon" src="icon.ico" alt="Philipp Portfolio">
                 <span class="load-screen-text">Loading solution ...</span>
 
@@ -50,7 +56,7 @@
             </div>
         </div>
 
-        <div id="blazor-error-ui">
+        <div id="blazor-error-ui" data-nosnippet>
              An unhandled error has occurred.
             <a href="." class="reload">Reload</a>
             <span class="dismiss">🗙</span>
