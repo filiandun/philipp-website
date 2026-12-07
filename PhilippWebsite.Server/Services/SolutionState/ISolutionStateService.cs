@@ -5,6 +5,6 @@ namespace PhilippWebsite.Server.Services.SolutionState
 {
     public interface ISolutionStateService
     {
-        public Task<SolutionStateModel> GetModel();
+        public Task<SolutionStateModel> GetStateAsync();
     }
 }

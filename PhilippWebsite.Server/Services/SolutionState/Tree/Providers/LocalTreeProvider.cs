@@ -1,7 +1,5 @@
-﻿using Microsoft.Extensions.Caching.Memory;
-using Microsoft.Extensions.Options;
+﻿using Microsoft.Extensions.Options;
 
-using PhilippWebsite.Server.Models;
 using PhilippWebsite.Server.Options;
 using PhilippWebsite.Server.Services.Common;
 
@@ -14,41 +12,18 @@ namespace PhilippWebsite.Server.Services.SolutionState.Tree.Providers
     {
         private readonly ILogger<LocalTreeProvider> _logger;
 
-        private readonly IMemoryCache _memoryCache;
-
         private readonly LocalContentOptions _options;
 
 
-        public LocalTreeProvider(ILogger<LocalTreeProvider> logger, IMemoryCache memoryCache, IOptions<LocalContentOptions> options)
+        public LocalTreeProvider(ILogger<LocalTreeProvider> logger, IOptions<LocalContentOptions> options)
         {
             this._logger = logger;
-
-            this._memoryCache = memoryCache;
 
             this._options = options.Value;
         }
 
 
         public async Task<SolutionTreeItem> GetTreeAsync()
-        {
-            if (this._memoryCache.TryGetValue(CacheKeys.LocalTree, out SolutionTreeItem? cachedTree) && cachedTree is not null)
-            {
-                this._logger.LogInformation("Local tree loaded from cache.");
-
-                return cachedTree;
-            }
-
-            this._logger.LogInformation("Cache miss. Fetching Local tree from drive.");
-
-            SolutionTreeItem solutionTree = this.BuildTree();
-
-            this._memoryCache.Set(CacheKeys.LocalTree, solutionTree, TimeSpan.FromHours(1));
-            this._logger.LogDebug("Local tree successfully fetched and cached.");
-
-            return solutionTree;
-        }
-
-        private SolutionTreeItem BuildTree()
         {
             SolutionTreeItem solutionTree = new()
             {

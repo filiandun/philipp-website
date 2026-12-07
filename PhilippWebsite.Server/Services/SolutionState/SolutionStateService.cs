@@ -1,6 +1,8 @@
-﻿using Microsoft.Extensions.Options;
+﻿using Microsoft.Extensions.Caching.Memory;
+using Microsoft.Extensions.Options;
 
 using PhilippWebsite.Server.Extensions;
+using PhilippWebsite.Server.Models;
 using PhilippWebsite.Server.Options;
 using PhilippWebsite.Server.Services.SolutionState.Tree;
 
@@ -13,22 +15,47 @@ namespace PhilippWebsite.Server.Services.SolutionState
     {
         private readonly ILogger<SolutionStateService> _logger;
 
+        private readonly IMemoryCache _memoryCache;
+
         private readonly ISolutionTreeService _solutionTreeService;
 
         private readonly SolutionStateOptions _options;
 
 
-        public SolutionStateService(ILogger<SolutionStateService> logger, ISolutionTreeService solutionTreeService, IOptions<SolutionStateOptions> options)
+        public SolutionStateService(ILogger<SolutionStateService> logger, IMemoryCache memoryCache, ISolutionTreeService solutionTreeService, IOptions<SolutionStateOptions> options)
         {
             this._logger = logger;
 
-            this._solutionTreeService = solutionTreeService;
+            this._memoryCache = memoryCache;
 
+            this._solutionTreeService = solutionTreeService;
+            
             this._options = options.Value;
         }
 
 
-        public async Task<SolutionStateModel> GetModel()
+        public async Task<SolutionStateModel> GetStateAsync()
+        {
+            if (this._memoryCache.TryGetValue(CacheKeys.SolutionState, out SolutionStateModel? cachedSolutionState) && cachedSolutionState is not null)
+            {
+                this._logger.LogInformation("Solution state '{SolutionState}' loaded from cache.", cachedSolutionState.Name);
+
+                return cachedSolutionState;
+            }
+
+            this._logger.LogDebug("Solution state miss in cache. Start building.");
+
+            SolutionStateModel solutionState = await this.BuildStateModelAsync();
+
+            this._memoryCache.Set(CacheKeys.SolutionState, solutionState);
+
+            this._logger.LogInformation("Solution state '{SolutionState}' built and cached.", solutionState.Name);
+
+            return solutionState;
+        }
+
+
+        private async Task<SolutionStateModel> BuildStateModelAsync()
         {
             SolutionTreeItem solutionTree = await this._solutionTreeService.GetTreeAsync();
 
@@ -38,7 +65,7 @@ namespace PhilippWebsite.Server.Services.SolutionState
             List<SolutionTreeItem> initialOpenItems = this.GetOpenedItems(treeFlat);
             SolutionTreeItem? initialActiveItem = treeFlat.FirstOrDefault(i => i.TreePath == this._options.InitialActivePath);
 
-            SolutionStateModel solutionModel = new()
+            SolutionStateModel solutionState = new()
             {
                 Name = this._options.SolutionName,
                 Tree = solutionTree,
@@ -46,7 +73,7 @@ namespace PhilippWebsite.Server.Services.SolutionState
                 InitialActiveItem = initialActiveItem
             };
 
-            return solutionModel;
+            return solutionState;
         }
 
 
@@ -59,7 +86,7 @@ namespace PhilippWebsite.Server.Services.SolutionState
                 {
                     expandedItem.IsExpanded = true;
 
-                    this._logger.LogInformation("Item '{Item}' from Solution Tree was expand.", path);
+                    this._logger.LogDebug("Item '{Item}' from Solution Tree was expand.", path);
                 }
                 else
                 {
@@ -70,7 +97,7 @@ namespace PhilippWebsite.Server.Services.SolutionState
 
         private List<SolutionTreeItem> GetOpenedItems(List<SolutionTreeItem> treeFlat)
         {
-            List<SolutionTreeItem> openedItems = new();
+            List<SolutionTreeItem> openedItems = new List<SolutionTreeItem>();
 
             foreach (string path in this._options.InitialOpenPathes)
             {
@@ -79,7 +106,7 @@ namespace PhilippWebsite.Server.Services.SolutionState
                 {
                     openedItems.Add(openedItem);
 
-                    this._logger.LogInformation("Item '{Item}' from Solution Tree was opened.", path);
+                    this._logger.LogDebug("Item '{Item}' from Solution Tree was opened.", path);
                 }
                 else
                 {

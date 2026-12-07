@@ -28,11 +28,11 @@ namespace PhilippWebsite.Server.Controllers
         [HttpGet]
         public async Task<ActionResult<SolutionStateModel>> GetState()
         {
-            this._logger.LogInformation("Request to Get Solution State.");
+            this._logger.LogInformation("Request to get Solution State.");
 
-            SolutionStateModel solutionStateModel = await this._solutionStateService.GetModel();
+            SolutionStateModel solutionState = await this._solutionStateService.GetStateAsync();
 
-            return Ok(solutionStateModel);
+            return Ok(solutionState);
         }
     }
 }

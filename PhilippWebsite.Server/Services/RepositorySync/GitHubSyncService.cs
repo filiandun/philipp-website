@@ -1,4 +1,6 @@
-﻿using PhilippWebsite.Server.Infrastructure.Storage;
+﻿using Microsoft.Extensions.Caching.Memory;
+
+using PhilippWebsite.Server.Infrastructure.Storage;
 
 using PhilippWebsite.Server.Models;
 
@@ -13,15 +15,19 @@ namespace PhilippWebsite.Server.Services.RepositorySync
     {
         private readonly ILogger<GitHubSyncService> _logger;
 
+        private readonly IMemoryCache _memoryCache;
+
         private readonly IRepositoryWriter _repositoryWriter;
 
         private readonly IGitHubTreeProvider _gitHubTreeProvider;
         private readonly IGitHubContentProvider _gitHubContentProvider;
 
 
-        public GitHubSyncService(ILogger<GitHubSyncService> logger, IRepositoryWriter repositoryWriter, IGitHubTreeProvider gitHubTreeProvider, IGitHubContentProvider gitHubContentService)
+        public GitHubSyncService(ILogger<GitHubSyncService> logger, IMemoryCache memoryCache, IRepositoryWriter repositoryWriter, IGitHubTreeProvider gitHubTreeProvider, IGitHubContentProvider gitHubContentService)
         {
             this._logger = logger;
+
+            this._memoryCache = memoryCache;
 
             this._repositoryWriter = repositoryWriter;
 
@@ -43,6 +49,9 @@ namespace PhilippWebsite.Server.Services.RepositorySync
 
             this._logger.LogInformation("Update databse for repo '{Repo}' sha '{Sha}'", repository.Name, repository.LastCommitSha);
             await this._repositoryWriter.UpdateRepositoryAsync(repository);
+
+            this._memoryCache.Remove(CacheKeys.SolutionState);
+            this._logger.LogDebug("Remove Solution State cache.");
 
             return repository;
         }

@@ -31,12 +31,6 @@ namespace PhilippWebsite.Server.Services.SolutionState.Tree.Providers
 
         public async Task<SolutionTreeItem> GetTreeAsync()
         {
-            return await this.BuildTree();
-        }
-
-
-        private async Task<SolutionTreeItem> BuildTree()
-        {
             SolutionTreeItem solutionTree = new()
             {
                 Name = this._options.SectionName,
