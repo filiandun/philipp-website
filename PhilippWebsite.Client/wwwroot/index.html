@@ -7,6 +7,12 @@
 
     <title>Philipp's website</title>
 
+    <meta name="description" content="Филипп - Junior C# / .NET Backend разработчик. Интерактивное портфолио в стиле Visual Studio." />
+    <meta property="og:title" content="Philipp's website - Junior .NET Backend Developer" />
+    <meta property="og:description" content="Интерактивное портфолио и резюме в стиле Visual Studio: проекты, стек, контакты." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://philipp.website/" />
+
     <base href="/" />
 
     <link rel="icon" type="image/png" href="icon.ico" />
@@ -22,7 +28,7 @@
 </head>
     <body>
         <div id="app">
-            <div class="load-screen">
+            <div class="load-screen" data-nosnippet>
                 <img class="load-screen-icon" src="icon.ico" alt="Philipp Portfolio">
                 <span class="load-screen-text">Loading solution ...</span>
 
@@ -32,7 +38,7 @@
             </div>
         </div>
 
-        <div id="blazor-error-ui">
+        <div id="blazor-error-ui" data-nosnippet>
              An unhandled error has occurred.
             <a href="." class="reload">Reload</a>
             <span class="dismiss">🗙</span>
