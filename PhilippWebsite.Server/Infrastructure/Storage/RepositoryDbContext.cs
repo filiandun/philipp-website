@@ -3,7 +3,7 @@
 using PhilippWebsite.Server.Models;
 
 
-namespace PhilippWebsite.Server.Infrastructure
+namespace PhilippWebsite.Server.Infrastructure.Storage
 {
     public class RepositoryDbContext : DbContext
     {

@@ -17,7 +17,7 @@ namespace PhilippWebsite.Server.Services.Webhooks
 
         private readonly IRepositorySyncWriter _repositorySyncWriter;
 
-        private readonly GitHubSyncOptions _gitHubOptions;
+        private readonly GitHubSyncOptions _gitHubSyncOptions;
 
 
         public GitHubWebhookService(ILogger<GitHubWebhookService> logger, IRepositorySyncWriter repositorySyncWriter, IOptions<GitHubSyncOptions> gitHubOptions)
@@ -26,7 +26,7 @@ namespace PhilippWebsite.Server.Services.Webhooks
 
             this._repositorySyncWriter = repositorySyncWriter;
 
-            this._gitHubOptions = gitHubOptions.Value;
+            this._gitHubSyncOptions = gitHubOptions.Value;
         }
 
 
@@ -89,7 +89,7 @@ namespace PhilippWebsite.Server.Services.Webhooks
         {
             string signature = request.Headers["X-Hub-Signature-256"].ToString();
 
-            string expectedSignature = "sha256=" + Convert.ToHexString(HMACSHA256.HashData(Encoding.UTF8.GetBytes(this._gitHubOptions.Secret), body.Span)).ToLowerInvariant();
+            string expectedSignature = "sha256=" + Convert.ToHexString(HMACSHA256.HashData(Encoding.UTF8.GetBytes(this._gitHubSyncOptions.Secret), body.Span)).ToLowerInvariant();
 
             return CryptographicOperations.FixedTimeEquals(Encoding.UTF8.GetBytes(signature), Encoding.UTF8.GetBytes(expectedSignature));
         }
@@ -97,9 +97,9 @@ namespace PhilippWebsite.Server.Services.Webhooks
 
         private bool IsAllowedPayload(string username, string repo, string branch)
         {
-            bool isExpectedOwner = string.Equals(username, this._gitHubOptions.Username, StringComparison.OrdinalIgnoreCase);
-            bool isAllowedRepository = this._gitHubOptions.Repositories.Contains(repo);
-            bool isExpectedBranch = string.Equals(branch, $"refs/heads/{this._gitHubOptions.Branch}", StringComparison.OrdinalIgnoreCase);
+            bool isExpectedOwner = string.Equals(username, this._gitHubSyncOptions.Username, StringComparison.OrdinalIgnoreCase);
+            bool isAllowedRepository = this._gitHubSyncOptions.Repositories.Contains(repo);
+            bool isExpectedBranch = string.Equals(branch, $"refs/heads/{this._gitHubSyncOptions.Branch}", StringComparison.OrdinalIgnoreCase);
 
             return isExpectedOwner && isAllowedRepository && isExpectedBranch;
         }

@@ -16,5 +16,6 @@ namespace PhilippWebsite.Server.Options
         [Required]
         public required HashSet<string> Repositories { get; init; }
 
+        public bool SyncOnStartup { get; init; } = true;
     }
 }

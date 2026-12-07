@@ -76,7 +76,11 @@ namespace PhilippWebsite.Server
 
             // Services
 
-            // cache
+            // state
+
+            builder.Services.AddScoped<ISolutionStateService, SolutionStateService>();
+
+            // sync
 
             builder.Services.AddHttpClient<IGitHubTreeProvider, GitHubTreeProvider>(httpClient =>
             {
@@ -89,6 +93,16 @@ namespace PhilippWebsite.Server
             });
 
             builder.Services.AddScoped<IGitHubSyncService, GitHubSyncService>();
+
+            builder.Services.AddSingleton<RepositorySyncCoordinator>();
+
+            builder.Services.AddSingleton<IRepositorySyncReader>(provider => provider.GetRequiredService<RepositorySyncCoordinator>());
+            builder.Services.AddSingleton<IRepositorySyncWriter>(provider => provider.GetRequiredService<RepositorySyncCoordinator>());
+
+            builder.Services.AddHostedService<StartupRepositorySyncWorker>();
+            builder.Services.AddHostedService<RepositorySyncWorker>();
+
+            builder.Services.AddScoped<IGitHubWebhookService, GitHubWebhookService>();
 
             // tree
 
@@ -108,21 +122,6 @@ namespace PhilippWebsite.Server
 
             builder.Services.AddScoped<IEditorContentService, EditorContentService>();
 
-            // state
-
-            builder.Services.AddScoped<ISolutionStateService, SolutionStateService>();
-
-            // webhooks
-
-            builder.Services.AddSingleton<RepositorySyncCoordinator>();
-
-            builder.Services.AddSingleton<IRepositorySyncReader>(provider => provider.GetRequiredService<RepositorySyncCoordinator>());
-            builder.Services.AddSingleton<IRepositorySyncWriter>(provider => provider.GetRequiredService<RepositorySyncCoordinator>());
-
-            builder.Services.AddHostedService<RepositorySyncWorker>();
-
-            builder.Services.AddScoped<IGitHubWebhookService, GitHubWebhookService>();
-
             // public profile
 
             builder.Services.AddScoped<IProfileService, ProfileService>();
@@ -134,7 +133,6 @@ namespace PhilippWebsite.Server
 
 
             var app = builder.Build();
-
 
             // Db auto migration
 
