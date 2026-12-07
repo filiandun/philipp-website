@@ -2,6 +2,7 @@
 
 using PhilippWebsite.Server.Options;
 using PhilippWebsite.Server.Services.SolutionState.Tree.Providers;
+
 using PhilippWebsite.Shared.SolutionState;
 
 
@@ -15,7 +16,8 @@ namespace PhilippWebsite.Server.Services.SolutionState.Tree
 
         private readonly SolutionStateOptions _options;
 
-        private Task<SolutionTreeItem>? _rootInitTask;
+        private readonly Lock _lock;
+        private Task<SolutionTreeItem>? _solutionTreeInitTask;
 
 
         public SolutionTreeService(ILogger<SolutionTreeService> logger, IEnumerable<ITreeProvider> treeProviders, IOptions<SolutionStateOptions> options)
@@ -25,12 +27,14 @@ namespace PhilippWebsite.Server.Services.SolutionState.Tree
             this._treeProviders = treeProviders;
 
             this._options = options.Value;
+
+            this._lock = new Lock();
         }
 
 
         public Task PreloadAsync()
         {
-            this._logger.LogDebug("Preload Project Tree Root");
+            this._logger.LogDebug("Preload Solution Tree.");
 
             return this.GetOrStartInitTask();
         }
@@ -38,7 +42,7 @@ namespace PhilippWebsite.Server.Services.SolutionState.Tree
 
         public Task<SolutionTreeItem> GetTreeAsync()
         {
-            this._logger.LogDebug("Get Project Tree Root.");
+            this._logger.LogDebug("Get Solution Tree.");
 
             return this.GetOrStartInitTask();
         }
@@ -66,6 +70,20 @@ namespace PhilippWebsite.Server.Services.SolutionState.Tree
             return solutionTree;
         }
 
-        private Task<SolutionTreeItem> GetOrStartInitTask() => this._rootInitTask ??= this.BuildTreeAsync();
+
+        private Task<SolutionTreeItem> GetOrStartInitTask()
+        {
+            lock (this._lock)
+            {
+                if (this._solutionTreeInitTask is null || this._solutionTreeInitTask.IsFaulted || this._solutionTreeInitTask.IsCanceled)
+                {
+                    this._logger.LogDebug("Solution tree miss in cache. Start build.");
+
+                    this._solutionTreeInitTask = this.BuildTreeAsync();
+                }
+            }
+
+            return this._solutionTreeInitTask;
+        }
     }
 }

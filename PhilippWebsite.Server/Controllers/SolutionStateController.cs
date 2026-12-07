@@ -30,18 +30,9 @@ namespace PhilippWebsite.Server.Controllers
         {
             this._logger.LogInformation("Request to Get Solution State.");
 
-            try
-            {
-                SolutionStateModel solutionStateModel = await this._solutionStateService.GetModel();
+            SolutionStateModel solutionStateModel = await this._solutionStateService.GetModel();
 
-                return Ok(solutionStateModel);
-            }
-            catch (Exception ex)
-            {
-                this._logger.LogError(ex, "Error to Get Solution State.");
-
-                return StatusCode(500, "Internal server error occurred while retrieving the Solution State.");
-            }
+            return Ok(solutionStateModel);
         }
     }
 }

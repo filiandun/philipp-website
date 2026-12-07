@@ -152,7 +152,6 @@ namespace PhilippWebsite.Server
 
             app.UseCors("AllowLocalFront");
 
-
             app.UseExceptionHandler();
 
             if (app.Environment.IsDevelopment())

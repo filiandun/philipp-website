@@ -47,7 +47,7 @@ namespace PhilippWebsite.Server.Services.SolutionState.Tree.Providers
 
             foreach (var repo in this._options.Repositories)
             {
-                this._logger.LogDebug("Request to database for get repo '{Repo}'.", repo);
+                this._logger.LogDebug("Request to database for get repo '{Repo}'.", repo.Key);
 
                 Repository? repository = await this._repositoryReader.GetRepositoryAsync(repo.Key);
 
@@ -64,7 +64,7 @@ namespace PhilippWebsite.Server.Services.SolutionState.Tree.Providers
 
                     Type = repo.Value,
 
-                    Children = this.MapRepositoryToSolutionTree(repository.Nodes.Where(n => n.ParentId is null), repo.Key)
+                    Children = this.MapRepositoryToSolutionTree(repository.Nodes.Where(n => n.ParentId is null))
                 };
 
                 solutionTree.Children.Add(repoTree);
@@ -76,7 +76,7 @@ namespace PhilippWebsite.Server.Services.SolutionState.Tree.Providers
         }
 
 
-        private List<SolutionTreeItem> MapRepositoryToSolutionTree(IEnumerable<FileNode> fileNodes, string repo)
+        private List<SolutionTreeItem> MapRepositoryToSolutionTree(IEnumerable<FileNode> fileNodes)
         {
             return fileNodes.OrderByDescending(f => f.IsDirectory).ThenBy(f => f.Name).Select(fileNode => new SolutionTreeItem
             {
@@ -85,7 +85,7 @@ namespace PhilippWebsite.Server.Services.SolutionState.Tree.Providers
 
                 Type = fileNode.IsDirectory ? SolutionTreeItemType.Folder : SolutionTreeItemType.File,
 
-                Children = this.MapRepositoryToSolutionTree(fileNode.Children, repo)
+                Children = this.MapRepositoryToSolutionTree(fileNode.Children)
             }).ToList();
         }
     }

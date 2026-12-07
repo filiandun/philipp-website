@@ -40,15 +40,15 @@ namespace PhilippWebsite.Server.Services.SolutionState.Tree.Providers
 
             this._logger.LogInformation("Cache miss. Fetching Local tree from drive.");
 
-            SolutionTreeItem solutionTree = await this.BuildTree();
+            SolutionTreeItem solutionTree = this.BuildTree();
 
             this._memoryCache.Set(CacheKeys.LocalTree, solutionTree, TimeSpan.FromHours(1));
-            this._logger.LogInformation("Local tree successfully fetched and cached.");
+            this._logger.LogDebug("Local tree successfully fetched and cached.");
 
             return solutionTree;
         }
 
-        private async Task<SolutionTreeItem> BuildTree()
+        private SolutionTreeItem BuildTree()
         {
             SolutionTreeItem solutionTree = new()
             {
