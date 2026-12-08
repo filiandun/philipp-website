@@ -17,6 +17,18 @@ namespace PhilippWebsite.Server.Infrastructure
 
         public async ValueTask<bool> TryHandleAsync(HttpContext httpContext, Exception exception, CancellationToken cancellationToken)
         {
+            if (exception is OperationCanceledException && httpContext.RequestAborted.IsCancellationRequested)
+            {
+                this._logger.LogInformation("Request was cancelled by the client on {Method} {Path}{Query}", httpContext.Request.Method, httpContext.Request.Path, httpContext.Request.QueryString);
+
+                if (!httpContext.Response.HasStarted)
+                {
+                    httpContext.Response.StatusCode = StatusCodes.Status499ClientClosedRequest;
+                }
+
+                return true;
+            }
+
             this._logger.LogError(exception, "Unhandled exception on {Method} {Path}{Query}", httpContext.Request.Method, httpContext.Request.Path, httpContext.Request.QueryString);
 
             ProblemDetails problemDetails = new ProblemDetails
