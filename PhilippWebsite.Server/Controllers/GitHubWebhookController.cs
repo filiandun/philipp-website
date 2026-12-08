@@ -8,7 +8,7 @@ namespace PhilippWebsite.Server.Controllers
 {
     [ApiController]
     [Route(ApiRoutes.GitHubWebhooks)]
-    public class GitHubWebhookController : Controller
+    public class GitHubWebhookController : ControllerBase
     {
         private readonly ILogger<GitHubWebhookController> _logger;
 
@@ -28,26 +28,17 @@ namespace PhilippWebsite.Server.Controllers
         {
             this._logger.LogInformation("Request from GitHub Webhooks.");
 
-            try
+            GitHubWebhookResult webhookResult = await this._gitHubWebhookService.HandleAsync(this.Request, cancellationToken);
+
+            return webhookResult switch
             {
-                GitHubWebhookResult webhookResult = await this._gitHubWebhookService.HandleAsync(this.Request, cancellationToken);
+                GitHubWebhookResult.Accepted => this.Ok(),
+                GitHubWebhookResult.InvalidSignature => this.Problem(detail: "Invalid request signature.", statusCode: StatusCodes.Status401Unauthorized),
+                GitHubWebhookResult.InvalidPayload => this.Problem(detail: "Invalid request payload.", statusCode: StatusCodes.Status400BadRequest),
+                GitHubWebhookResult.Ignored => this.Problem(statusCode: StatusCodes.Status204NoContent),
 
-                return webhookResult switch
-                {
-                    GitHubWebhookResult.Accepted => this.Ok(),
-                    GitHubWebhookResult.InvalidSignature => this.Unauthorized(),
-                    GitHubWebhookResult.InvalidPayload => this.BadRequest(),
-                    GitHubWebhookResult.Ignored => this.NoContent(),
-
-                    _ => this.StatusCode(StatusCodes.Status500InternalServerError)
-                };
-            }
-            catch (Exception ex)
-            {
-                this._logger.LogError(ex, "Error occurred while retrieving the GitHub Webhook.");
-
-                return StatusCode(StatusCodes.Status500InternalServerError, "Internal server error occurred while retrieving the GitHub Webhook.");
-            }
+                _ => this.Problem(detail: "Unhandled internal server error.", statusCode: StatusCodes.Status500InternalServerError)
+            };
         }
     }
 }

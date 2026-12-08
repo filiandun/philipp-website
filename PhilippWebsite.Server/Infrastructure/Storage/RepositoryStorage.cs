@@ -2,9 +2,6 @@
 
 using PhilippWebsite.Server.Models;
 
-using System.Xml.Linq;
-
-
 
 namespace PhilippWebsite.Server.Infrastructure.Storage
 {
@@ -35,36 +32,36 @@ namespace PhilippWebsite.Server.Infrastructure.Storage
 
 
 
-        public async Task UpdateRepositoryAsync(Repository repository)
+        public async Task UpdateRepositoryAsync(Repository repository, CancellationToken cancellationToken)
         {
-            using var transaction = await this._dbContext.Database.BeginTransactionAsync();
+            await using var transaction = await this._dbContext.Database.BeginTransactionAsync(cancellationToken);
 
             try
             {
-                Repository? existingRepository = this._dbContext.Repositories.FirstOrDefault(r => r.Name == repository.Name);
+                Repository? existingRepository = await this._dbContext.Repositories.FirstOrDefaultAsync(r => r.Name == repository.Name);
 
                 if (existingRepository is not null)
                 {
                     this._dbContext.Repositories.Remove(existingRepository);
 
-                    this._logger.LogDebug("Repository '{Repository}' remove for update.", existingRepository.Name);
+                    this._logger.LogDebug("Repository '{Repository}' removed for update.", existingRepository.Name);
 
-                    await this._dbContext.SaveChangesAsync();
+                    await this._dbContext.SaveChangesAsync(cancellationToken);
                 }
 
                 this._dbContext.Repositories.Add(repository);
 
-                await this._dbContext.SaveChangesAsync();
+                await this._dbContext.SaveChangesAsync(cancellationToken);
 
-                await transaction.CommitAsync();
+                await transaction.CommitAsync(cancellationToken);
 
-                this._logger.LogInformation("Repository '{Repository}' successfully update.", repository.Name);
+                this._logger.LogInformation("Repository '{Repository}' successfully updated.", repository.Name);
             }
             catch (Exception ex)
             {
-                this._logger.LogError(ex, "Error to update repository '{RepositoryName}'.", repository.Name);
+                this._logger.LogError(ex, "Error updating repository '{RepositoryName}'.", repository.Name);
 
-                await transaction.RollbackAsync();
+                await transaction.RollbackAsync(CancellationToken.None);
 
                 throw;
             }

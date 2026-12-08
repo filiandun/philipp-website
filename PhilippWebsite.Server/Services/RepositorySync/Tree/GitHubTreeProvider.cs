@@ -18,7 +18,7 @@ namespace PhilippWebsite.Server.Services.RepositorySync.Tree
         }
 
 
-        public async Task<GitHubTreeResponse> GetTreeAsync(string username, string repo, string branch)
+        public async Task<GitHubTreeResponse> GetTreeAsync(string username, string repo, string branch, CancellationToken cancellationToken)
         {
             this._logger.LogInformation("Getting tree. Username '{Username}', repo '{Repo}', branch '{Branch}'.", username, repo, branch);
 
@@ -26,7 +26,7 @@ namespace PhilippWebsite.Server.Services.RepositorySync.Tree
 
             this._logger.LogDebug("Http request to '{RepoUrl}'.", repoUrl);
 
-            HttpResponseMessage response = await this._httpClient.GetAsync(repoUrl);
+            HttpResponseMessage response = await this._httpClient.GetAsync(repoUrl, cancellationToken);
 
             if (!response.IsSuccessStatusCode)
             {
@@ -35,7 +35,7 @@ namespace PhilippWebsite.Server.Services.RepositorySync.Tree
                 throw new HttpRequestException($"GitHub returned {response.StatusCode} for repo '{repo}'.");
             }
 
-            GitHubTreeResponse? gitHubTree = await response.Content.ReadFromJsonAsync<GitHubTreeResponse>();
+            GitHubTreeResponse? gitHubTree = await response.Content.ReadFromJsonAsync<GitHubTreeResponse>(cancellationToken);
 
             if (gitHubTree is null)
             {

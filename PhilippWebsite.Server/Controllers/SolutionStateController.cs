@@ -32,7 +32,7 @@ namespace PhilippWebsite.Server.Controllers
 
             SolutionStateModel solutionState = await this._solutionStateService.GetStateAsync();
 
-            return Ok(solutionState);
+            return this.Ok(solutionState);
         }
     }
 }

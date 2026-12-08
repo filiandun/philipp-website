@@ -21,11 +21,11 @@ namespace PhilippWebsite.Server.Services.RepositorySync.Content
         }
 
 
-        public async Task<Dictionary<string, string>> GetContentAsync(string username, string repo, string sha)
+        public async Task<Dictionary<string, string>> GetContentAsync(string username, string repo, string sha, CancellationToken cancellationToken)
         {
-            using ZipArchive archiveContent = await this.GetGitHubArchive(username, repo, sha);
+            using ZipArchive archiveContent = await this.GetGitHubArchive(username, repo, sha, cancellationToken);
 
-            Dictionary<string, string> fileContents = await this.MapArchiveToDictionary(archiveContent);
+            Dictionary<string, string> fileContents = await this.MapArchiveToDictionary(archiveContent, cancellationToken);
 
             this._logger.LogInformation("Total file contents for repo '{Repo}' sha '{Sha}' count '{ContentsCount}'", repo, sha, fileContents.Count);
 
@@ -33,19 +33,19 @@ namespace PhilippWebsite.Server.Services.RepositorySync.Content
         }
 
 
-        private async Task<ZipArchive> GetGitHubArchive(string username, string repo, string sha)
+        private async Task<ZipArchive> GetGitHubArchive(string username, string repo, string sha, CancellationToken cancellationToken)
         {
             this._logger.LogInformation("Get Content for repo '{Repo}' sha '{Sha}'.", repo, sha);
 
             string url = GitHubContentRules.GetZipUrl(username, repo, sha);
 
-            var response = await this._httpClient.GetAsync(url);
+            var response = await this._httpClient.GetAsync(url, cancellationToken);
 
             if (response.IsSuccessStatusCode)
             {
                 this._logger.LogInformation("Success loading GitHub content '{Url}'.", url);
 
-                return new ZipArchive(await response.Content.ReadAsStreamAsync());
+                return new ZipArchive(await response.Content.ReadAsStreamAsync(cancellationToken));
             }
 
             this._logger.LogWarning("GitHub returned {StatusCode} for '{Url}'.", response.StatusCode, url);
@@ -54,7 +54,7 @@ namespace PhilippWebsite.Server.Services.RepositorySync.Content
         }
 
 
-        private async Task<Dictionary<string, string>> MapArchiveToDictionary(ZipArchive archiveContent)
+        private async Task<Dictionary<string, string>> MapArchiveToDictionary(ZipArchive archiveContent, CancellationToken cancellationToken)
         {
             Dictionary<string, string> dictionary = new();
 
@@ -71,9 +71,9 @@ namespace PhilippWebsite.Server.Services.RepositorySync.Content
                     continue;
                 }
 
-                using StreamReader fileStream = new StreamReader(await entry.OpenAsync(), Encoding.UTF8);
+                using StreamReader fileStream = new StreamReader(await entry.OpenAsync(cancellationToken), Encoding.UTF8);
 
-                string fileContent = await fileStream.ReadToEndAsync();
+                string fileContent = await fileStream.ReadToEndAsync(cancellationToken);
                 string filePath = entry.FullName.Substring(entry.FullName.IndexOf('/') + 1);
 
                 this._logger.LogTrace("Add file content as '{FilePath}' with content '{ContentLength}' byte", filePath, fileContent.Length);

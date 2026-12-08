@@ -36,19 +36,19 @@ namespace PhilippWebsite.Server.Services.RepositorySync
         }
 
 
-        public async Task<Repository> SyncRepoAsync(string username, string repo, string branch) // TODO две первые задачи распараллелить можно
+        public async Task<Repository> SyncRepoAsync(string username, string repo, string branch, CancellationToken cancellationToken)
         {
             this._logger.LogInformation("Get GitHub tree by username '{Username}', repo '{Repo}', branch '{Branch}'.", username, repo, branch);
-            GitHubTreeResponse gitHubTree = await this._gitHubTreeProvider.GetTreeAsync(username, repo, branch);
+            GitHubTreeResponse gitHubTree = await this._gitHubTreeProvider.GetTreeAsync(username, repo, branch, cancellationToken);
 
             this._logger.LogInformation("Get GitHub content by repo username '{Username}', '{Repo}', sha '{Sha}'.", username, repo, gitHubTree.Sha);
-            Dictionary<string, string> githubContent = await this._gitHubContentProvider.GetContentAsync(username, repo, gitHubTree.Sha);
+            Dictionary<string, string> githubContent = await this._gitHubContentProvider.GetContentAsync(username, repo, gitHubTree.Sha, cancellationToken);
 
             this._logger.LogInformation("Map GitHub tree repo '{Repo}' sha '{Sha}' to database model.", repo, gitHubTree.Sha);
             Repository repository = this.MapGitHubToRepository(repo, gitHubTree, githubContent);
 
-            this._logger.LogInformation("Update databse for repo '{Repo}' sha '{Sha}'", repository.Name, repository.LastCommitSha);
-            await this._repositoryWriter.UpdateRepositoryAsync(repository);
+            this._logger.LogInformation("Update database for repo '{Repo}' sha '{Sha}'", repository.Name, repository.LastCommitSha);
+            await this._repositoryWriter.UpdateRepositoryAsync(repository, cancellationToken);
 
             this._memoryCache.Remove(CacheKeys.SolutionState);
             this._logger.LogDebug("Remove Solution State cache.");

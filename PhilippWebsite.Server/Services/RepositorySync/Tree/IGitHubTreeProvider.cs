@@ -2,6 +2,6 @@
 {
     public interface IGitHubTreeProvider
     {
-        public Task<GitHubTreeResponse> GetTreeAsync(string username, string repo, string branch);
+        public Task<GitHubTreeResponse> GetTreeAsync(string username, string repo, string branch, CancellationToken cancellationToken);
     }
 }

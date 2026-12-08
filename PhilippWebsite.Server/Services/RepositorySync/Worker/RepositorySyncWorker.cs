@@ -30,7 +30,7 @@ namespace PhilippWebsite.Server.Services.RepositorySync.Worker
 
                     IGitHubSyncService syncService = serviceScope.ServiceProvider.GetRequiredService<IGitHubSyncService>();
 
-                    await syncService.SyncRepoAsync(syncRequest.Username, syncRequest.Repository, syncRequest.Branch/*, cancellationToken*/);
+                    await syncService.SyncRepoAsync(syncRequest.Username, syncRequest.Repository, syncRequest.Branch, cancellationToken);
 
                     this._logger.LogInformation("Repository '{Repository}' username '{Username}' branch '{Branch}' sha '{Sha}' synchronized.", syncRequest.Repository, syncRequest.Username, syncRequest.Branch, syncRequest.CommitSha);
                 }

@@ -19,14 +19,14 @@ namespace PhilippWebsite.Server.Services.RepositorySync.Queue
         }
 
 
-        public ValueTask EnqueueAsync(RepositorySyncRequest request, CancellationToken cancellationToken = default)
+        public ValueTask EnqueueAsync(RepositorySyncRequest request, CancellationToken cancellationToken)
         {
             this._logger.LogInformation("Enqueue repository sync request '{Repository}' username '{Username}'.", request.Repository, request.Username);
 
             return this._repositoryQueue.Writer.WriteAsync(request, cancellationToken);
         }
 
-        public IAsyncEnumerable<RepositorySyncRequest> ReadAllAsync(CancellationToken cancellationToken = default)
+        public IAsyncEnumerable<RepositorySyncRequest> ReadAllAsync(CancellationToken cancellationToken)
         {
             this._logger.LogInformation("Read all repository sync requests from queue.");
 
