@@ -81,6 +81,7 @@ jobs:
           echo 'DB_USERNAME=${{ secrets.DB_USERNAME }}' >> .env
           echo 'DB_PASSWORD=${{ secrets.DB_PASSWORD }}' >> .env
           echo 'WEBHOOK_GITHUB_SECRET=${{ secrets.WEBHOOK_GITHUB_SECRET }}' >> .env
+          echo 'MANUAL_SYNC_SECRET=${{ secrets.MANUAL_SYNC_SECRET }}' >> .env
 
           docker compose pull -q
           docker compose up -d

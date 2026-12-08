@@ -67,7 +67,8 @@ namespace PhilippWebsite.Server.Services.Webhooks
                 return GitHubWebhookResult.InvalidPayload;
             }
 
-            if (!this.IsAllowedPayload(pushEvent.Repository.Owner.Login, pushEvent.Repository.Name, pushEvent.Ref))
+            string branch = pushEvent.Ref["refs/heads/".Length..];
+            if (!this._gitHubSyncOptions.IsAllowed(pushEvent.Repository.Owner.Login, pushEvent.Repository.Name, branch))
             {
                 this._logger.LogWarning("Ignoring GitHub push for repository '{Repository}' and ref '{Ref}'.", pushEvent.Repository.FullName, pushEvent.Ref);
 
@@ -76,7 +77,6 @@ namespace PhilippWebsite.Server.Services.Webhooks
 
             this._logger.LogInformation("Handling GitHub push for repository '{Repository}' and ref '{Ref}'.", pushEvent.Repository.FullName, pushEvent.Ref);
 
-            string branch = pushEvent.Ref["refs/heads/".Length..];
             RepositorySyncRequest syncRequest = new RepositorySyncRequest(pushEvent.After, pushEvent.Repository.Owner.Login, pushEvent.Repository.Name, branch);
 
             await this._repositorySyncWriter.EnqueueAsync(syncRequest, cancellationToken);
@@ -89,19 +89,9 @@ namespace PhilippWebsite.Server.Services.Webhooks
         {
             string signature = request.Headers["X-Hub-Signature-256"].ToString();
 
-            string expectedSignature = "sha256=" + Convert.ToHexString(HMACSHA256.HashData(Encoding.UTF8.GetBytes(this._gitHubSyncOptions.Secret), body.Span)).ToLowerInvariant();
+            string expectedSignature = "sha256=" + Convert.ToHexString(HMACSHA256.HashData(Encoding.UTF8.GetBytes(this._gitHubSyncOptions.WebhookSecret), body.Span)).ToLowerInvariant();
 
             return CryptographicOperations.FixedTimeEquals(Encoding.UTF8.GetBytes(signature), Encoding.UTF8.GetBytes(expectedSignature));
-        }
-
-
-        private bool IsAllowedPayload(string username, string repo, string branch)
-        {
-            bool isExpectedOwner = string.Equals(username, this._gitHubSyncOptions.Username, StringComparison.OrdinalIgnoreCase);
-            bool isAllowedRepository = this._gitHubSyncOptions.Repositories.Contains(repo);
-            bool isExpectedBranch = string.Equals(branch, $"refs/heads/{this._gitHubSyncOptions.Branch}", StringComparison.OrdinalIgnoreCase);
-
-            return isExpectedOwner && isAllowedRepository && isExpectedBranch;
         }
     }
 }

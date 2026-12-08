@@ -1,5 +1,6 @@
 
 services:
+
   postgres:
     image: postgres:16-alpine
     container_name: portfolio-postgres
@@ -19,7 +20,8 @@ services:
       - "127.0.0.1:5000:8080"
     environment:
       ConnectionStrings__DatabaseConnection: Host=postgres;Port=5432;Database=${DB_NAME};Username=${DB_USERNAME};Password=${DB_PASSWORD};
-      GitHubSync__Secret: ${WEBHOOK_GITHUB_SECRET}
+      GitHubSync__WebhookSecret: ${WEBHOOK_GITHUB_SECRET}
+      GitHubSync__ManualSyncSecret: ${MANUAL_SYNC_SECRET}
     depends_on:
       - postgres
 
