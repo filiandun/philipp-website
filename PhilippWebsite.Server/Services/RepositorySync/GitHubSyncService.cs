@@ -47,11 +47,11 @@ namespace PhilippWebsite.Server.Services.RepositorySync
             this._logger.LogInformation("Map GitHub tree repo '{Repo}' sha '{Sha}' to database model.", repo, gitHubTree.Sha);
             Repository repository = this.MapGitHubToRepository(repo, gitHubTree, githubContent);
 
-            this._logger.LogInformation("Update database for repo '{Repo}' sha '{Sha}'", repository.Name, repository.LastCommitSha);
+            this._logger.LogInformation("Update database for repo '{Repo}' sha '{Sha}'.", repository.Name, repository.LastCommitSha);
             await this._repositoryWriter.UpdateRepositoryAsync(repository, cancellationToken);
 
-            this._memoryCache.Remove(CacheKeys.SolutionState);
-            this._logger.LogDebug("Remove Solution State cache.");
+            this._logger.LogInformation("Reset memory cache.");
+            this.ResetMemoryCache();
 
             return repository;
         }
@@ -140,6 +140,20 @@ namespace PhilippWebsite.Server.Services.RepositorySync
             }
 
             return repository;
+        }
+
+        private void ResetMemoryCache()
+        {
+            this._logger.LogDebug("Remove Solution State cache.");
+            this._memoryCache.Remove(CacheKeys.SolutionState);
+
+            if (this._memoryCache.TryGetValue(CacheKeys.EditorContentResetToken, out CancellationTokenSource? resetCts) && resetCts is not null)
+            {
+                this._logger.LogDebug("Remove Editor Content cache.");
+
+                resetCts.Cancel();
+                this._memoryCache.Remove(CacheKeys.EditorContentResetToken);
+            }
         }
     }
 }

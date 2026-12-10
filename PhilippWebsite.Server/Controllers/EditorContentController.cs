@@ -32,7 +32,7 @@ namespace PhilippWebsite.Server.Controllers
 
             try
             {
-                string[] fileCode = await this._editorContentService.GetContent(path);
+                string[] fileCode = await this._editorContentService.GetContentAsync(path);
 
                 return Ok(fileCode);
             }

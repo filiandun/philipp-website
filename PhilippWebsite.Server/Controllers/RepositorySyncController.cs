@@ -1,13 +1,12 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Options;
+using System.ComponentModel.DataAnnotations;
 
 using PhilippWebsite.Server.Models;
 using PhilippWebsite.Server.Options;
 using PhilippWebsite.Server.Services.RepositorySync;
 
 using PhilippWebsite.Shared.Api;
-
-using System.ComponentModel.DataAnnotations;
 
 
 namespace PhilippWebsite.Server.Controllers
