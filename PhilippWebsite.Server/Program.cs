@@ -5,10 +5,13 @@ using PhilippWebsite.Server.Infrastructure.Storage;
 
 using PhilippWebsite.Server.Options;
 
+using PhilippWebsite.Server.Services.Caching;
+
 using PhilippWebsite.Server.Services.EditorContent;
 using PhilippWebsite.Server.Services.EditorContent.Content;
 using PhilippWebsite.Server.Services.EditorContent.Content.Source;
 using PhilippWebsite.Server.Services.EditorContent.Syntax;
+
 using PhilippWebsite.Server.Services.Profile;
 
 using PhilippWebsite.Server.Services.RepositorySync;
@@ -99,8 +102,10 @@ namespace PhilippWebsite.Server
             builder.Services.AddSingleton<IRepositorySyncReader>(provider => provider.GetRequiredService<RepositorySyncCoordinator>());
             builder.Services.AddSingleton<IRepositorySyncWriter>(provider => provider.GetRequiredService<RepositorySyncCoordinator>());
 
-            builder.Services.AddHostedService<StartupRepositorySyncWorker>();
             builder.Services.AddHostedService<RepositorySyncWorker>();
+            builder.Services.AddHostedService<StartupRepositorySyncWorker>();
+
+            builder.Services.AddScoped<IContentCacheService, ContentCacheService>();
 
             builder.Services.AddScoped<IGitHubWebhookService, GitHubWebhookService>();
 

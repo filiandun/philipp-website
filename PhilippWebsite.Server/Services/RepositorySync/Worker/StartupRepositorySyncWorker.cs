@@ -1,6 +1,7 @@
 ﻿using Microsoft.Extensions.Options;
 
 using PhilippWebsite.Server.Options;
+using PhilippWebsite.Server.Services.Caching;
 using PhilippWebsite.Server.Services.RepositorySync.Queue;
 
 
@@ -10,13 +11,17 @@ namespace PhilippWebsite.Server.Services.RepositorySync.Worker
     {
         private readonly ILogger<StartupRepositorySyncWorker> _logger;
 
+        private readonly IServiceScopeFactory _scopeFactory;
+
         private readonly IRepositorySyncWriter _repositorySyncWriter;
         private readonly GitHubSyncOptions _gitHubSyncOptions;
 
 
-        public StartupRepositorySyncWorker(ILogger<StartupRepositorySyncWorker> logger, IRepositorySyncWriter repositorySyncWriter, IOptions<GitHubSyncOptions> options)
+        public StartupRepositorySyncWorker(ILogger<StartupRepositorySyncWorker> logger, IServiceScopeFactory scopeFactory, IRepositorySyncWriter repositorySyncWriter, IOptions<GitHubSyncOptions> options)
         {
             this._logger = logger;
+
+            this._scopeFactory = scopeFactory;
 
             this._repositorySyncWriter = repositorySyncWriter;
             this._gitHubSyncOptions = options.Value;
@@ -28,18 +33,25 @@ namespace PhilippWebsite.Server.Services.RepositorySync.Worker
             if (!this._gitHubSyncOptions.SyncOnStartup)
             {
                 this._logger.LogInformation("Repository synchronization at startup is disabled.");
-
-                return;
-            }
-
-            this._logger.LogInformation("Enqueuing startup synchronization for '{RepoCount}' repos.", this._gitHubSyncOptions.Repositories.Count);
-
-            foreach (string repo in this._gitHubSyncOptions.Repositories)
+            } 
+            else
             {
-                RepositorySyncRequest syncRequest = new RepositorySyncRequest("startup", this._gitHubSyncOptions.Username, repo, this._gitHubSyncOptions.Branch);
+                this._logger.LogInformation("Enqueuing startup synchronization for '{RepoCount}' repos.", this._gitHubSyncOptions.Repositories.Count);
 
-                await this._repositorySyncWriter.EnqueueAsync(syncRequest, cancellationToken);
+                foreach (string repo in this._gitHubSyncOptions.Repositories)
+                {
+                    RepositorySyncRequest syncRequest = new RepositorySyncRequest("startup", this._gitHubSyncOptions.Username, repo, this._gitHubSyncOptions.Branch);
+
+                    await this._repositorySyncWriter.EnqueueAsync(syncRequest, cancellationToken);
+                }
             }
+
+            this._logger.LogInformation("Startup pre-warming cache.");
+
+            await using var scope = this._scopeFactory.CreateAsyncScope();
+            IContentCacheService contentCacheService = scope.ServiceProvider.GetRequiredService<IContentCacheService>();
+
+            await contentCacheService.WarmupCacheAsync(cancellationToken);
         }
 
         public Task StopAsync(CancellationToken cancellationToken) => Task.CompletedTask;

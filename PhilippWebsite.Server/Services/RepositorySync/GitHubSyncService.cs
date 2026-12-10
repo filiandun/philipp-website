@@ -1,9 +1,8 @@
-﻿using Microsoft.Extensions.Caching.Memory;
-
-using PhilippWebsite.Server.Infrastructure.Storage;
+﻿using PhilippWebsite.Server.Infrastructure.Storage;
 
 using PhilippWebsite.Server.Models;
 
+using PhilippWebsite.Server.Services.Caching;
 using PhilippWebsite.Server.Services.Common;
 using PhilippWebsite.Server.Services.RepositorySync.Content;
 using PhilippWebsite.Server.Services.RepositorySync.Tree;
@@ -15,7 +14,7 @@ namespace PhilippWebsite.Server.Services.RepositorySync
     {
         private readonly ILogger<GitHubSyncService> _logger;
 
-        private readonly IMemoryCache _memoryCache;
+        private readonly IContentCacheService _contentCacheService;
 
         private readonly IRepositoryWriter _repositoryWriter;
 
@@ -23,11 +22,11 @@ namespace PhilippWebsite.Server.Services.RepositorySync
         private readonly IGitHubContentProvider _gitHubContentProvider;
 
 
-        public GitHubSyncService(ILogger<GitHubSyncService> logger, IMemoryCache memoryCache, IRepositoryWriter repositoryWriter, IGitHubTreeProvider gitHubTreeProvider, IGitHubContentProvider gitHubContentService)
+        public GitHubSyncService(ILogger<GitHubSyncService> logger, IContentCacheService contentCacheService, IRepositoryWriter repositoryWriter, IGitHubTreeProvider gitHubTreeProvider, IGitHubContentProvider gitHubContentService)
         {
             this._logger = logger;
 
-            this._memoryCache = memoryCache;
+            this._contentCacheService = contentCacheService;
 
             this._repositoryWriter = repositoryWriter;
 
@@ -50,8 +49,8 @@ namespace PhilippWebsite.Server.Services.RepositorySync
             this._logger.LogInformation("Update database for repo '{Repo}' sha '{Sha}'.", repository.Name, repository.LastCommitSha);
             await this._repositoryWriter.UpdateRepositoryAsync(repository, cancellationToken);
 
-            this._logger.LogInformation("Reset memory cache.");
-            this.ResetMemoryCache();
+            this._logger.LogInformation("Refresh cache.");
+            await this._contentCacheService.RefreshAsync(cancellationToken);
 
             return repository;
         }
@@ -140,20 +139,6 @@ namespace PhilippWebsite.Server.Services.RepositorySync
             }
 
             return repository;
-        }
-
-        private void ResetMemoryCache()
-        {
-            this._logger.LogDebug("Remove Solution State cache.");
-            this._memoryCache.Remove(CacheKeys.SolutionState);
-
-            if (this._memoryCache.TryGetValue(CacheKeys.EditorContentResetToken, out CancellationTokenSource? resetCts) && resetCts is not null)
-            {
-                this._logger.LogDebug("Remove Editor Content cache.");
-
-                resetCts.Cancel();
-                this._memoryCache.Remove(CacheKeys.EditorContentResetToken);
-            }
         }
     }
 }
