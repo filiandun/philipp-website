@@ -4,6 +4,8 @@ namespace PhilippWebsite.Server.Infrastructure.GitHub
 {
     public static class GitHubContentRules
     {
+        public const string BaseUrl = "https://api.github.com/";
+
         private static readonly HashSet<string> _allowedFileExtensions = new(StringComparer.OrdinalIgnoreCase)
         {
             // C#, .NET, WPF
@@ -66,6 +68,6 @@ namespace PhilippWebsite.Server.Infrastructure.GitHub
             return _allowedFileExtensions.Contains(extension);
         }
 
-        public static string GetZipUrl(string username, string repo, string sha) => $"https://api.github.com/repos/{username}/{repo}/zipball/{sha}";
+        public static string GetZipUrl(string username, string repo, string sha) => $"repos/{username}/{repo}/zipball/{sha}";
     }
 }

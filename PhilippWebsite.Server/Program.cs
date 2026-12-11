@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 
 using PhilippWebsite.Server.Infrastructure;
+using PhilippWebsite.Server.Infrastructure.GitHub;
 using PhilippWebsite.Server.Infrastructure.Storage;
 
 using PhilippWebsite.Server.Options;
@@ -87,11 +88,13 @@ namespace PhilippWebsite.Server
 
             builder.Services.AddHttpClient<IGitHubTreeProvider, GitHubTreeProvider>(httpClient =>
             {
+                httpClient.BaseAddress = new Uri(GitHubSyncRoutes.BaseUrl);
                 httpClient.DefaultRequestHeaders.Add("User-Agent", "PhilippWebsite");
             });
 
             builder.Services.AddHttpClient<IGitHubContentProvider, GitHubContentProvider>(httpClient =>
             {
+                httpClient.BaseAddress = new Uri(GitHubContentRules.BaseUrl);
                 httpClient.DefaultRequestHeaders.Add("User-Agent", "PhilippWebsite");
             });
 
