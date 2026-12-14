@@ -52,9 +52,7 @@ namespace PhilippWebsite.Server.Services.Caching
 
                 foreach (string path in this._solutionStateOptions.InitialOpenPathes)
                 {
-                    cancellationToken.ThrowIfCancellationRequested();
-
-                    await this._editorContentService.GetContentAsync(path);
+                    await this._editorContentService.GetContentAsync(path, cancellationToken);
                 }
 
                 this._logger.LogInformation("Cache warmed up for Solution State and Editor Content with '{FilesCount}' initial files.", this._solutionStateOptions.InitialOpenPathes.Count);

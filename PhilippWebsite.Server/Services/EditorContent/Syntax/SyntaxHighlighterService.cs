@@ -53,7 +53,7 @@ namespace PhilippWebsite.Server.Services.EditorContent.Syntax
         }
 
 
-        public string[] GetHighlightedHtml(string fileContent, string filePath)
+        public string[] GetHighlightedHtml(string fileContent, string filePath, CancellationToken cancellationToken)
         {
             if (string.IsNullOrWhiteSpace(fileContent))
             {
@@ -71,7 +71,7 @@ namespace PhilippWebsite.Server.Services.EditorContent.Syntax
 
                 return fileContent.Split('\n');
             }
-                
+
 
             List<string> htmlLines = new List<string>();
 
@@ -82,6 +82,8 @@ namespace PhilippWebsite.Server.Services.EditorContent.Syntax
 
             while ((line = reader.ReadLine()) != null)
             {
+                cancellationToken.ThrowIfCancellationRequested();
+
                 ITokenizeLineResult result = grammar.TokenizeLine(line, ruleStack, TimeSpan.MaxValue);
                 ruleStack = result.RuleStack;
 

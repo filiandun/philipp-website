@@ -29,7 +29,7 @@ namespace PhilippWebsite.Server.Services.EditorContent.Content.Source
         public bool CanHandle(string path) => !string.IsNullOrWhiteSpace(path) && path.StartsWith(this._options.SectionName);
 
 
-        public async Task<string> GetRawContentAsync(string path)
+        public async Task<string> GetRawContentAsync(string path, CancellationToken cancellationToken)
         {
             string subPath = path.Substring(this._options.SectionName.Length + 1);
 
@@ -42,7 +42,7 @@ namespace PhilippWebsite.Server.Services.EditorContent.Content.Source
 
             this._logger.LogDebug("Path '{Path}' file content cut to '{SubPath}'.", path, subPath);
 
-            FileContent? fileContent = await this._repositoryReader.GetFileContentAsync(subPath);
+            FileContent? fileContent = await this._repositoryReader.GetFileContentAsync(subPath, cancellationToken);
 
             if (fileContent is null)
             {

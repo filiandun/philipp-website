@@ -18,7 +18,7 @@ namespace PhilippWebsite.Server.Services.EditorContent.Content
         }
        
 
-        public async Task<string> GetContentAsync(string filePath)
+        public async Task<string> GetContentAsync(string filePath, CancellationToken cancellationToken)
         {
             IFileSource? fileSource = this._sources.FirstOrDefault(s => s.CanHandle(filePath));
 
@@ -31,7 +31,7 @@ namespace PhilippWebsite.Server.Services.EditorContent.Content
 
             this._logger.LogDebug("FileSource '{FileSource}' to handling path '{FilePath}'.", fileSource.GetType().Name, filePath);
 
-            return await fileSource.GetRawContentAsync(filePath);
+            return await fileSource.GetRawContentAsync(filePath, cancellationToken);
         }
     }
 }

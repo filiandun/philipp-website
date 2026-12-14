@@ -43,7 +43,7 @@ namespace PhilippWebsite.Server.Services.SolutionState.Tree.Providers
             {
                 this._logger.LogDebug("Request to database for get repo '{Repo}'.", repo.Key);
 
-                Repository? repository = await this._repositoryReader.GetRepositoryAsync(repo.Key);
+                Repository? repository = await this._repositoryReader.GetRepositoryAsync(repo.Key, CancellationToken.None);
 
                 if (repository is null)
                 {

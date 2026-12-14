@@ -27,7 +27,7 @@ namespace PhilippWebsite.Server.Services.EditorContent.Content.Source
         public bool CanHandle(string path) => !string.IsNullOrWhiteSpace(path) && path.StartsWith(this._options.SectionName);
 
 
-        public async Task<string> GetRawContentAsync(string path)
+        public async Task<string> GetRawContentAsync(string path, CancellationToken cancellationToken)
         {
             string safePath = Path.GetFullPath(Path.Combine(this._environment.ContentRootPath, this._options.StorageFolder));
             if (!safePath.EndsWith(Path.DirectorySeparatorChar)) safePath += Path.DirectorySeparatorChar;
@@ -57,7 +57,7 @@ namespace PhilippWebsite.Server.Services.EditorContent.Content.Source
                 throw new FileNotFoundException($"File not found.", path);
             }
 
-            string fileContent = await File.ReadAllTextAsync(targetPath);
+            string fileContent = await File.ReadAllTextAsync(targetPath, cancellationToken);
 
             this._logger.LogInformation("Success loading local file content '{Path}'.", path);
 

@@ -20,14 +20,14 @@ namespace PhilippWebsite.Server.Infrastructure.Storage
         }
 
 
-        public Task<Repository?> GetRepositoryAsync(string name)
+        public Task<Repository?> GetRepositoryAsync(string name, CancellationToken cancellationToken)
         {
-            return this._dbContext.Repositories.Include(r => r.Nodes).AsNoTrackingWithIdentityResolution().FirstOrDefaultAsync(r => r.Name == name);
+            return this._dbContext.Repositories.Include(r => r.Nodes).AsNoTrackingWithIdentityResolution().FirstOrDefaultAsync(r => r.Name == name, cancellationToken);
         }
 
-        public Task<FileContent?> GetFileContentAsync(string path)
+        public Task<FileContent?> GetFileContentAsync(string path, CancellationToken cancellationToken)
         {
-            return this._dbContext.FileContents.Include(c => c.Node).AsNoTracking().FirstOrDefaultAsync(c => c.Node.Path == path);
+            return this._dbContext.FileContents.Include(c => c.Node).AsNoTracking().FirstOrDefaultAsync(c => c.Node.Path == path, cancellationToken);
         }
 
 

@@ -26,13 +26,13 @@ namespace PhilippWebsite.Server.Controllers
 
 
         [HttpGet]
-        public async Task<ActionResult<string[]>> GetContent([FromQuery, Required] string path)
+        public async Task<ActionResult<string[]>> GetContent([FromQuery, Required] string path, CancellationToken cancellationToken)
         {
             this._logger.LogInformation("Request to Get Content by '{FilePath}'.", path);
 
             try
             {
-                string[] fileCode = await this._editorContentService.GetContentAsync(path);
+                string[] fileCode = await this._editorContentService.GetContentAsync(path, cancellationToken);
 
                 return Ok(fileCode);
             }

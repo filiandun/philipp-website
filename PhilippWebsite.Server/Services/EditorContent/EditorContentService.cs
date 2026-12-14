@@ -29,7 +29,7 @@ namespace PhilippWebsite.Server.Services.EditorContent
         }
 
 
-        public async Task<string[]> GetContentAsync(string filePath)
+        public async Task<string[]> GetContentAsync(string filePath, CancellationToken cancellationToken)
         {
             string cacheKey = $"{CacheKeys.EditorContentResetToken}:{filePath}";
 
@@ -42,7 +42,7 @@ namespace PhilippWebsite.Server.Services.EditorContent
 
             this._logger.LogDebug("File content by '{FilePath}' miss in cache. Fetching.", filePath);
 
-            string[] fileContent = await this.FetchFileContent(filePath);
+            string[] fileContent = await this.FetchFileContent(filePath, cancellationToken);
 
             CancellationTokenSource resetCancellationTokenSource = this._memoryCache.GetOrCreate(CacheKeys.EditorContentResetToken, _ => new CancellationTokenSource())!;
             MemoryCacheEntryOptions cacheOptions = new MemoryCacheEntryOptions().AddExpirationToken(new CancellationChangeToken(resetCancellationTokenSource.Token));
@@ -55,12 +55,12 @@ namespace PhilippWebsite.Server.Services.EditorContent
         }
 
 
-        public async Task<string[]> FetchFileContent(string filePath)
+        public async Task<string[]> FetchFileContent(string filePath, CancellationToken cancellationToken)
         {
-            string fileContent = await this._fileContentService.GetContentAsync(filePath);
+            string fileContent = await this._fileContentService.GetContentAsync(filePath, cancellationToken);
             this._logger.LogDebug("Get file content '{FileContentLength}' length by '{FilePath}'", fileContent.Length, filePath);
 
-            string[] highlightedLines = this._codeHighlighterService.GetHighlightedHtml(fileContent, filePath);
+            string[] highlightedLines = this._codeHighlighterService.GetHighlightedHtml(fileContent, filePath, cancellationToken);
             this._logger.LogDebug("Make highlighted content '{HighlightedLines}' lines by '{FilePath}'", highlightedLines.Length, filePath);
 
             return highlightedLines;

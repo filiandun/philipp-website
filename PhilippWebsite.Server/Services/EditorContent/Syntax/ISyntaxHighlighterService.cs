@@ -2,6 +2,6 @@
 {
     public interface ISyntaxHighlighterService
     {
-        public string[] GetHighlightedHtml(string fileContent, string filePath);
+        public string[] GetHighlightedHtml(string fileContent, string filePath, CancellationToken cancellationToken);
     }
 }

@@ -3,6 +3,6 @@
     public interface IFileSource
     {
         public bool CanHandle(string path);
-        public Task<string> GetRawContentAsync(string path);
+        public Task<string> GetRawContentAsync(string path, CancellationToken cancellationToken);
     }
 }
