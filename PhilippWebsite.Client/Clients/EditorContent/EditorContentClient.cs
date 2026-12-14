@@ -20,22 +20,26 @@ namespace PhilippWebsite.Client.Clients.EditorContent
         }
 
 
-        public async Task<string[]?> GetContentAsync(string path)
+        public async Task<string[]?> GetContentAsync(string path, CancellationToken cancellationToken)
         {
             string url = ApiRoutes.EditorContent.GetUrl(path);
 
             try
             {
-                var response = await this._httpClient.GetAsync(url);
+                var response = await this._httpClient.GetAsync(url, cancellationToken);
 
                 if (response.IsSuccessStatusCode)
                 {
                     this._logger.LogInformation("Success loading editor content '{Url}'.", url);
 
-                    return await response.Content.ReadFromJsonAsync<string[]>();
+                    return await response.Content.ReadFromJsonAsync<string[]>(cancellationToken);
                 }
 
                 this._logger.LogWarning("Error '{StatusCode}' loading editor content '{Url}'.", response.StatusCode, url);
+            }
+            catch (OperationCanceledException)
+            {
+                throw;
             }
             catch (Exception ex)
             {
