@@ -15,7 +15,7 @@
     <div class="vs-output-loglevel">
         <span class="vs-output-loglevel-title">Logging minimal level:</span>
 
-        <button class="vs-output-loglevel-button" @onclick="this.OutputStateService.ChangeLogLevel">@this.OutputStateService.CurrentLogLevel</button>
+        <VsDropdown TItem="LogLevel" Items="@this.OutputStateService.AvailableLogLevels" SelectedItem="@this.OutputStateService.CurrentLogLevel" SelectedItemChanged="level => this.OutputStateService.SetLogLevel(level)"></VsDropdown>
     </div>
 
     <div class="vs-output-logs">

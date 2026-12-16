@@ -1,0 +1,13 @@
+﻿@* VsDropdownItem.razor *@
+
+
+<div class="vs-dropdown-item-root" @onclick="this.OnClick">
+    <span class="vs-dropdown-item-text">@this.Text</span>
+</div>
+
+
+@code {
+    [Parameter] public required string Text { get; set; }
+
+    [Parameter] public EventCallback OnClick { get; set; }
+}

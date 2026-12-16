@@ -9,6 +9,8 @@ namespace PhilippWebsite.Client.Services
 
         private readonly OutputLogStore _logStore;
 
+        public LogLevel[] AvailableLogLevels => Enum.GetValues<LogLevel>().Where(l => l < LogLevel.None).ToArray();
+
         public LogLevel CurrentLogLevel { get; private set; }
         public IReadOnlyList<LogEntry> Logs { get; private set; }
 
@@ -24,20 +26,6 @@ namespace PhilippWebsite.Client.Services
             this.RefreshLogs();
         }
 
-
-        public void ChangeLogLevel()
-        {
-            if (this.CurrentLogLevel < LogLevel.Critical)
-            {
-                this.CurrentLogLevel++;
-            }
-            else
-            {
-                this.CurrentLogLevel = LogLevel.Trace;
-            }
-
-            this.RefreshLogs();
-        }
 
         public void SetLogLevel(LogLevel level)
         {

@@ -1,0 +1,27 @@
+/* CSS for VsDropdownItem component */
+
+
+.vs-dropdown-item-root {
+    display: inline-flex;
+    align-items: center;
+
+    width: stretch;
+
+    padding: 5px 10px;
+
+    border-radius: var(--vs-default-borderradius);
+}
+
+    .vs-dropdown-item-root:hover {
+        background-color: var(--vs-palette-gray-light);
+    }
+
+    .vs-dropdown-item-text {
+        color: inherit;
+        background-color: transparent;
+
+        text-decoration: none;
+        text-wrap: nowrap;
+
+        cursor: default;
+    }

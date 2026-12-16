@@ -3,7 +3,7 @@
 
 <div class="vs-title-bar-menu-section-root">
     <button class="vs-title-bar-menu-section-button @(this.IsOpen ? "active" : "")" @onclick="this.OnToggle" @onmouseenter="this.OnHover">
-        @Label
+        @this.Label
     </button>
 
     @if (this.IsOpen)

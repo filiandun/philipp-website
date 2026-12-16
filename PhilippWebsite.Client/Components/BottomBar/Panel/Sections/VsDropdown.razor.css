@@ -1,0 +1,57 @@
+/* CSS for VsDropdown component */
+
+
+.vs-dropdown-root {
+    position: relative;
+    display: inline-block;
+}
+
+    .vs-dropdown-button {
+        position: relative;
+        display: flex;
+
+        flex-direction: row;
+        justify-content: space-between;
+
+        padding: 5px 10px;
+        min-width: 150px;
+
+        background-color: var(--vs-palette-gray-light);
+
+        border-radius: var(--vs-default-borderradius);
+
+        z-index: 10;
+    }
+
+        .vs-dropdown-button:hover {
+            background-color: var(--vs-palette-gray-lighter);
+        }
+
+        .vs-dropdown-button-icon {
+            margin: 0;
+            padding: 0;
+        }
+
+    .vs-dropdown-panel {
+        position: absolute;
+
+        left: 0;
+        bottom: calc(100% + 5px);
+
+        min-width: 150px;
+        padding: 5px;
+
+        background-color: var(--vs-palette-surface);
+        
+        border-radius: var(--vs-default-borderradius);
+        box-shadow: 0px 0px 2px 1px rgba(0, 0, 0, 0.3);
+
+        z-index: 10;
+    }
+
+    .vs-dropdown-backdrop {
+        position: fixed;
+        inset: 0;
+
+        z-index: 9;
+    }

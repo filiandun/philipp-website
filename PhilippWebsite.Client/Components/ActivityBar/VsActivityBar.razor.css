@@ -25,7 +25,7 @@
 
         cursor: pointer;
 
-        border-right: 5px solid var(--vs-palette-surface);
+        border-right: 5px solid var(--vs-palette-gray-lighter);
     /*    border-radius: var(--vs-default-borderradius);*/
     }
 

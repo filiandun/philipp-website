@@ -1,0 +1,50 @@
+﻿@* VsDropdown.razor *@
+
+
+@using PhilippWebsite.Client.Components.Common
+@using PhilippWebsite.Client.Resources
+
+
+@typeparam TItem
+
+
+<div class="vs-dropdown-root">
+    <button class="vs-dropdown-button @(this._isOpen ? "active" : "")" @onclick="this.OnToggle">
+        <span class="vs-dropdown-button-text">@(this.SelectedItem?.ToString() ?? string.Empty)</span>
+
+        <VsIcon Class="vs-dropdown-button-icon" Icon="@VsIcons.SolutionExplorer.Expands.Down"></VsIcon>
+    </button>
+
+    @if (this._isOpen)
+    {
+        <div class="vs-dropdown-panel" @onclick="this.OnClose">
+            @foreach (var item in this.Items)
+            {
+                <VsDropdownItem Text="@(item?.ToString() ?? string.Empty)" OnClick="() => this.OnSelectItem(item)"></VsDropdownItem>
+            }
+        </div>
+
+        <div class="vs-dropdown-backdrop" @onclick="this.OnClose"></div>
+    }
+</div>
+
+
+@code {
+    [Parameter] public required IReadOnlyList<TItem> Items { get; set; }
+
+    [Parameter] public TItem? SelectedItem { get; set; }
+    [Parameter] public EventCallback<TItem> SelectedItemChanged { get; set; }
+
+
+    private bool _isOpen { get; set; }
+
+    private void OnToggle() => this._isOpen = !this._isOpen;
+    private void OnClose() => this._isOpen = false;
+
+    private async Task OnSelectItem(TItem item)
+    {
+        this._isOpen = false;
+
+        await this.SelectedItemChanged.InvokeAsync(item);
+    }
+}
