@@ -43,3 +43,7 @@
         .vs-output-logs-line {
             flex-shrink: 0; 
         }
+
+            .vs-output-logs-line:first-child {
+                margin-bottom: auto;
+            }
