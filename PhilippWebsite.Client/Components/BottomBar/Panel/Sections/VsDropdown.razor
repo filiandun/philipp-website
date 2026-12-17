@@ -12,7 +12,7 @@
     <button class="vs-dropdown-button @(this._isOpen ? "active" : "")" @onclick="this.OnToggle">
         <span class="vs-dropdown-button-text">@(this.SelectedItem?.ToString() ?? string.Empty)</span>
 
-        <VsIcon Class="vs-dropdown-button-icon" Icon="@VsIcons.SolutionExplorer.Expands.Down"></VsIcon>
+        <VsIcon Class="vs-dropdown-button-icon" Icon="@(this._isOpen ? VsIcons.Common.ExpandDown : VsIcons.Common.ExpandUp)" IconSize="16" />
     </button>
 
     @if (this._isOpen)
