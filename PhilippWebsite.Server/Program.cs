@@ -1,31 +1,30 @@
 using Microsoft.EntityFrameworkCore;
 
+using PhilippWebsite.Server.Common.Options;
+
+using PhilippWebsite.Server.Features.EditorContent;
+using PhilippWebsite.Server.Features.EditorContent.Content;
+using PhilippWebsite.Server.Features.EditorContent.Content.Source;
+using PhilippWebsite.Server.Features.EditorContent.Syntax;
+
+using PhilippWebsite.Server.Features.GitHubWebhooks;
+
+using PhilippWebsite.Server.Features.Profile;
+
+using PhilippWebsite.Server.Features.RepositorySync;
+using PhilippWebsite.Server.Features.RepositorySync.Content;
+using PhilippWebsite.Server.Features.RepositorySync.Tree;
+using PhilippWebsite.Server.Features.RepositorySync.Worker;
+
+using PhilippWebsite.Server.Features.SolutionState;
+using PhilippWebsite.Server.Features.SolutionState.Tree;
+using PhilippWebsite.Server.Features.SolutionState.Tree.Providers;
+
 using PhilippWebsite.Server.Infrastructure;
+using PhilippWebsite.Server.Infrastructure.Caching;
 using PhilippWebsite.Server.Infrastructure.GitHub;
 using PhilippWebsite.Server.Infrastructure.Storage;
-
-using PhilippWebsite.Server.Options;
-
-using PhilippWebsite.Server.Services.Caching;
-
-using PhilippWebsite.Server.Services.EditorContent;
-using PhilippWebsite.Server.Services.EditorContent.Content;
-using PhilippWebsite.Server.Services.EditorContent.Content.Source;
-using PhilippWebsite.Server.Services.EditorContent.Syntax;
-
-using PhilippWebsite.Server.Services.Profile;
-
-using PhilippWebsite.Server.Services.RepositorySync;
-using PhilippWebsite.Server.Services.RepositorySync.Content;
-using PhilippWebsite.Server.Services.RepositorySync.Queue;
-using PhilippWebsite.Server.Services.RepositorySync.Tree;
-using PhilippWebsite.Server.Services.RepositorySync.Worker;
-
-using PhilippWebsite.Server.Services.SolutionState;
-using PhilippWebsite.Server.Services.SolutionState.Tree;
-using PhilippWebsite.Server.Services.SolutionState.Tree.Providers;
-
-using PhilippWebsite.Server.Services.Webhooks;
+using PhilippWebsite.Server.Infrastructure.SyncQueue;
 
 
 namespace PhilippWebsite.Server

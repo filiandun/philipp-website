@@ -1,6 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 
-using PhilippWebsite.Server.Models;
+using PhilippWebsite.Server.Infrastructure.Storage.Entities;
 
 
 namespace PhilippWebsite.Server.Infrastructure.Storage

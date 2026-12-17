@@ -22,7 +22,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <None Include="http-client.env.json.user" />
+    <None Include="Http\http-client.env.json.user" />
   </ItemGroup>
 
   <ItemGroup>
