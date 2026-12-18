@@ -1,0 +1,14 @@
+﻿@* VsActivityBar.razor *@
+
+
+@inject IBarStateService<ActivityBarSection> ActivityBarStateService
+
+
+<div class="vs-activity-bar-root">
+    <button class="vs-activity-bar-button" @onclick="() => this.ActivityBarStateService.Toggle(ActivityBarSection.SolutionExplorer)">@ActivityBarSection.SolutionExplorer.GetTitle()</button>
+</div>
+
+
+@code {
+
+}

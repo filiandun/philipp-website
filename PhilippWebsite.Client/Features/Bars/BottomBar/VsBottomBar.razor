@@ -1,0 +1,14 @@
+﻿@* VsBottomBar.razor *@
+
+
+@inject IBarStateService<BottomBarSection> BottomBarStateService
+
+
+<div class="vs-bottom-bar-root">
+    <button class="vs-bottom-bar-button" @onclick="() => this.BottomBarStateService.Toggle(BottomBarSection.Output)">@BottomBarSection.Output.GetTitle()</button>
+</div>
+
+
+@code {
+
+}

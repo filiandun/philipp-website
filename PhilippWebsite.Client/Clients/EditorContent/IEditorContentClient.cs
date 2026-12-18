@@ -1,4 +1,5 @@
-﻿namespace PhilippWebsite.Client.Clients.EditorContent
+﻿
+namespace PhilippWebsite.Client.Clients.EditorContent
 {
     public interface IEditorContentClient
     {

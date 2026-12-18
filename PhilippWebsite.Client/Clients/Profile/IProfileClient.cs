@@ -1,4 +1,5 @@
-﻿namespace PhilippWebsite.Client.Clients.Profile
+﻿
+namespace PhilippWebsite.Client.Clients.Profile
 {
     public interface IProfileClient
     {

@@ -1,0 +1,39 @@
+﻿@* VsTitleBar.razor *@
+
+
+@using PhilippWebsite.Client.Common.Components
+@using PhilippWebsite.Client.Common.Resources
+
+@using PhilippWebsite.Client.Features.TitleBar.Menu
+
+
+<div class="vs-title-bar-root">
+    <div class="vs-title-bar-header">
+        <VsIcon Icon="@VsIcons.Common.VisualStudio" IconSize="36" IconColor="var(--vs-palette-primary)"></VsIcon>
+
+        <div class="vs-title-bar-menu">
+            <VsTitleBarMenu></VsTitleBarMenu>
+        </div>
+
+        <div class="vs-title-bar-solution-name">
+            @if (this.SolutionName is null) 
+            {
+                @* TODO anim for loading without label *@
+                <span>Loading..</span>
+            } 
+            else
+            {
+                <span>@this.SolutionName</span>
+            }
+        </div>
+    </div>
+
+    <button class="vs-title-bar-close">
+        <VsIcon Icon="@VsIcons.Common.Close" IconSize="26"></VsIcon>
+    </button>
+</div>
+
+
+@code {
+    [Parameter] public string? SolutionName { get; set; } = null;
+}

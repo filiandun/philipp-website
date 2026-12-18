@@ -5,15 +5,22 @@ using PhilippWebsite.Client.Clients.EditorContent;
 using PhilippWebsite.Client.Clients.Profile;
 using PhilippWebsite.Client.Clients.SolutionState;
 
-using PhilippWebsite.Client.Models.BarSections;
+using PhilippWebsite.Client.Features.Bars;
+using PhilippWebsite.Client.Features.Bars.ActivityBar;
+using PhilippWebsite.Client.Features.Bars.BottomBar;
 
-using PhilippWebsite.Client.Services;
-using PhilippWebsite.Client.Services.EditorContent;
-using PhilippWebsite.Client.Services.OutputLogger;
-using PhilippWebsite.Client.Services.SolutionExplorer;
-using PhilippWebsite.Client.Services.SolutionState;
-using PhilippWebsite.Client.Services.TabsBarState;
-using PhilippWebsite.Client.Services.WorkbenchState;
+using PhilippWebsite.Client.Features.EditorContent;
+
+using PhilippWebsite.Client.Features.Output;
+using PhilippWebsite.Client.Features.Output.Logger;
+
+using PhilippWebsite.Client.Features.SolutionExplorer.Service;
+
+using PhilippWebsite.Client.Features.SolutionState;
+
+using PhilippWebsite.Client.Features.TabsBar;
+using PhilippWebsite.Client.Features.TitleBar.Menu;
+using PhilippWebsite.Client.Features.ToolBar;
 
 
 namespace PhilippWebsite.Client
@@ -34,7 +41,7 @@ namespace PhilippWebsite.Client
 
             builder.Logging.AddConfiguration(builder.Configuration.GetSection("Logging"));
 
-            builder.Logging.AddOutpurLogger();
+            builder.Logging.AddOutputLogger();
 
 
             // api clients
@@ -55,7 +62,7 @@ namespace PhilippWebsite.Client
             builder.Services.AddScoped<IBarStateService<ActivityBarSection>>(sp => new BarStateService<ActivityBarSection>(sp.GetRequiredService<ILogger<BarStateService<ActivityBarSection>>>(), ActivityBarSection.SolutionExplorer, true));
             builder.Services.AddScoped<IBarStateService<BottomBarSection>>(sp => new BarStateService<BottomBarSection>(sp.GetRequiredService<ILogger<BarStateService<BottomBarSection>>>()));
 
-            builder.Services.AddScoped<WorkbenchStateService>();
+            builder.Services.AddScoped<BarCoordinatorService>();
 
             builder.Services.AddScoped<TitleBarMenuService>();
             builder.Services.AddScoped<ToolBarService>();
