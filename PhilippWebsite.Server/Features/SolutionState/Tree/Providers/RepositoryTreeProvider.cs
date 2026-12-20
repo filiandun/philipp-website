@@ -71,16 +71,16 @@ namespace PhilippWebsite.Server.Features.SolutionState.Tree.Providers
         }
 
 
-        private List<SolutionTreeItem> MapRepositoryToSolutionTree(IEnumerable<FileNode> fileNodes)
+        private List<SolutionTreeItem> MapRepositoryToSolutionTree(IEnumerable<RepositoryNode> repositoryNodes)
         {
-            return fileNodes.OrderByDescending(f => f.IsDirectory).ThenBy(f => f.Name).Select(fileNode => new SolutionTreeItem
+            return repositoryNodes.OrderByDescending(f => f.IsDirectory).ThenBy(f => f.Name).Select(repositoryNode => new SolutionTreeItem
             {
-                Name = fileNode.Name,
-                TreePath = PathHelper.Combine(this._options.SectionName, fileNode.Path),
+                Name = repositoryNode.Name,
+                TreePath = PathHelper.Combine(this._options.SectionName, repositoryNode.Path),
 
-                Type = fileNode.IsDirectory ? SolutionTreeItemType.Folder : SolutionTreeItemType.File,
+                Type = repositoryNode.IsDirectory ? SolutionTreeItemType.Folder : SolutionTreeItemType.File,
 
-                Children = this.MapRepositoryToSolutionTree(fileNode.Children)
+                Children = this.MapRepositoryToSolutionTree(repositoryNode.Children)
             }).ToList();
         }
     }

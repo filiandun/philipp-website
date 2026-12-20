@@ -27,7 +27,7 @@ namespace PhilippWebsite.Server.Infrastructure.Storage
 
         public Task<FileContent?> GetFileContentAsync(string path, CancellationToken cancellationToken)
         {
-            return this._dbContext.FileContents.Include(c => c.Node).AsNoTracking().FirstOrDefaultAsync(c => c.Node.Path == path, cancellationToken);
+            return this._dbContext.FileContents.Include(c => c.Node).AsNoTracking().FirstOrDefaultAsync(c => c.Node!.Path == path, cancellationToken);
         }
 
 

@@ -67,7 +67,7 @@ namespace PhilippWebsite.Server.Features.RepositorySync
             };
 
 
-            Dictionary<string, FileNode> repositoryLinearDictionary = new();
+            Dictionary<string, RepositoryNode> repositoryLinearDictionary = new();
 
             foreach (GitHubTreeItem githubTreeItem in gitHubTree.LinearTree)
             {
@@ -75,7 +75,7 @@ namespace PhilippWebsite.Server.Features.RepositorySync
 
                 this._logger.LogTrace("Map GitHub Tree Item '{ItemName}'.", itemName);
 
-                FileNode fileNode = new()
+                RepositoryNode repositoryNode = new()
                 {
                     Id = Guid.NewGuid(),
 
@@ -95,12 +95,12 @@ namespace PhilippWebsite.Server.Features.RepositorySync
                 {
                     this._logger.LogTrace("GitHub Tree Item '{ItemName}' has content with length '{ContentLength}'.", itemName, itemContent.Length);
 
-                    fileNode.Content = new FileContent
+                    repositoryNode.Content = new FileContent
                     {
-                        NodeId = fileNode.Id,
+                        NodeId = repositoryNode.Id,
                         Text = itemContent,
                         Size = itemContent.Length,
-                        Node = fileNode
+                        Node = repositoryNode
                     };
                 }
                 else
@@ -108,19 +108,19 @@ namespace PhilippWebsite.Server.Features.RepositorySync
                     this._logger.LogTrace("GitHub Tree Item '{ItemName}' has not content.", itemName);
                 }
 
-                repositoryLinearDictionary[githubTreeItem.Path] = fileNode;
+                repositoryLinearDictionary[githubTreeItem.Path] = repositoryNode;
             }
 
 
             foreach (GitHubTreeItem githubTreeItem in gitHubTree.LinearTree)
             {
-                FileNode fileNode = repositoryLinearDictionary[githubTreeItem.Path];
+                RepositoryNode repositoryNode = repositoryLinearDictionary[githubTreeItem.Path];
 
                 int lastSlashIndex = githubTreeItem.Path.LastIndexOf('/');
 
                 if (lastSlashIndex == -1)
                 {
-                    repository.Nodes.Add(fileNode);
+                    repository.Nodes.Add(repositoryNode);
                 }
                 else
                 {
@@ -128,10 +128,10 @@ namespace PhilippWebsite.Server.Features.RepositorySync
 
                     if (repositoryLinearDictionary.TryGetValue(parentPath, out var parentItem))
                     {
-                        fileNode.ParentId = parentItem.Id;
-                        fileNode.Parent = parentItem;
+                        repositoryNode.ParentId = parentItem.Id;
+                        repositoryNode.Parent = parentItem;
 
-                        parentItem.Children.Add(fileNode);
+                        parentItem.Children.Add(repositoryNode);
                     }
                 }
             }

@@ -1,8 +1,9 @@
 ﻿using System.Text.Json.Serialization;
 
+
 namespace PhilippWebsite.Server.Infrastructure.Storage.Entities
 {
-    public class FileNode
+    public class RepositoryNode
     {
         public required Guid Id { get; set; }
 
@@ -11,13 +12,14 @@ namespace PhilippWebsite.Server.Infrastructure.Storage.Entities
 
         public required string Name { get; set; }
         public required string Path { get; set; }
+
         public required bool IsDirectory { get; set; }
 
         [JsonIgnore]
         public Repository? Repository { get; set; }
         [JsonIgnore]
-        public FileNode? Parent { get; set; }
-        public ICollection<FileNode> Children { get; set; } = new List<FileNode>();
+        public RepositoryNode? Parent { get; set; }
+        public ICollection<RepositoryNode> Children { get; set; } = new List<RepositoryNode>();
         public FileContent? Content { get; set; }
     }
 }

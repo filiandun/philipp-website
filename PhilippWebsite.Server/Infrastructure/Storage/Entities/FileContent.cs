@@ -11,6 +11,6 @@ namespace PhilippWebsite.Server.Infrastructure.Storage.Entities
         public required int Size { get; set; }
 
         [JsonIgnore]
-        public FileNode? Node { get; set; }
+        public RepositoryNode? Node { get; set; }
     }
 }

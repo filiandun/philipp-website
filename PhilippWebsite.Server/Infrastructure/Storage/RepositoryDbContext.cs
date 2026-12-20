@@ -8,7 +8,7 @@ namespace PhilippWebsite.Server.Infrastructure.Storage
     public class RepositoryDbContext : DbContext
     {
         public DbSet<Repository> Repositories { get; set; }
-        public DbSet<FileNode> FileNodes { get; set; }
+        public DbSet<RepositoryNode> RepositoryNodes { get; set; }
         public DbSet<FileContent> FileContents { get; set; }
 
 
@@ -17,7 +17,7 @@ namespace PhilippWebsite.Server.Infrastructure.Storage
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
-            modelBuilder.Entity<FileNode>().HasOne(n => n.Parent).WithMany(n => n.Children).HasForeignKey(n => n.ParentId).OnDelete(DeleteBehavior.Cascade);
+            modelBuilder.Entity<RepositoryNode>().HasOne(n => n.Parent).WithMany(n => n.Children).HasForeignKey(n => n.ParentId).OnDelete(DeleteBehavior.Cascade);
 
             modelBuilder.Entity<FileContent>().HasKey(c => c.NodeId);
 
