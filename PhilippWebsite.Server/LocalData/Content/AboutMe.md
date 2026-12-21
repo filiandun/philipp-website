@@ -24,8 +24,12 @@
 
 - **Локация:** РФ (МСК)
 - **Обучение:** School 21 (Backend Software Engineering)
+- 
 - **Сайт-портфолио:** [philipp.website] (https://philipp.website)
 - **GitHub:** [filiandun] (https://github.com/filiandun)
+
+- **Telegram** [@filiandun] (https://t.me/filiandun)
+- **Почта** [filiandun@gmail.com] (mailto:filiandun@gmail.com)
 
 
 ## ТЕХНИЧЕСКИЙ СТЕК

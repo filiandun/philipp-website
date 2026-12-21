@@ -1,6 +1,7 @@
 ﻿using Microsoft.Extensions.Options;
 
 using PhilippWebsite.Server.Common.Options;
+
 using PhilippWebsite.Server.Infrastructure.Caching;
 using PhilippWebsite.Server.Infrastructure.SyncQueue;
 
