@@ -125,7 +125,7 @@ namespace PhilippWebsite.Server
 
             builder.Services.AddScoped<IFileContentService, FileContentService>();
 
-            builder.Services.AddScoped<ISyntaxHighlighterService, SyntaxHighlighterService>();
+            builder.Services.AddSingleton<ISyntaxHighlighterService, SyntaxHighlighterService>();
 
             builder.Services.AddScoped<IEditorContentService, EditorContentService>();
 

@@ -21,6 +21,8 @@ namespace PhilippWebsite.Server.Features.EditorContent.Syntax
 
         private readonly Theme _theme;
 
+        private readonly Lock _lock = new();
+
         private static readonly Regex LinkRegex = new(SyntaxHighlighterConstants.LinkPattern, RegexOptions.Compiled | RegexOptions.IgnoreCase);
         private static readonly Regex MailtoRegex = new(SyntaxHighlighterConstants.MailtoPattern, RegexOptions.Compiled | RegexOptions.IgnoreCase);
 
@@ -47,9 +49,14 @@ namespace PhilippWebsite.Server.Features.EditorContent.Syntax
                 return [];
             }
 
-            string fileExtension = Path.GetExtension(filePath) ?? string.Empty;
+            string fileExtension = Path.GetExtension(filePath)?.ToLowerInvariant() ?? string.Empty;
 
-            IGrammar grammar = this._registry.LoadGrammar(this._registryOptions.GetScopeByExtension(fileExtension));
+            IGrammar grammar;
+            lock (this._lock) 
+            {
+                grammar = this._registry.LoadGrammar(this._registryOptions.GetScopeByExtension(fileExtension));
+            }
+
             if (grammar == null)
             {
                 this._logger.LogInformation("File '{FilePath}' has unknown extension '{FileExtension}', return raw lines.", filePath, fileExtension);
@@ -122,7 +129,7 @@ namespace PhilippWebsite.Server.Features.EditorContent.Syntax
             {
                 processedText = LinkRegex.Replace(processedText, match => string.Format(SyntaxHighlighterConstants.LinkTag, match.Value, SyntaxHighlighterConstants.LinkColor, match.Value));
 
-                processedText = MailtoRegex.Replace(processedText, match =>string.Format(SyntaxHighlighterConstants.MailtoTag, match.Value, SyntaxHighlighterConstants.LinkColor, match.Value));
+                processedText = MailtoRegex.Replace(processedText, match => string.Format(SyntaxHighlighterConstants.MailtoTag, match.Value, SyntaxHighlighterConstants.LinkColor, match.Value));
 
                 if (processedText != escapedText)
                 {
