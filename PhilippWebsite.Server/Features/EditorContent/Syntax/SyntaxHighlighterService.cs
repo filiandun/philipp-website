@@ -1,4 +1,5 @@
 ﻿using System.Text;
+using System.Text.RegularExpressions;
 using System.Web;
 
 using TextMateSharp.Grammars;
@@ -20,6 +21,9 @@ namespace PhilippWebsite.Server.Features.EditorContent.Syntax
 
         private readonly Theme _theme;
 
+        private static readonly Regex LinkRegex = new(SyntaxHighlighterConstants.LinkPattern, RegexOptions.Compiled | RegexOptions.IgnoreCase);
+        private static readonly Regex MailtoRegex = new(SyntaxHighlighterConstants.MailtoPattern, RegexOptions.Compiled | RegexOptions.IgnoreCase);
+
 
         public SyntaxHighlighterService(ILogger<SyntaxHighlighterService> logger, IWebHostEnvironment environment)
         {
@@ -30,26 +34,7 @@ namespace PhilippWebsite.Server.Features.EditorContent.Syntax
             this._registryOptions = new RegistryOptions(ThemeName.VisualStudioDark);
             this._registry = new Registry(this._registryOptions);
 
-            string themeFile = "theme_dark_vs.json";
-            string themePath = Path.Combine(this._environment.ContentRootPath, "LocalData", "Resources", themeFile);
-
-            if (File.Exists(themePath))
-            {
-                using FileStream stream = File.OpenRead(themePath);
-                using StreamReader reader = new StreamReader(stream);
-
-                IRawTheme customTheme = ThemeReader.ReadThemeSync(reader);
-
-                this._registry.SetTheme(customTheme);
-
-                this._logger.LogDebug("Set custom theme '{ThemeName}'.", customTheme.GetName());
-            } 
-            else
-            {
-                this._logger.LogWarning("Custom theme '{ThemePath}' not found. Set default.", themePath);
-            }
-
-            this._theme = this._registry.GetTheme();
+            this._theme = this.LoadTheme();
         }
 
 
@@ -59,12 +44,12 @@ namespace PhilippWebsite.Server.Features.EditorContent.Syntax
             {
                 this._logger.LogDebug("Content from '{FilePath}' is empty.", filePath);
 
-                return Array.Empty<string>();
+                return [];
             }
 
             string fileExtension = Path.GetExtension(filePath) ?? string.Empty;
 
-            IGrammar grammar = this._registry.LoadGrammar(this._registryOptions.GetScopeByExtension(Path.GetExtension(fileExtension)));
+            IGrammar grammar = this._registry.LoadGrammar(this._registryOptions.GetScopeByExtension(fileExtension));
             if (grammar == null)
             {
                 this._logger.LogInformation("File '{FilePath}' has unknown extension '{FileExtension}', return raw lines.", filePath, fileExtension);
@@ -72,12 +57,22 @@ namespace PhilippWebsite.Server.Features.EditorContent.Syntax
                 return fileContent.Split('\n');
             }
 
+            string[] highlightedLines = this.HighlightFileContent(fileContent, fileExtension, grammar, cancellationToken);
 
-            List<string> htmlLines = new List<string>();
+            this._logger.LogInformation("File Content by '{FilePath}' was highlighted as '{Language}', lines count {LinesCount}.", filePath, grammar.GetScopeName(), highlightedLines.Length);
+
+            return highlightedLines;
+        }
+
+
+        private string[] HighlightFileContent(string fileContent, string fileExtension, IGrammar grammar, CancellationToken cancellationToken)
+        {
+            List<string> highlightedLines = new List<string>();
 
             IStateStack? ruleStack = null;
 
-            using var reader = new StringReader(fileContent);
+            using StringReader reader = new StringReader(fileContent);
+
             string? line;
 
             while ((line = reader.ReadLine()) != null)
@@ -101,22 +96,66 @@ namespace PhilippWebsite.Server.Features.EditorContent.Syntax
                         }
                     }
 
-                    string colorHex = foregroundId != -1 ? this._theme.GetColor(foregroundId) : "#D4D4D4";
+                    string colorHex = foregroundId != -1 ? this._theme.GetColor(foregroundId) : SyntaxHighlighterConstants.DefaultColor;
 
                     int length = Math.Min(token.EndIndex, line.Length) - token.StartIndex;
                     string textSegment = line.Substring(token.StartIndex, length);
 
                     string escapedText = HttpUtility.HtmlEncode(textSegment);
 
-                    stringBuilder.Append($"<span style=\"color: {colorHex}\">{escapedText}</span>");
+                    string highlightedEscapedText = this.HighlightEscapedText(fileExtension, escapedText, colorHex);
+
+                    stringBuilder.Append(highlightedEscapedText);
                 }
 
-                htmlLines.Add(stringBuilder.ToString());
+                highlightedLines.Add(stringBuilder.ToString());
             }
 
-            this._logger.LogInformation("File '{FilePath}' was hightlighted as {Language}.", filePath, grammar.GetScopeName());
+            return highlightedLines.ToArray();
+        }
 
-            return htmlLines.ToArray();
+        private string HighlightEscapedText(string fileExtension, string escapedText, string colorHex)
+        {
+            string processedText = escapedText;
+
+            if (fileExtension == ".md" || fileExtension == ".markdown")
+            {
+                processedText = LinkRegex.Replace(processedText, match => string.Format(SyntaxHighlighterConstants.LinkTag, match.Value, SyntaxHighlighterConstants.LinkColor, match.Value));
+
+                processedText = MailtoRegex.Replace(processedText, match =>string.Format(SyntaxHighlighterConstants.MailtoTag, match.Value, SyntaxHighlighterConstants.LinkColor, match.Value));
+
+                if (processedText != escapedText)
+                {
+                    this._logger.LogTrace("Highlighted link inside segment '{TextSegment}'.", escapedText);
+                }
+            }
+
+            return string.Format(SyntaxHighlighterConstants.SpanTag, colorHex, processedText);
+        }
+
+
+        private Theme LoadTheme()
+        {
+            string themeFile = SyntaxHighlighterConstants.ThemeFileName;
+            string themePath = Path.Combine(this._environment.ContentRootPath, "LocalData", "Resources", themeFile);
+
+            if (File.Exists(themePath))
+            {
+                using FileStream stream = File.OpenRead(themePath);
+                using StreamReader reader = new StreamReader(stream);
+
+                IRawTheme customTheme = ThemeReader.ReadThemeSync(reader);
+
+                this._registry.SetTheme(customTheme);
+
+                this._logger.LogDebug("Load custom theme '{ThemeName}'.", customTheme.GetName());
+            }
+            else
+            {
+                this._logger.LogWarning("Custom theme '{ThemePath}' not found. Set default.", themePath);
+            }
+
+            return this._registry.GetTheme();
         }
     }
 }
