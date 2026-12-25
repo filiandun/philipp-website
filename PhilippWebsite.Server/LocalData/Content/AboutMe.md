@@ -24,8 +24,10 @@
 
 - **Локация:** РФ (МСК)
 - **Обучение:** School 21 (Backend Software Engineering)
-- 
+
+- **Резюме (.pdf):** [Резюме] (https://resume.philipp.website )
 - **Сайт-портфолио:** [philipp.website] (https://philipp.website)
+
 - **GitHub:** [filiandun] (https://github.com/filiandun)
 
 - **Telegram** [@filiandun] (https://t.me/filiandun)
