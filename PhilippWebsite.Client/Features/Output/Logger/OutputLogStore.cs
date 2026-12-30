@@ -71,5 +71,14 @@ namespace PhilippWebsite.Client.Features.Output.Logger
                 this.OnLogAdded?.Invoke(level);
             }
         }
+
+
+        public void ClearLogs()
+        {
+            foreach (KeyValuePair<LogLevel, Queue<LogEntry>> entry in this._logEntries)
+            {
+                entry.Value.Clear();
+            }
+        }
     }
 }

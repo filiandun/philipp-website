@@ -31,12 +31,12 @@
 @code {
     protected override void OnInitialized()
     {
-        this.OutputStateService.OnLogAdded += this.StateHasChanged;
+        this.OutputStateService.OnStateChanged += this.StateHasChanged;
     }
 
 
     public void Dispose()
     {
-        this.OutputStateService.OnLogAdded -= this.StateHasChanged;
+        this.OutputStateService.OnStateChanged -= this.StateHasChanged;
     }
 }

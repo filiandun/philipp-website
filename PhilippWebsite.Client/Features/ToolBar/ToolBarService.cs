@@ -84,6 +84,8 @@ namespace PhilippWebsite.Client.Features.ToolBar
         {
             this._logger.LogInformation("Reset Solution State to default.");
 
+            this._outputStateService.ClearLogs();
+
             await this._solutionStateService.ResetStateAsync();
         }
     }

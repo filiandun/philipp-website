@@ -5,11 +5,12 @@ namespace PhilippWebsite.Client.Features.Output
 {
     public class OutputStateService : IDisposable
     {
-        public event Action? OnLogAdded;
+        public event Action? OnStateChanged;
 
         private readonly OutputLogStore _logStore;
 
-        public LogLevel[] AvailableLogLevels => Enum.GetValues<LogLevel>().Where(l => l < LogLevel.None).ToArray();
+        public static readonly LogLevel[] _availableLogLevels = Enum.GetValues<LogLevel>().Where(l => l < LogLevel.None).ToArray();
+        public IReadOnlyList<LogLevel> AvailableLogLevels => _availableLogLevels;
 
         public LogLevel CurrentLogLevel { get; private set; }
         public IReadOnlyList<LogEntry> Logs { get; private set; }
@@ -36,19 +37,26 @@ namespace PhilippWebsite.Client.Features.Output
             this.RefreshLogs();
         }
 
+        public void ClearLogs()
+        {
+            this._logStore.ClearLogs();
+
+            this.RefreshLogs();
+        }
+
 
         private void HandleLogAdded(LogLevel logLevel)
         {
             if (logLevel < this.CurrentLogLevel) return;
 
             this.RefreshLogs();
-
-            this.OnLogAdded?.Invoke();
         }
 
         private void RefreshLogs()
         {
             this.Logs = this._logStore.GetLogsFromLevel(this.CurrentLogLevel).Reverse().ToList();
+
+            this.OnStateChanged?.Invoke();
         }
 
 
